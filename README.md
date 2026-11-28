@@ -4,7 +4,16 @@ Das Projekt besteht aus HTML, CSS und JavaScript. Es braucht kein Framework und 
 
 ## Lokal starten
 
-Im Projektordner `python3 -m http.server 8000` ausführen und `http://localhost:8000` öffnen. Die HTML-Dateien benötigen einen Webserver, weil Chats und Rätseldaten nachgeladen werden.
+Im Projektordner `python3 scripts/serve.py` ausführen. Der Server zeigt die passende Adresse für den ausgecheckten Branch an.
+
+| Branch | Adresse | Freigabe |
+| --- | --- | --- |
+| `dev` | `http://127.0.0.1:8000` | Alle eingetragenen Rätsel sind zum Testen verfügbar. Spielstände bleiben lokal. |
+| `main` | `http://127.0.0.1:8001` | Rätsel werden ab ihrem Kalendertag um Mitternacht in Berlin freigegeben, wie auf der veröffentlichten Seite. |
+
+Auf `dev` kannst du mit [dieser URL für Tag 9](http://127.0.0.1:8000/tage/template.html?contact=santa&tag=9) direkt zum Rätsel springen. Für andere Tage ersetzt du die Zahl und wählst den passenden Kontakt. Nach einem Branch-Wechsel den Server neu starten.
+
+Fertige Rätsel einzeln auf `dev` committen. Wenn du ein einzelnes fertiges Rätsel veröffentlichen willst, übernimm seinen Commit mit `git cherry-pick <Commit>` auf `main` und pushe `main`. Wenn alles auf `dev` fertig ist, kannst du die Branches mit `git merge dev` auf `main` zusammenführen. Die Freigaberegel gilt automatisch.
 
 ## Wo ändere ich was?
 
@@ -55,7 +64,7 @@ Die alten Einträge werden einmalig übernommen und erst nach erfolgreichem Spei
 4. Nur bei besonderem Verhalten ein Tagesmodul mit `export function setupDay(...)` anlegen und im Tagesinhalt `data-day-script` setzen.
 5. Die Zuordnung zu Weihnachtsmann, Rudolf oder Nikolaus steht in `daysForChat()` in `app.js`.
 
-`releasedChatDay()` gibt derzeit wie bisher zum Testen Tag 8 frei. Die darunter auskommentierte Datumsprüfung kann für den Kalenderbetrieb wieder aktiviert werden.
+`releasedChatDay()` prüft auf der veröffentlichten Seite das Berliner Datum. Die lokale Vorschau wird beim Ausliefern und ausschließlich auf `dev` aktiviert.
 
 ## Prüfen
 

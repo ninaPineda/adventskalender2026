@@ -7,7 +7,13 @@ function chatCharacter() {
 }
 
 function dayFromURL() {
-  return typeof currentChatDay === "function" ? currentChatDay(chatCharacter()) : Number(new URLSearchParams(location.search).get("tag")) || 1;
+  const requestedDay = Number(new URLSearchParams(location.search).get("tag"));
+  if (typeof currentChatDay !== "function") return requestedDay || 1;
+  const character = chatCharacter();
+  if (globalThis.adventDevPreview === true && daysForChat(character).includes(requestedDay)) {
+    return requestedDay;
+  }
+  return currentChatDay(character);
 }
 
 function normalize(s) {
@@ -51,7 +57,7 @@ function rightSolution(day, points) {
     logScore(day);
   }
   if (typeof currentChatDay === "function") {
-    if (currentChatDay(chatCharacter()) > day) location.reload();
+    if (dayFromURL() > day) location.reload();
     else {
       $("#sendLocationButton").hidden = true;
       $("#chatComposer").classList.add("text-only");
@@ -139,6 +145,17 @@ function createChatBubble(message) {
     image.alt = message.alt;
     link.appendChild(image);
     bubble.appendChild(link);
+  } else if (message.kind === "audio" && /^\.\.\/assets\//.test(message.src)) {
+    bubble.classList.add("audio-message");
+    const label = document.createElement("p");
+    label.textContent = message.label;
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "metadata";
+    audio.src = message.src;
+    audio.setAttribute("aria-label", message.label);
+    bubble.appendChild(label);
+    bubble.appendChild(audio);
   } else {
     const text = document.createElement("p");
     text.textContent = message.text;
@@ -273,6 +290,9 @@ function setupSantaChat(setupDay) {
   const appendImage = (src, alt, persist = true, animate = true) => {
     if (/^\.\.\/assets\//.test(src)) appendMessage({ kind: "image", sender: "santa", src, alt }, persist, animate);
   };
+  const appendAudio = (src, label) => {
+    if (/^\.\.\/assets\//.test(src)) appendMessage({ kind: "audio", sender: "santa", src, label }, true, true);
+  };
 
   (script.hasAttribute?.("data-active") ? script : scroll).querySelectorAll(".santa-chat-script > .chat-message:not(.hidden), :scope > .chat-message:not(.hidden)").forEach((bubble) => {
     revealChatElement(bubble);
@@ -282,10 +302,7 @@ function setupSantaChat(setupDay) {
     saveChat();
   }
 
-  chatLog.messages.forEach((message) => {
-    if (message.kind === "image") appendImage(message.src, message.alt, false, false);
-    else appendMessage(message, false, false);
-  });
+  chatLog.messages.forEach(message => appendMessage(message, false, false));
 
   const sendHintInChat = () => {
     chatLog.pendingHint = false;
@@ -319,6 +336,7 @@ function setupSantaChat(setupDay) {
     chatLog,
     saveChat,
     appendImage,
+    appendAudio,
     readQuest: () => readNikolausQuest(),
     saveQuest: quest => store.update({ quest }),
     completeNow: points => rightSolution(day, points),
@@ -551,7 +569,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let setupDay;
   if (script?.hasAttribute("data-day-script") && script.dataset.pending !== "true") {
     try {
-      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=progress-restore1`));
+      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=voice-messages-1`));
     } catch (error) {
       console.error("Tages-Skript konnte nicht geladen werden", error);
       script.dataset.pending = "true";
