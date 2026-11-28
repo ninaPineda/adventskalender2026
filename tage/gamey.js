@@ -7,7 +7,13 @@ function chatCharacter() {
 }
 
 function dayFromURL() {
-  return typeof currentChatDay === "function" ? currentChatDay(chatCharacter()) : Number(new URLSearchParams(location.search).get("tag")) || 1;
+  const requestedDay = Number(new URLSearchParams(location.search).get("tag"));
+  if (typeof currentChatDay !== "function") return requestedDay || 1;
+  const character = chatCharacter();
+  if (globalThis.adventDevPreview === true && daysForChat(character).includes(requestedDay)) {
+    return requestedDay;
+  }
+  return currentChatDay(character);
 }
 
 function normalize(s) {
@@ -51,7 +57,7 @@ function rightSolution(day, points) {
     logScore(day);
   }
   if (typeof currentChatDay === "function") {
-    if (currentChatDay(chatCharacter()) > day) location.reload();
+    if (dayFromURL() > day) location.reload();
     else {
       $("#sendLocationButton").hidden = true;
       $("#chatComposer").classList.add("text-only");

@@ -8,7 +8,7 @@ const solutions = JSON.parse(read('solutions.json'));
 const hintsData = JSON.parse(read('hints.json'));
 for (let day = 1; day <= 24; day++) {
   assert.equal(hintsData[day].length, 3);
-  if (day !== 1 && day !== 3 && day !== 4 && day !== 5 && day !== 6 && day !== 7 && day !== 8) {
+  if (day === 2 || day > 9) {
     assert.deepEqual(solutions[day], [['Lösung']]);
     if (day !== 2) assert.ok(read(`tage/content/${day}.html`).includes('data-placeholder="true"'));
   }
@@ -21,7 +21,7 @@ function element() {
 function session(day, balance=30, storage={}, intro=[], character="santa", progress={}) {
   const nodes=Object.fromEntries(['.santa-chat','#daySlot','#chatComposer','#chatInput','#sendLocationButton','.santa-chat-script'].map(key=>[key,element()]));
   nodes['#daySlot'].querySelectorAll=()=>intro;
-  nodes['.santa-chat-script'].dataset.placeholder=day===3 || day===4 || day===5 || day===6 || day===7 || day===8?'false':'true';
+  nodes['.santa-chat-script'].dataset.placeholder=day===2 || day>9?'true':'false';
   if(day===4 || day===5 || day===8) {
     const content=read(`tage/content/${day}.html`);
     for (const [attribute, key] of [['answer-mode','answerMode'], ['chat-version','chatVersion'], ['success-reply','successReply'], ['wrong-reply','wrongReply']]) {
@@ -29,6 +29,7 @@ function session(day, balance=30, storage={}, intro=[], character="santa", progr
     }
   }
   if(day===6) nodes['.santa-chat-script'].dataset.chatVersion=character==='santa'?'santa-nikolaus-search-1':'nikolaus-search-1';
+  if(day===9) nodes['.santa-chat-script'].dataset.chatVersion='santa-roadtrip-quiz-1';
   const timers=[];
   const delays=[];
   const globals={console,URLSearchParams,location:{search:`?tag=${day}&contact=${character}`},document:{addEventListener(){},createElement:element,querySelector(){return null},getElementById(){return null}},
@@ -43,7 +44,7 @@ function session(day, balance=30, storage={}, intro=[], character="santa", progr
   ctx.hintsData=hintsData;ctx.solutionsData=solutions;
   vm.runInContext('HINTS=hintsData; SOLUTIONS=solutionsData;',ctx);
   let setupDay;
-  if(day===1 || day===3 || day===6){vm.runInContext(read(`tage/scripts/${day}.js`).replace('export function','function'),ctx);setupDay=ctx.setupDay;}
+  if(day===1 || day===3 || day===6 || day===9){vm.runInContext(read(`tage/scripts/${day}.js`).replace('export function','function'),ctx);setupDay=ctx.setupDay;}
   ctx.setupSantaChat(setupDay);
   return {ctx,storage,delays,nodes,balance:()=>balance,send(text){nodes['#chatInput'].value=text;nodes['#chatComposer'].listeners.submit({preventDefault(){}});},flush(){while(timers.length)timers.shift()();},messages:()=>JSON.parse(storage.advent_state).chats[`${day}${day===6 && character==='santa'?'_santa':''}`].messages};
 }
@@ -196,3 +197,28 @@ crossword.send('Advent'); crossword.flush();
 assert.equal(crossword.balance(), crosswordBalance);
 assert.ok(fs.existsSync(path.join(root, 'assets/day-8/korvatunturi-raetsel.png')));
 console.log('OK: day eight crossword answer, incorrect answer, image asset and single reward.');
+
+const roadtrip = session(9);
+roadtrip.send('A'); roadtrip.flush();
+assert.ok(roadtrip.messages().some(m => m.text.includes('Versuch es nochmal')));
+roadtrip.send('B'); roadtrip.flush();
+assert.ok(roadtrip.messages().some(m => m.text.includes('2/3')));
+const roadtripRestored = session(9, 30, roadtrip.storage);
+roadtripRestored.send('Raststätte in Hamburg'); roadtripRestored.flush();
+assert.ok(roadtripRestored.messages().some(m => m.text.includes('3/3')));
+assert.ok(!roadtripRestored.ctx.opened.has(9));
+roadtripRestored.send('C'); roadtripRestored.flush();
+assert.ok(roadtripRestored.ctx.opened.has(9));
+roadtripRestored.send('C'); roadtripRestored.flush();
+assert.equal(roadtripRestored.balance(), 40);
+console.log('OK: day nine quiz retries, restores the question, and awards stars once.');
+
+const preview = session(9);
+preview.ctx.currentChatDay = () => 1;
+preview.ctx.daysForChat = () => [1, 9];
+assert.equal(preview.ctx.dayFromURL(), 1);
+preview.ctx.adventDevPreview = true;
+assert.equal(preview.ctx.dayFromURL(), 9);
+preview.ctx.location.search = '?tag=10';
+assert.equal(preview.ctx.dayFromURL(), 1);
+console.log('OK: the dev preview can jump to a configured day; production follows the calendar.');

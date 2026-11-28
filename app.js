@@ -181,6 +181,7 @@ function setupProgressRestore() {
 }
 
 function logNameChange(oldName, newName) {
+  if (globalThis.adventDevPreview === true) return;
   const days = solvedDays();
   const lastSolved = days.length ? days[days.length - 1] : 0;
   fetch(LOG_URL, {
@@ -271,6 +272,7 @@ function getUserName() {
 }
 
 function logScore(day) {
+  if (globalThis.adventDevPreview === true) return;
   const name = getUserName();
   if (!name) return;
   fetch(LOG_URL, {
@@ -302,14 +304,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 // Calendar release is based on the Advent calendar's local time in Berlin.
 function releasedChatDay() {
-  return 8; // Datumssperre zum Testen aus: alle acht fertigen Tage verfügbar.
-  //const parts = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/Berlin", year:"numeric", month:"numeric", day:"numeric"}).formatToParts(new Date());
-  //const date = Object.fromEntries(parts.map(p => [p.type, Number(p.value)]));
-  //if (date.year < 2026 || (date.year === 2026 && date.month < 12)) return 0;
-  //return date.year > 2026 ? 8 : Math.min(8, date.day);
+  if (globalThis.adventDevPreview === true) return 24;
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Berlin", year: "numeric", month: "numeric", day: "numeric",
+  }).formatToParts(new Date());
+  const date = Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
+  if (date.year < 2026 || (date.year === 2026 && date.month < 12)) return 0;
+  return date.year > 2026 ? 24 : Math.min(24, date.day);
 }
 function daysForChat(character = "santa") {
-  return character === "rudolf" ? [4] : character === "nikolaus" ? [6] : [1, 2, 3, 5, 6, 7, 8];
+  return character === "rudolf" ? [4] : character === "nikolaus" ? [6] : [1, 2, 3, 5, 6, 7, 8, 9];
 }
 function currentChatDay(character = "santa") {
   const available = daysForChat(character).filter(day => day <= releasedChatDay());

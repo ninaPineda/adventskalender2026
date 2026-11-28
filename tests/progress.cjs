@@ -9,6 +9,9 @@ function session(rows, storage = {}) {
   const window = {addEventListener() {}};
   const context = vm.createContext({
     window, setTimeout, clearTimeout, URLSearchParams,
+    Date: class extends Date {
+      constructor(...args) { super(...(args.length ? args : ['2026-12-08T12:00:00Z'])); }
+    },
     localStorage: {
       getItem: key => storage[key] ?? null,
       setItem: (key, value) => { storage[key] = String(value); },
@@ -97,6 +100,8 @@ async function main() {
 
   manual.run('logScore(); logScore(6)');
   assert.deepEqual(manual.posts.map(post => post.get('solved')), ['0', '6']);
+  manual.run('globalThis.adventDevPreview = true; logScore(9); logNameChange("Katrin", "Test")');
+  assert.equal(manual.posts.length, 2);
 
   const offline = session(null, {advent_user_name: 'Katrin'});
   await offline.run('loadInitialProgress()');
