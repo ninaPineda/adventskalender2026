@@ -29,7 +29,7 @@ function session(day, balance=30, storage={}, intro=[], character="santa", progr
     }
   }
   if(day===6) nodes['.santa-chat-script'].dataset.chatVersion=character==='santa'?'santa-nikolaus-search-1':'nikolaus-search-1';
-  if(day===9) nodes['.santa-chat-script'].dataset.chatVersion='santa-roadtrip-quiz-1';
+  if(day===9) nodes['.santa-chat-script'].dataset.chatVersion=read('tage/content/9.html').match(/data-chat-version="([^"]+)"/)[1];
   const timers=[];
   const delays=[];
   const globals={console,URLSearchParams,location:{search:`?tag=${day}&contact=${character}`},document:{addEventListener(){},createElement:element,querySelector(){return null},getElementById(){return null}},
@@ -198,20 +198,32 @@ assert.equal(crossword.balance(), crosswordBalance);
 assert.ok(fs.existsSync(path.join(root, 'assets/day-8/korvatunturi-raetsel.png')));
 console.log('OK: day eight crossword answer, incorrect answer, image asset and single reward.');
 
-const roadtrip = session(9);
-roadtrip.send('A'); roadtrip.flush();
-assert.ok(roadtrip.messages().some(m => m.text.includes('Versuch es nochmal')));
-roadtrip.send('B'); roadtrip.flush();
-assert.ok(roadtrip.messages().some(m => m.text.includes('2/3')));
-const roadtripRestored = session(9, 30, roadtrip.storage);
-roadtripRestored.send('Raststätte in Hamburg'); roadtripRestored.flush();
-assert.ok(roadtripRestored.messages().some(m => m.text.includes('3/3')));
-assert.ok(!roadtripRestored.ctx.opened.has(9));
-roadtripRestored.send('C'); roadtripRestored.flush();
-assert.ok(roadtripRestored.ctx.opened.has(9));
-roadtripRestored.send('C'); roadtripRestored.flush();
-assert.equal(roadtripRestored.balance(), 40);
-console.log('OK: day nine quiz retries, restores the question, and awards stars once.');
+const songQuiz = session(9);
+const recordings = game => game.messages().filter(message => message.kind === 'audio');
+assert.equal(recordings(songQuiz).length, 1);
+songQuiz.send('A'); songQuiz.flush();
+assert.ok(songQuiz.messages().some(message => message.text?.includes('Hör noch mal rein')));
+assert.equal(recordings(songQuiz).length, 1);
+songQuiz.send('In der Weihnachtsbaeckerei'); songQuiz.flush();
+assert.equal(recordings(songQuiz).length, 2);
+const songQuizRestored = session(9, 30, songQuiz.storage);
+const replayed = songQuizRestored.nodes['#daySlot'].children.flatMap(bubble => bubble.children)
+  .filter(control => control.controls);
+assert.equal(replayed.length, 2);
+assert.equal(replayed[1].src, recordings(songQuiz)[1].src);
+songQuizRestored.send('All I Want for Christmas'); songQuizRestored.flush();
+const clips = recordings(songQuizRestored);
+assert.equal(clips.length, 3);
+for (const [index, clip] of clips.entries()) {
+  assert.equal(clip.label, `Sprachnachricht ${index + 1} von 3`);
+  assert.ok(fs.existsSync(path.resolve(root, 'tage', clip.src)));
+}
+assert.ok(!songQuizRestored.ctx.opened.has(9));
+songQuizRestored.send('Rocking Around the Christmas Tree'); songQuizRestored.flush();
+assert.ok(songQuizRestored.ctx.opened.has(9));
+songQuizRestored.send('Rocking Around the Christmas Tree'); songQuizRestored.flush();
+assert.equal(songQuizRestored.balance(), 40);
+console.log('OK: day nine voice messages play in order, restore with controls, and award stars once.');
 
 const preview = session(9);
 preview.ctx.currentChatDay = () => 1;

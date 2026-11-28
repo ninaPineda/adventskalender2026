@@ -77,6 +77,8 @@ body.day-page { padding: 0; }
 .media-message { padding: var(--space-xs); }
 .media-message a { display: block; }
 .media-message img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+.audio-message { width: 20rem; }
+.audio-message audio { display: block; width: 100%; margin-top: var(--space-xs); }
 .chat-date, .new-messages { color: var(--muted); text-align: center; font-size: var(--text-xs); margin: var(--space-sm) 0; }
 .chat-date { align-self: center; }
 .chat-composer { display: grid; grid-template-columns: var(--control-height) minmax(0, 1fr) auto; flex-shrink: 0; align-items: center; gap: var(--space-sm); margin: var(--space-lg) 0 calc(var(--space-lg) + env(safe-area-inset-bottom)); padding: var(--space-sm); border: var(--border-width) solid var(--border); border-radius: var(--radius-bubble); background: var(--surface); box-shadow: var(--shadow-card); }

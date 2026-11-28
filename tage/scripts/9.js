@@ -1,37 +1,39 @@
-const quizReplies = [
-  `Genau, Kai Pflaume! Zwei Weihnachtsmänner in einem Auto. 🎅
-
-2/3 · Wo habe ich mich beim Toilettengang verlaufen?
-A · An einer Raststätte in Hamburg
-B · Im Bahnhof von Köln
-C · Auf einer Fähre`,
-  `Richtig, an der Raststätte. Das Klo habe ich schneller gefunden als den Ausgang. 🙃
-
-3/3 · Wie hieß die Zeitung mit meinem Kreuzworträtsel?
-A · Nordpol-Kurier
-B · Flensburger Rentierpost
-C · Korvatunturi Anzeiger`,
-  "Korvatunturi Anzeiger, genau! Drei von drei. Jetzt bin ich gespannt, ob Rudolf auch so gut aufgepasst hat. 🦌⭐",
+const recordings = [
+  "InDerWeihnachtsBa\u0308ckerei.MP3",
+  "AllIWantForChristmas.MP3",
+  "RockingAroundTheChristmasTree.MP3",
 ];
 
-export function setupDay({ chatLog, appendBubble, answerMatches, solutions, complete, celebrate }) {
-  if (chatLog.quizIndex === quizReplies.length) complete();
+export function setupDay({ chatLog, appendBubble, appendAudio, answerMatches, solutions, complete, celebrate }) {
+  const sendRecording = index => {
+    appendAudio(
+      `../assets/day-9/${recordings[index]}`,
+      `Sprachnachricht ${index + 1} von ${recordings.length}`,
+    );
+  };
+
+  if (chatLog.quizIndex === recordings.length) complete();
+  if (!chatLog.messages.length) sendRecording(0);
 
   return {
     handleAnswer(text) {
       const index = chatLog.quizIndex || 0;
-      if (index === quizReplies.length) return true;
+      if (index === recordings.length) return true;
 
       if (!answerMatches(text, solutions[index])) {
-        appendBubble("Das war's noch nicht. Versuch es nochmal mit A, B oder C. 🎅", "santa");
+        appendBubble("Das ist es noch nicht. Hör noch mal rein und schick mir den Liedtitel. 🎧", "santa");
         return true;
       }
 
-      chatLog.quizIndex = index + 1;
-      appendBubble(quizReplies[index], "santa");
-      if (chatLog.quizIndex === quizReplies.length) {
+      const nextIndex = index + 1;
+      chatLog.quizIndex = nextIndex;
+      if (nextIndex === recordings.length) {
+        appendBubble("Genau! Jetzt sind alle drei auf meiner Weihnachtsplaylist. Danke fürs Raushören! 🎅🎶", "santa");
         celebrate();
         complete();
+      } else {
+        appendBubble("Stimmt! Das kommt auf meine Playlist. Hör mal hier rein. 🎅", "santa");
+        sendRecording(nextIndex);
       }
       return true;
     },
