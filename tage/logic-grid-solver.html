@@ -1,23 +1,298 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tag 2 · Logikgitter zum Hostel-Chaos</title>
+<link rel="stylesheet" href="../tokens.css">
+<script src="../theme.js"></script>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2937;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}header{padding:22px max(20px,calc((100vw - 1200px)/2));background:#202e49;color:white}h1{font-size:1.45rem;margin:0 0 5px}header p{margin:0;color:#cbd5e1;font-size:.9rem}main{max-width:1200px;margin:20px auto;padding:0 16px 50px}.panel{background:white;border:1px solid #dae0eb;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px #1e293b08}h2{margin:0 0 12px;font-size:1.1rem}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid #cbd5e1;background:white;border-radius:7px;padding:7px 11px;color:#1e293b}button:hover{background:#edf2fa}button.primary{background:#3058ad;border-color:#3058ad;color:white}button.danger{color:#a52434}button:disabled{opacity:.4;cursor:not-allowed}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hint{color:#64748b;font-size:.87rem;margin:9px 0}.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:15px 0}.category{padding:12px;background:#f7f9fd;border:1px solid #e0e6ef;border-radius:9px}.category input{width:100%;padding:7px;border:1px solid #c9d2e0;border-radius:6px}.category-title{display:flex;gap:6px;align-items:center;margin-bottom:9px}.category-title input{font-weight:650}.entry{display:flex;align-items:center;gap:5px;margin:5px 0}.entry input{flex:1;min-width:0}.entry button{padding:5px 8px}.small{font-size:.82rem}.grid-wrap{overflow:auto;max-height:75vh;border:1px solid #d8e0eb;border-radius:8px;background:#fff;touch-action:pan-x pan-y}.matrix{border-collapse:separate;border-spacing:0;table-layout:fixed}.matrix th,.matrix td{border-right:1px solid #d9e0eb;border-bottom:1px solid #d9e0eb;padding:0}.matrix th{background:#edf2f9;font-size:12px;font-weight:600}.matrix th.corner{position:sticky;left:0;z-index:5;background:#dbe5f4;min-width:145px}.matrix th.colgroup{height:37px;text-align:center;border-bottom:2px solid #9aa9c0}.matrix th.colitem{height:132px;width:37px;min-width:37px;vertical-align:bottom;position:relative}.rot{writing-mode:vertical-rl;transform:rotate(180deg);margin:auto;padding:7px 0;max-height:130px;overflow:hidden;text-overflow:ellipsis}.matrix th.rowgroup{min-width:78px;max-width:78px;writing-mode:vertical-rl;transform:none;text-align:center;background:#e1eaf6;border-right:2px solid #91a5c2}.rowgroup span{display:inline-block;transform:rotate(180deg);padding:8px}.matrix th.rowitem{position:sticky;left:0;z-index:3;min-width:145px;max-width:145px;width:145px;padding:5px;text-align:left;background:#f3f6fb;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.matrix td.empty{background:#e8ebf1}.matrix td.cell{width:37px;min-width:37px;height:37px;text-align:center;cursor:pointer;user-select:none;touch-action:pan-x pan-y;font-size:23px;line-height:1}.cell.no{color:#ca3444;background:#fff4f4}.cell.yes{color:#13805b;background:#e8faf0;font-weight:bold}.cell:focus-visible{outline:3px solid #2d6ae0;outline-offset:-3px}.matrix .endgroup{border-right:3px solid #9caec6!important}.matrix tr.endrow>*{border-bottom:3px solid #9caec6}.status{min-height:22px;color:#59667a;font-size:.9rem;margin-top:10px}.notice{color:#a52434}.legend{display:flex;gap:18px;flex-wrap:wrap}.legend b{font-size:19px}textarea{width:100%;min-height:100px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;resize:vertical}.answers{overflow:auto}table.result{border-collapse:collapse;min-width:550px;width:100%}.result th,.result td{border:1px solid #d7dfeb;padding:7px 10px;text-align:left;font-size:.88rem}.result th{background:#edf2f9}details{margin-top:12px}summary{cursor:pointer;font-weight:600}@media(max-width:550px){header{padding:20px}main{padding:0 9px}.panel{padding:12px}.matrix th.rowitem,.matrix th.corner{min-width:110px;max-width:110px;width:110px}.matrix th.colitem{height:110px}.rot{max-height:106px}}
+@font-face {
+  font-family: 'Advent Pro';
+  src: url('../assets/fonts/AdventPro.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font: var(--text-base) / var(--leading) var(--font-family);
+}
+main {
+  display: grid;
+  gap: var(--space-xl);
+  width: min(100%, 70rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 3rem) clamp(.85rem, 3vw, 2rem) var(--space-3xl);
+}
+.day-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-sm);
+  color: var(--primary);
+  font-weight: var(--weight-bold);
+}
+.day-label span { color: var(--gold-edge); }
+h1, h2, p { margin-top: 0; }
+h1 {
+  margin-bottom: var(--space-sm);
+  font-size: clamp(2.2rem, 5vw, 3.3rem);
+  line-height: 1;
+}
+.intro > p:last-child { max-width: 62ch; margin-bottom: 0; }
+h2 { margin-bottom: var(--space-md); font-size: 1.65rem; line-height: 1.1; }
+.panel {
+  min-width: 0;
+  padding: clamp(.85rem, 3vw, 1.5rem);
+  background: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.intro {
+  padding: clamp(1.15rem, 4vw, 2.5rem);
+  border-top: 4px solid var(--gold);
+  background: var(--solver-paper);
+}
+button, input, select, textarea { font: inherit; }
+button, input:not([type="checkbox"]), select, textarea {
+  min-width: 0;
+  border: var(--border-thin) solid var(--selected-border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  background: var(--surface);
+}
+button, input:not([type="checkbox"]), select {
+  min-height: var(--control-height);
+  padding: var(--space-xs) var(--space-md);
+}
+button { cursor: pointer; font-weight: var(--weight-bold); }
+button:hover:not(:disabled) { background: var(--selected); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-button);
+}
+button.primary:hover { background: var(--primary-hover); }
+:where(button, input, select, textarea, summary, .grid-wrap, .answers):focus-visible {
+  outline: var(--focus-width) solid var(--primary);
+  outline-offset: 2px;
+}
+.toolbar, .legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.toolbar label { display: inline-flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+#size { width: 4.5rem; }
+input[type="checkbox"] { width: 1.1em; height: 1.1em; margin: 0; accent-color: var(--primary); }
+.legend { margin-bottom: var(--space-md); }
+.legend > span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+.legend b { font-size: 1.5rem; line-height: 1; }
+.no { color: var(--berry); background: var(--solver-no); }
+.yes { color: var(--primary); background: var(--selected); }
+.hint { color: var(--solver-secondary); font-size: var(--text-sm); margin: var(--space-sm) 0; }
+.pair-picker { display: none; }
+.status { color: var(--solver-secondary); font-size: var(--text-sm); margin: var(--space-md) 0 var(--space-sm); }
+.status.notice { color: var(--berry); font-weight: var(--weight-bold); }
+.grid-wrap, .answers {
+  overflow: auto;
+  border: var(--border-thin) solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.grid-wrap {
+  max-height: 72vh;
+  max-height: 72svh;
+  touch-action: pan-x pan-y;
+}
+.matrix {
+  --cell-size: 2.75rem;
+  --row-label-width: 8.5rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.matrix th, .matrix td { padding: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.matrix th { background: var(--soft); font-size: var(--text-sm); }
+.matrix thead { position: sticky; top: 0; z-index: 2; }
+.matrix th.corner, .matrix th.rowitem {
+  position: sticky;
+  left: 0;
+  min-width: var(--row-label-width);
+  max-width: var(--row-label-width);
+  width: var(--row-label-width);
+}
+.matrix th.corner, .matrix th.colgroup { background: var(--selected); }
+.matrix th.corner { z-index: 3; }
+.matrix th.colgroup { height: 2.4rem; border-bottom: 2px solid var(--selected-border); }
+.matrix th.colitem { height: 7.5rem; min-width: var(--cell-size); vertical-align: bottom; }
+.rot {
+  display: block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin: auto;
+  padding: var(--space-sm) 0;
+  max-height: 7.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.matrix th.rowitem {
+  z-index: 1;
+  padding: var(--space-xs) var(--space-sm);
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-right-color: var(--selected-border);
+}
+.matrix td.empty { background: var(--soft); }
+.matrix td.cell {
+  width: var(--cell-size);
+  min-width: var(--cell-size);
+  height: var(--cell-size);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-x pan-y;
+  font-size: 1.55rem;
+  line-height: 1;
+  font-weight: var(--weight-bold);
+}
+@media (hover: hover) {
+  .matrix td.cell:hover { box-shadow: inset 0 0 0 2px var(--selected-border); }
+}
+.cell:focus-visible { outline: var(--focus-width) solid var(--primary); outline-offset: -3px; }
+.matrix .endgroup { border-right: 2px solid var(--selected-border); }
+.matrix tr.endrow > * { border-bottom: 2px solid var(--selected-border); }
+.result { border-collapse: collapse; min-width: 100%; }
+.result th, .result td {
+  border: var(--border-thin) solid var(--border);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+}
+.result th { background: var(--selected); }
+.result tr:nth-child(odd) td { background: var(--canvas); }
+details > summary { cursor: pointer; font-weight: var(--weight-bold); }
+.notes { margin-top: var(--space-md); }
+textarea { width: 100%; min-height: 6rem; padding: var(--space-sm); margin-top: var(--space-sm); resize: vertical; }
+.settings > summary { font-size: var(--text-lg); }
+.settings[open] > summary { margin-bottom: var(--space-md); }
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.category { padding: var(--space-md); background: var(--canvas); border-radius: var(--radius-sm); }
+.category-title { display: flex; gap: var(--space-xs); margin-bottom: var(--space-sm); }
+.category-title input { font-weight: var(--weight-bold); }
+.category input { width: 100%; }
+.entry + .entry { margin-top: var(--space-xs); }
+
+@media (max-width: 35rem), (max-width: 60rem) and (pointer: coarse) {
+  main { padding-inline: var(--space-sm); }
+  .grid-panel { padding-inline: var(--space-sm); }
+  .pair-picker {
+    display: grid;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-sm);
+    font-weight: var(--weight-bold);
+  }
+  .pair-picker select { width: 100%; }
+  .matrix {
+    --row-label-width: clamp(3.875rem, calc(100vw - 16.125rem), 7.5rem);
+    width: 100%;
+    min-width: calc(var(--row-label-width) + var(--cell-size) * var(--comparison-size));
+  }
+  .matrix th.colitem { height: 7rem; }
+  .matrix th.corner, .matrix th.colgroup { overflow-wrap: anywhere; }
+  .matrix .rot {
+    height: 7rem;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .matrix th.rowitem { padding-inline: var(--space-xs); }
+  .result th, .result td { padding-inline: var(--space-xs); }
+}
 </style>
 </head>
 <body>
-<header><h1>🧩 Tag 2 · Das Hostel-Chaos</h1><p>Deine letzte Hilfe: Markiere die Beziehungen zwischen Personen, Mänteln, Gepäck und Tickets. Die fertige Zuordnung gibst du wie gewohnt im Chat ab.</p></header>
 <main>
-<section class="panel"><h2>1. Rätsel aufbauen</h2><div class="toolbar"><label>Anzahl Einträge pro Kategorie: <input id="size" type="number" min="2" max="12" value="5" style="width:66px;padding:6px"></label><button id="applySize">Anzahl übernehmen</button><button id="addCategory">+ Kategorie</button><button id="example">Leere Vorlage</button></div><div id="categories" class="categories"></div><div class="toolbar"><button class="primary" id="build">Raster erstellen / aktualisieren</button><button id="save">💾 JSON speichern</button><button id="load">📂 JSON laden</button><input id="loadFile" type="file" accept="application/json,.json" hidden></div><p class="hint">Änderst du Kategorien oder Namen, erst „Raster erstellen / aktualisieren“ drücken. Beim Ändern der Struktur werden bisherige Kreuze zurückgesetzt.</p></section>
-<section class="panel"><h2>2. Logikgitter</h2><div class="legend small"><span><b style="color:#ca3444">×</b> Kurzer Klick = ausgeschlossen</span><span><b style="color:#13805b">✓</b> Langes Drücken (≥ 500 ms) oder Rechtsklick = gehört zusammen</span><span>Erneut anklicken = Markierung entfernen</span></div><p class="hint">Tastatur: Enter oder Leertaste setzt ein ×, Umschalt + Enter oder Leertaste ein ✓. Über „JSON speichern“ kannst du deinen Zwischenstand sichern und später wieder laden.</p><p class="hint">Markierungen werden in den anderen Vergleichsfeldern automatisch berücksichtigt. Folgerungen erscheinen direkt im Raster. Ein erneuter Klick entfernt deine manuelle Markierung.</p><div class="toolbar"><button id="undo">↶ Rückgängig</button><button id="clear">Alle Markierungen löschen</button><label class="small"><input id="auto" type="checkbox" checked> Automatische Schlussfolgerungen</label></div><p id="status" class="status"></p><div id="grid" class="grid-wrap"></div></section>
-<section class="panel"><h2>3. Lösungstabelle</h2><p class="hint">Zeigt nur sichere Zuordnungen. Ein „?“ bedeutet, dass noch mehrere Möglichkeiten offen sind.</p><div id="result" class="answers"></div><details><summary>Notizen zum Rätsel</summary><textarea id="notes" placeholder="Hier Hinweise und eigene Gedanken notieren …"></textarea></details></section>
+  <header class="intro panel">
+    <p class="day-label"><span aria-hidden="true">✦</span> Adventskalender · Tag 2</p>
+    <h1>Das Hostel-Chaos</h1>
+    <p>Wer hatte welchen Mantel, welches Gepäck und welches Reiseziel? Nutze das Logikgitter und gib die fertige Zuordnung im Chat ab.</p>
+  </header>
+
+  <section class="panel grid-panel" aria-labelledby="grid-title">
+    <h2 id="grid-title">Logikgitter</h2>
+    <div class="legend">
+      <span class="no"><b>×</b> Ausgeschlossen · kurz tippen oder klicken</span>
+      <span class="yes"><b>✓</b> Gehört zusammen · lange drücken oder rechtsklicken</span>
+    </div>
+    <p class="hint">Wiederhole dieselbe Aktion, um deine Markierung zu entfernen. Mit der Tastatur setzt du ein × per Enter oder Leertaste. Halte zusätzlich Umschalt für ein ✓.</p>
+    <div class="toolbar">
+      <button id="undo">↶ Rückgängig</button>
+      <button id="clear">Markierungen löschen</button>
+      <label><input id="auto" type="checkbox" checked> Automatische Schlussfolgerungen</label>
+    </div>
+    <p id="status" class="status" role="status"></p>
+    <label class="pair-picker">
+      Kategorien vergleichen
+      <select id="comparison"></select>
+    </label>
+    <div id="grid" class="grid-wrap" tabindex="0" role="region" aria-labelledby="grid-title"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="result-title">
+    <h2 id="result-title">Lösungstabelle</h2>
+    <p class="hint">Ein „?“ steht für eine offene Zuordnung.</p>
+    <div id="result" class="answers" tabindex="0" role="region" aria-labelledby="result-title"></div>
+    <details class="notes">
+      <summary>Notizen zum Rätsel</summary>
+      <textarea id="notes" aria-label="Notizen zum Rätsel" placeholder="Hinweise und eigene Gedanken …"></textarea>
+    </details>
+  </section>
+
+  <details class="settings panel">
+    <summary>Rätsel bearbeiten und Spielstand sichern</summary>
+    <div class="toolbar">
+      <label>Einträge pro Kategorie <input id="size" type="number" min="2" max="12" value="5"></label>
+      <button id="applySize">Anzahl übernehmen</button>
+      <button id="addCategory">+ Kategorie</button>
+      <button id="example">Leere Vorlage</button>
+    </div>
+    <div id="categories" class="categories"></div>
+    <p class="hint">„Raster aktualisieren“ übernimmt Änderungen an Kategorien und Namen und setzt die Markierungen zurück.</p>
+    <div class="toolbar">
+      <button class="primary" id="build">Raster aktualisieren</button>
+      <button id="save">JSON speichern</button>
+      <button id="load">JSON laden</button>
+      <input id="loadFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </details>
 </main>
 <script>
 'use strict';
 let categories=[], size=5, manual=new Map(), history=[], derived=new Map(), invalid=false;
 const $=id=>document.getElementById(id);
+const compactGrid = matchMedia('(max-width: 35rem), (max-width: 60rem) and (pointer: coarse)');
+const comparison = $('comparison');
 const key=(a,i,b,j)=>a<b?`${a}:${i}|${b}:${j}`:`${b}:${j}|${a}:${i}`;
 const defaultCats=()=>[{name:'Kategorie 1',items:Array.from({length:size},(_,i)=>`Eintrag ${i+1}`)},{name:'Kategorie 2',items:Array.from({length:size},(_,i)=>`Eintrag ${i+1}`)},{name:'Kategorie 3',items:Array.from({length:size},(_,i)=>`Eintrag ${i+1}`)}];
 function editCategories(){const host=$('categories');host.replaceChildren();categories.forEach((cat,a)=>{const box=document.createElement('div');box.className='category';const title=document.createElement('div');title.className='category-title';const name=document.createElement('input');name.value=cat.name;name.setAttribute('aria-label',`Name Kategorie ${a+1}`);name.addEventListener('input',()=>cat.name=name.value);const remove=document.createElement('button');remove.textContent='🗑';remove.title='Kategorie löschen';remove.disabled=categories.length<=2;remove.onclick=()=>{categories.splice(a,1);editCategories()};title.append(name,remove);box.append(title);cat.items.forEach((item,i)=>{const row=document.createElement('div');row.className='entry';const field=document.createElement('input');field.value=item;field.setAttribute('aria-label',`Eintrag ${i+1} in Kategorie ${a+1}`);field.oninput=()=>cat.items[i]=field.value;row.append(field);box.append(row)});host.append(box)})}
@@ -48,22 +323,123 @@ if(!changed)break;
 }}
 function render(){renderGrid();renderResult();$('status').textContent=invalid?'⚠ Widerspruch entdeckt: Mindestens eine Zuordnung ist unmöglich. Prüfe deine Markierungen.':'Manuelle Einträge: '+manual.size+' · automatisch abgeleitete Felder: '+Math.max(0,derived.size-manual.size);$('status').className='status'+(invalid?' notice':'')}
 function cellButton(a,i,b,j){let k=key(a,i,b,j),td=document.createElement('td');td.className='cell';td.tabIndex=0;td.setAttribute('role','button');const val=derived.get(k)||0;td.classList.toggle('no',val===-1);td.classList.toggle('yes',val===1);td.textContent=val===-1?'×':val===1?'✓':'';let source=manual.has(k)?'manuell':'automatisch';td.title=`${categories[a].items[i]} / ${categories[b].items[j]} · ${val===0?'offen':source}`;
-let timer=null,long=false,startX=0,startY=0,ignoreClick=false;
-const cancel=()=>{if(timer!==null){clearTimeout(timer);timer=null}};
-td.addEventListener('pointerdown',e=>{if(e.button!==0)return;startX=e.clientX;startY=e.clientY;long=false;timer=setTimeout(()=>{long=true;ignoreClick=true;setPair(k,1)},500)});
-td.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12)cancel()});
-td.addEventListener('pointerup',cancel);td.addEventListener('pointercancel',cancel);td.addEventListener('pointerleave',cancel);
-td.addEventListener('click',e=>{if(ignoreClick){ignoreClick=false;return}if(e.detail===0)return;setPair(k,-1)});
-td.addEventListener('contextmenu',e=>{e.preventDefault();cancel();setPair(k,1)});
+let timer, startX, startY, touch = false, ignoreClick = false;
+const stopTimer = () => {
+  clearTimeout(timer);
+  timer = undefined;
+};
+const cancelPress = () => {
+  stopTimer();
+  ignoreClick = true;
+};
+td.addEventListener('pointerdown', event => {
+  touch = event.pointerType === 'touch';
+  if (event.button !== 0 || !event.isPrimary) return;
+  startX = event.clientX;
+  startY = event.clientY;
+  ignoreClick = false;
+  timer = setTimeout(() => {
+    cancelPress();
+    setPair(k, 1);
+  }, 500);
+});
+td.addEventListener('pointermove', event => {
+  if (timer !== undefined && Math.hypot(event.clientX - startX, event.clientY - startY) > 12) cancelPress();
+});
+td.addEventListener('pointercancel', cancelPress);
+td.addEventListener('pointerleave', stopTimer);
+td.addEventListener('pointerup', stopTimer);
+td.addEventListener('click', event => {
+  if (!ignoreClick && event.detail > 0) setPair(k, -1);
+});
+td.addEventListener('contextmenu', event => {
+  event.preventDefault();
+  if (!touch && event.pointerType !== 'touch') {
+    cancelPress();
+    setPair(k, 1);
+  }
+});
 td.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();setPair(k,e.shiftKey?1:-1)}});
 return td}
-function renderGrid(){let grid=$('grid');grid.replaceChildren();let n=categories.length;let table=document.createElement('table');table.className='matrix';
-// classic triangular grid: column groups 1..n-1; rows groups n-1..1 (reversed)
-let colCats=Array.from({length:n-1},(_,i)=>i+1);let rowCats=Array.from({length:n-1},(_,i)=>n-2-i);
-const tr1=document.createElement('tr');let corner=document.createElement('th');corner.className='corner';corner.rowSpan=2;corner.textContent='';tr1.append(corner);for(let b of colCats){let th=document.createElement('th');th.className='colgroup';th.colSpan=size;th.textContent=categories[b].name;tr1.append(th)}table.append(tr1);
-let tr2=document.createElement('tr');for(let b of colCats)for(let j=0;j<size;j++){let th=document.createElement('th');th.className='colitem'+(j===size-1?' endgroup':'');let v=document.createElement('span');v.className='rot';v.textContent=categories[b].items[j];th.append(v);tr2.append(th)}table.append(tr2);
-for(let a of rowCats)for(let i=0;i<size;i++){let tr=document.createElement('tr');if(i===size-1)tr.className='endrow';let th=document.createElement('th');th.className='rowitem';th.textContent=categories[a].items[i];th.title=categories[a].items[i];tr.append(th);
-for(let b of colCats)for(let j=0;j<size;j++){let cell=b>a?cellButton(a,i,b,j):document.createElement('td');if(b<=a)cell.className='empty';if(j===size-1)cell.classList.add('endgroup');tr.append(cell)}table.append(tr)}grid.append(table)}
+function renderComparisons() {
+  const selected = comparison.value;
+  comparison.replaceChildren();
+  for (let a = 0; a < categories.length - 1; a++) {
+    for (let b = a + 1; b < categories.length; b++) {
+      comparison.add(new Option(`${categories[a].name} / ${categories[b].name}`, `${a}:${b}`));
+    }
+  }
+  if (Array.from(comparison.options).some(option => option.value === selected)) comparison.value = selected;
+}
+
+function renderGrid() {
+  renderComparisons();
+  const grid = $('grid');
+  const table = document.createElement('table');
+  table.className = 'matrix';
+  table.style.setProperty('--comparison-size', size);
+  const count = categories.length - 1;
+  const [rowCategory, colCategory] = comparison.value.split(':').map(Number);
+  const rowCats = compactGrid.matches ? [rowCategory] : Array.from({ length: count }, (_, i) => count - 1 - i);
+  const colCats = compactGrid.matches ? [colCategory] : Array.from({ length: count }, (_, i) => i + 1);
+
+  const head = table.createTHead();
+  const groups = head.insertRow();
+  const corner = document.createElement('th');
+  corner.className = 'corner';
+  corner.rowSpan = 2;
+  if (compactGrid.matches) corner.textContent = categories[rowCategory].name;
+  groups.append(corner);
+  const columns = head.insertRow();
+  for (const b of colCats) {
+    const group = document.createElement('th');
+    group.className = 'colgroup';
+    group.colSpan = size;
+    group.textContent = categories[b].name;
+    groups.append(group);
+    for (let j = 0; j < size; j++) {
+      const column = document.createElement('th');
+      column.className = j === size - 1 ? 'colitem endgroup' : 'colitem';
+      column.scope = 'col';
+      const label = document.createElement('span');
+      label.className = 'rot';
+      label.textContent = categories[b].items[j];
+      column.title = label.textContent;
+      column.append(label);
+      columns.append(column);
+    }
+  }
+
+  const body = table.createTBody();
+  for (const a of rowCats) {
+    for (let i = 0; i < size; i++) {
+      const row = body.insertRow();
+      if (i === size - 1) row.className = 'endrow';
+      const label = document.createElement('th');
+      label.className = 'rowitem';
+      label.scope = 'row';
+      label.textContent = categories[a].items[i];
+      label.title = label.textContent;
+      row.append(label);
+      for (const b of colCats) {
+        for (let j = 0; j < size; j++) {
+          const cell = b > a ? cellButton(a, i, b, j) : document.createElement('td');
+          if (b <= a) cell.className = 'empty';
+          if (j === size - 1) cell.classList.add('endgroup');
+          row.append(cell);
+        }
+      }
+    }
+  }
+  grid.replaceChildren(table);
+}
+
+function switchComparison() {
+  renderGrid();
+  $('grid').scrollTo(0, 0);
+}
+comparison.addEventListener('change', switchComparison);
+compactGrid.addEventListener('change', switchComparison);
 function renderResult(){let host=$('result');host.replaceChildren();let table=document.createElement('table');table.className='result';let tr=document.createElement('tr');categories.forEach(c=>{let th=document.createElement('th');th.textContent=c.name;tr.append(th)});table.append(tr);for(let i=0;i<size;i++){let row=document.createElement('tr'),first=document.createElement('td');first.textContent=categories[0].items[i];row.append(first);for(let b=1;b<categories.length;b++){let td=document.createElement('td');let matches=[];for(let j=0;j<size;j++)if(derived.get(key(0,i,b,j))===1)matches.push(categories[b].items[j]);td.textContent=matches.length===1?matches[0]:'?';row.append(td)}table.append(row)}host.append(table)}
 function save(){let data={version:1,size,categories,manual:[...manual],notes:$('notes').value};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='logikraetsel.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function load(file){if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!Number.isInteger(d.size)||d.size<2||d.size>12||!Array.isArray(d.categories)||d.categories.length<2||d.categories.length>10||d.categories.some(c=>typeof c.name!=='string'||!Array.isArray(c.items)||c.items.length!==d.size||c.items.some(v=>typeof v!=='string')))throw Error('Ungültiges Datenformat');size=d.size;categories=d.categories;$('size').value=size;manual=new Map((d.manual||[]).filter(([k,v])=>typeof k==='string'&&(v===1||v===-1)));$('notes').value=d.notes||'';history=[];editCategories();compute();render()}catch(e){alert('Datei konnte nicht geladen werden: '+e.message)}};reader.readAsText(file)}
