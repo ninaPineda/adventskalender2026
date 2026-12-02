@@ -26,6 +26,9 @@
   --skin: #f4c397;
   --cheek: #df8667;
   --ink: #403b2a;
+  --solver-paper: var(--paper);
+  --solver-secondary: #555b50;
+  --solver-no: #f9e3ea;
   --clear: transparent;
   --overlay: #172015b8;
   --shadow-color: var(--border);
@@ -102,6 +105,9 @@ html[data-theme="dark"] {
   --selected: #424d33;
   --selected-border: #829261;
   --berry: #ee7e9d;
+  --solver-paper: var(--selected);
+  --solver-secondary: var(--muted);
+  --solver-no: #462a37;
   --on-primary: #1d2818;
   --shadow-color: #11160e;
   --button-shadow-color: #536337;
