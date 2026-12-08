@@ -14,6 +14,8 @@ for (let day = 1; day <= 24; day++) {
   }
 }
 assert.equal(new Set([2, ...Array.from({length:21},(_,i)=>i+4)].map(day=>read(`tage/content/${day}.html`))).size,22);
+// Hinweise kosten 1, 3 und 5 Sterne: so viel ist nach 0, 1, 2 oder 3 Hinweisen ausgegeben.
+const spent = [0, 1, 4, 9];
 function element() {
   return {dataset:{},children:[],listeners:{},classList:{add(){},remove(){},toggle(){}},
     setAttribute(){},before(){},remove(){},addEventListener(n,f){this.listeners[n]=f},appendChild(e){this.children.push(e)},scrollTo(){},querySelectorAll(){return []}};
@@ -50,26 +52,28 @@ function session(day, balance=30, storage={}, intro=[], character="santa", progr
 }
 const s=session(2);
 s.send('Hilfe');s.flush();s.send('Nein');s.flush();assert.equal(s.balance(),30);
+assert.ok(s.messages().some(m=>m.text?.includes('Das kostet 1 Stern.')));
 for(let i=1;i<=3;i++){
  s.send('Hilfe');s.flush();s.send('Ja');s.flush();
- assert.equal(s.balance(),30-i*5);assert.equal(s.ctx.hintCounts[2],i);
+ assert.equal(s.balance(),30-spent[i]);assert.equal(s.ctx.hintCounts[2],i);
+ if(i<3){s.send('Hilfe');s.flush();assert.ok(s.messages().at(-1).text.includes(`Das kostet ${[1,3,5][i]} Stern${i?'e':''}.`));s.send('Nein');s.flush();}
  assert.equal(s.messages().filter(m=>m.kind==='hostel-grid').length,i===3?1:0);
  assert.ok(s.messages().some(m=>m.text.startsWith(`Hinweis ${i}/3:`)));
 }
-s.send('Hilfe');s.flush();assert.equal(s.balance(),15);
-s.send('Lösung');s.flush();assert.equal(s.balance(),25);assert.ok(s.ctx.opened.has(2));
-s.send('Lösung');s.flush();assert.equal(s.balance(),25);
-const poor=session(7,4);poor.send('Hilfe');poor.flush();poor.send('Ja');poor.flush();
-assert.equal(poor.balance(),4);assert.equal(poor.ctx.hintCounts[7],undefined);
-poor.send('ab-47-216');poor.flush();assert.equal(poor.balance(),4);assert.ok(!poor.ctx.opened.has(7));
-const rapid=session(7);rapid.send('Hilfe');rapid.send('Ja');rapid.send('Ja');rapid.flush();assert.equal(rapid.balance(),25);
+s.send('Hilfe');s.flush();assert.equal(s.balance(),21);
+s.send('Lösung');s.flush();assert.equal(s.balance(),31);assert.ok(s.ctx.opened.has(2));
+s.send('Lösung');s.flush();assert.equal(s.balance(),31);
+const poor=session(7,0);poor.send('Hilfe');poor.flush();poor.send('Ja');poor.flush();
+assert.equal(poor.balance(),0);assert.equal(poor.ctx.hintCounts[7],undefined);
+poor.send('ab-47-216');poor.flush();assert.equal(poor.balance(),0);assert.ok(!poor.ctx.opened.has(7));
+const rapid=session(7);rapid.send('Hilfe');rapid.send('Ja');rapid.send('Ja');rapid.flush();assert.equal(rapid.balance(),29);
 const quiz=session(3);quiz.send('Erzähl mir irgendwas Nettes');quiz.flush();assert.equal(quiz.ctx.wrongAttempts[3],undefined);quiz.send('Dover');quiz.flush();assert.equal(quiz.ctx.wrongAttempts[3],1);
 for(const answer of ['Eurostar','Ärmelkanal','Dover']){quiz.send(answer);quiz.flush();}
 assert.ok(quiz.ctx.opened.has(3));assert.ok(!quiz.ctx.opened.has(2));assert.equal(quiz.balance(),39);
 // A restored conversation and separately persisted hint count continue at hint two.
 const restored=session(2,25,s.storage);restored.ctx.hintCounts[2]=1;restored.ctx.hints.add(2);
 restored.send('Hilfe');restored.flush();restored.send('Ja');restored.flush();
-assert.equal(restored.ctx.hintCounts[2],2);assert.equal(restored.balance(),20);
+assert.equal(restored.ctx.hintCounts[2],2);assert.equal(restored.balance(),22);
 console.log('OK: 24 hint/solution records; placeholders; ordered paid hints; cancellation; insufficient stars; repeat submissions; reload; ordered day-3 quiz and rewards.');
 
 // Previously opened introductions replay if no conversation has started.
@@ -110,7 +114,7 @@ const warehouseHints=session(4);
 for (let i=1;i<=3;i++) {
   warehouseHints.send('Hilfe');warehouseHints.flush();warehouseHints.send('Ja');warehouseHints.flush();
   assert.ok(warehouseHints.messages().some(m=>m.text.includes(hintsData[4][i-1])));
-  assert.equal(warehouseHints.balance(),30-i*5);
+  assert.equal(warehouseHints.balance(),30-spent[i]);
 }
 console.log('OK: Rudolf coordinates, wrong answers, three ordered hints, separate completion and single reward.');
 
@@ -125,7 +129,7 @@ for(let i=0;i<3;i++) {
   rideHints.send('Hilfe');rideHints.flush();rideHints.send('Ja');rideHints.flush();
   assert.ok(rideHints.messages().some(m=>m.text.includes(hintsData[5][i])));
 }
-assert.equal(rideHints.balance(),15);
+assert.equal(rideHints.balance(),30-spent[3]);
 console.log('OK: day five full name, wrong answers, ordered hints, single reward and separate Rudolf progress.');
 
 // The photo is sent only on request, and hints are shared across the two contacts.
@@ -145,15 +149,15 @@ santa.send('Köln');santa.flush();
 assert.ok(!progress.opened.has(6));
 assert.ok(santa.messages().some(m=>m.text?.includes('dem Nikolaus Bescheid')));
 santa.send('Hilfe');santa.flush();santa.send('Ja');santa.flush();
-assert.equal(progress.hintCounts[6],1);assert.equal(santa.balance(),25);
+assert.equal(progress.hintCounts[6],1);assert.equal(santa.balance(),29);
 nicholas.send('Hilfe');nicholas.flush();nicholas.send('Ja');nicholas.flush();
 assert.equal(progress.hintCounts[6],2);
 assert.ok(nicholas.messages().some(m=>m.text?.includes(hintsData[6][1])));
 nicholas.send('Berlin');nicholas.flush();assert.ok(!progress.opened.has(6));
 nicholas.send('KOELN!');nicholas.flush();
-assert.ok(progress.opened.has(6));assert.equal(nicholas.balance(),35);
+assert.ok(progress.opened.has(6));assert.equal(nicholas.balance(),37);
 assert.ok(!JSON.parse(questStorage.advent_state).quest.confirmationRead);
-nicholas.send('Köln');nicholas.flush();assert.equal(nicholas.balance(),35);
+nicholas.send('Köln');nicholas.flush();assert.equal(nicholas.balance(),37);
 assert.equal(nicholas.nodes['#chatComposer'].hidden,false);
 const reunion=session(6,35,questStorage,[],'santa',progress);reunion.flush();
 assert.ok(reunion.messages().some(m=>m.text?.includes('gerade den Nikolaus getroffen')));

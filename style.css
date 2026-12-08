@@ -99,7 +99,7 @@ body.day-page { padding: 0; }
 .typing-indicator span:nth-child(3) { animation-delay: var(--typing-delay-third); }
 @keyframes typing { to { transform: translateY(calc(-1 * var(--space-xs))); opacity: .4; } }
 /* Profile, leaderboard and help */
-.profile-paper, .question, .help-card { padding: var(--space-xl); margin-block: var(--space-xl); background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.profile-paper, .help-card { padding: var(--space-xl); margin-block: var(--space-xl); background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 .profile-card { display: grid; gap: var(--space-md); }
 .profile-name-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); }
 .profile-calendar { margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: var(--border-thin) solid var(--border); }
@@ -130,22 +130,22 @@ button:disabled { opacity: .5; cursor: default; }
 .help-card summary { cursor: pointer; font-weight: var(--weight-bold); }
 .help-card p { margin: var(--space-lg) 0 0; color: var(--muted); }
 /* Specialized puzzle layouts */
-.assignment-open, .assignment-check { padding: var(--detail-padding-1) var(--detail-padding-2); border: 0; border-radius: var(--radius-card); color: var(--on-primary); background: var(--primary); font: 600 var(--detail-font-1) var(--font-family); cursor: pointer; }
+.assignment-open, .assignment-check { padding: var(--detail-padding-1) var(--detail-padding-2); border: 0; border-radius: var(--radius-pill); color: var(--on-primary); background: var(--primary); font: 600 var(--detail-font-1) var(--font-family); cursor: pointer; }
 .assignment-open { margin-top: var(--detail-margin-top-1); }
 .assignment-dialog { width: min(96vw, var(--assignment-width)); max-width: 100vw; height: min(92svh, var(--assignment-height)); max-height: 100svh; margin: auto; padding: 0; border: var(--border-thin) solid var(--border); border-radius: var(--radius-card); color: var(--text); background: var(--canvas); box-shadow: var(--shadow-card); }
 .assignment-dialog[open] { display: flex; flex-direction: column; }
 .assignment-dialog::backdrop { background: var(--overlay); backdrop-filter: var(--backdrop-filter); }
-.assignment-header { display: flex; justify-content: space-between; align-items: center; padding: var(--space-lg) var(--detail-padding-3); background: var(--primary); color: var(--on-primary); flex-shrink: 0; }
-.assignment-header small { color: var(--gold); font-size: var(--detail-font-size-1); letter-spacing: .12em; }
+.assignment-header { display: flex; justify-content: space-between; align-items: center; padding: var(--space-lg) var(--detail-padding-3); background: var(--surface); color: var(--text); border-bottom: var(--border-thin) solid var(--border); flex-shrink: 0; }
+.assignment-header small { color: var(--muted); font-size: var(--detail-font-size-1); letter-spacing: .12em; }
 .assignment-header h2 { color: inherit; font: 650 var(--detail-font-2) var(--font-family); margin: var(--detail-margin-1) 0 0; }
-.assignment-close { width: var(--dialog-close-width); height: var(--dialog-close-height); border: 0; border-radius: var(--radius-card); background: var(--border); color: var(--on-primary); font-size: var(--detail-font-size-2); cursor: pointer; }
+.assignment-close { width: var(--dialog-close-width); height: var(--dialog-close-height); border: 0; border-radius: var(--radius-card); background: var(--soft); color: var(--text); font-size: var(--detail-font-size-2); cursor: pointer; }
 .assignment-body { padding: var(--space-lg) var(--detail-padding-3); overflow-y: auto; flex: 1; min-height: 0; }
 .assignment-intro { font: var(--detail-font-3)/1.5 var(--font-family); color: var(--muted); margin: 0 0 var(--space-lg); }
 .assignment-people { display: grid; gap: var(--space-lg); }
 .assignment-person { padding: var(--space-lg); border: var(--border-thin) solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
 .assignment-person h3 { margin: 0 0 var(--detail-margin-2); font: 650 var(--space-lg) var(--font-family); }
 .assignment-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--detail-gap-1); }
-.assignment-field, .assignment-option { display: flex; flex-direction: column; align-items: center; gap: var(--detail-gap-2); padding: var(--space-sm); border: var(--border-thin) solid var(--border); border-radius: var(--radius-card); color: var(--text); background: var(--soft); cursor: pointer; min-width: 0; font-family: var(--font-family); }
+.assignment-field, .assignment-option { display: flex; flex-direction: column; align-items: center; gap: var(--detail-gap-2); padding: var(--space-sm); border: var(--border-thin) solid var(--border); border-radius: var(--radius-card); color: var(--text); background: var(--surface); cursor: pointer; min-width: 0; font-family: var(--font-family); }
 .assignment-field:hover, .assignment-option:hover { border-color: var(--primary); background: var(--selected); }
 .assignment-field strong, .assignment-option strong { font-size: var(--detail-font-size-3); line-height: 1.35; }
 .assignment-field small, .assignment-option small { font-size: var(--detail-font-size-4); color: var(--muted); }
@@ -161,7 +161,6 @@ button:disabled { opacity: .5; cursor: default; }
 .assignment-option[aria-pressed="true"] { border: var(--border-width) solid var(--primary); background: var(--selected); }
 .assignment-back, .assignment-clear { color: var(--primary); background: transparent; border: 0; padding: var(--detail-padding-4) 0; text-decoration: underline; cursor: pointer; font: var(--detail-font-3) var(--font-family); }
 .assignment-clear { margin-top: var(--space-lg); }
-.chat-message p { white-space: pre-line; }
 @media (max-width: 600px) {
   .assignment-dialog { width: 100vw; height: 100svh; border: 0; border-radius: var(--radius-card); }
   .assignment-header { padding-top: max(var(--space-lg), env(safe-area-inset-top)); }
@@ -202,7 +201,7 @@ button:disabled { opacity: .5; cursor: default; }
   gap: var(--detail-gap-4);
   padding: var(--space-md);
   color: var(--text);
-  background: var(--border);
+  background: var(--surface);
   border-bottom: var(--border-thin) solid var(--border);
 }
 
@@ -212,6 +211,9 @@ button:disabled { opacity: .5; cursor: default; }
   gap: var(--detail-gap-5);
   height: calc(100% - var(--detail-height-7));
   padding: var(--space-md);
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
 }
 
 .geo-answer-panel .guess-map {
@@ -281,7 +283,7 @@ button:disabled { opacity: .5; cursor: default; }
   max-height: 100svh;
   margin: auto;
   padding: var(--space-lg);
-  color: var(--on-primary);
+  color: var(--text);
   background: var(--surface);
   border: var(--border-thin) solid var(--border);
   border-radius: var(--radius-card);
@@ -290,7 +292,7 @@ button:disabled { opacity: .5; cursor: default; }
 .chat-gallery[open] { display: flex; flex-direction: column; gap: var(--detail-gap-5); }
 .chat-gallery::backdrop { background: var(--overlay); backdrop-filter: var(--backdrop-filter); }
 .gallery-toolbar { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-.gallery-counter { color: var(--gold); font: 600 var(--detail-font-1) var(--font-family); }
+.gallery-counter { color: var(--muted); font: 600 var(--detail-font-1) var(--font-family); }
 .chat-gallery button {
   display: grid;
   place-items: center;
@@ -316,23 +318,11 @@ button:disabled { opacity: .5; cursor: default; }
   .chat-gallery { width: 100vw; height: 100svh; border: 0; border-radius: var(--radius-card); padding: max(var(--detail-padding-6), env(safe-area-inset-top)) var(--space-sm) max(var(--detail-padding-1), env(safe-area-inset-bottom)); }
 }
 
-/* Shared puzzle surface rules */
+/* Gemeinsame Regeln für alle Dialoge */
 dialog { color: var(--text); background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 dialog::backdrop { background: var(--overlay); backdrop-filter: var(--backdrop-filter); }
-.assignment-header, .geo-dialog-bar { background: var(--surface); color: var(--text); border-bottom: var(--border-thin) solid var(--border); }
-.assignment-header small { color: var(--muted); }
-.assignment-close { color: var(--text); background: var(--soft); }
-.assignment-open, .assignment-check { border-radius: var(--radius-pill); font-family: var(--font-family); }
-.assignment-field, .assignment-option, .assignment-person, .assignment-footer, .geo-answer-panel { background: var(--surface); color: var(--text); border-color: var(--border); }
-.assignment-option[aria-pressed='true'] { background: var(--selected); border-color: var(--primary); }
-.chat-gallery { color: var(--text); background: var(--surface); }
-.chat-gallery button { color: var(--on-primary); }
-.chat-gallery .gallery-caption, .gallery-counter { color: var(--muted); }
 .day-page .bottombar { display: none; }
-.slide-left main, .slide-right main { animation: enter var(--motion) ease-out; }
-@keyframes enter { from { opacity: 0; transform: translateY(var(--space-sm)); } }
 @media (max-width: 430px) {
-
   .chat-row { gap: var(--space-md); padding: var(--space-md); }
   .chat-header { gap: var(--space-sm); padding-inline: var(--space-md); }
   .profile-name-row { grid-template-columns: 1fr; }

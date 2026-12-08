@@ -85,6 +85,17 @@ function hintsUsed(day) {
   return Number(hintCounts[day]) || 0;
 }
 
+// Preis der Hinweise: der erste 1 Stern, der zweite 3, der dritte 5.
+const HINT_COSTS = [1, 3, 5];
+
+function hintCost(day) {
+  return HINT_COSTS[Math.min(hintsUsed(day), HINT_COSTS.length - 1)];
+}
+
+function starsText(count) {
+  return count === 1 ? "1 Stern" : `${count} Sterne`;
+}
+
 function readChatLog(storageKey, version) {
   try {
     const saved = store.read().chats?.[storageKey];
@@ -114,7 +125,7 @@ async function restoreChatLog(day, character, script) {
   }
   if (day === 2) {
     try {
-      const { defaultAssignmentAnswer } = await import("./scripts/2.js?v=progress-restore1");
+      const { defaultAssignmentAnswer } = await import("./scripts/2.js?v=2026-12-09");
       answers = [defaultAssignmentAnswer()];
     } catch {
       return chatLog;
@@ -314,7 +325,7 @@ function setupSantaChat(setupDay) {
       appendBubble("Mehr Hinweise habe ich heute nicht. Mein Weisheitsvorrat ist leer. 🎅", "santa");
       return;
     }
-    if (!updatePoints(-5)) {
+    if (!updatePoints(-hintCost(day))) {
       appendBubble("Du hast leider nicht genug Sterne für einen Hinweis. ⭐", "santa");
       return;
     }
@@ -377,7 +388,7 @@ function setupSantaChat(setupDay) {
         setTimeout(() => appendBubble("Alles klar, dann behalte ich den Tipp erstmal. 🎁", "santa"), 720);
         return;
       }
-      setTimeout(() => appendBubble("Meinst du ja oder nein? Der Tipp kostet 5 Sterne. ⭐", "santa"), 720);
+      setTimeout(() => appendBubble(`Meinst du ja oder nein? Der Tipp kostet ${starsText(hintCost(day))}. ⭐`, "santa"), 720);
       return;
     }
     if (["hilfe", "hilf", "tipp", "hint", "hinweis"].includes(normalizedText)) {
@@ -388,7 +399,7 @@ function setupSantaChat(setupDay) {
       chatLog.pendingHint = true;
       saveChat();
       setTimeout(() => {
-        appendBubble("Soll ich dir wirklich einen Hinweis schicken? Das kostet 5 Sterne. Antworte mit „Ja“ oder „Nein“. ⭐", "santa");
+        appendBubble(`Soll ich dir wirklich einen Hinweis schicken? Das kostet ${starsText(hintCost(day))}. Antworte mit „Ja“ oder „Nein“. ⭐`, "santa");
       }, 720);
       return;
     }
@@ -570,7 +581,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let setupDay;
   if (script?.hasAttribute("data-day-script") && script.dataset.pending !== "true") {
     try {
-      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=voice-messages-1`));
+      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=2026-12-09`));
     } catch (error) {
       console.error("Tages-Skript konnte nicht geladen werden", error);
       script.dataset.pending = "true";

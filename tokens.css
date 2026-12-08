@@ -40,10 +40,8 @@
   --shadow-button: 0 .22rem 0 var(--button-shadow-color);
   --shadow-paper: .08rem .17rem .06rem var(--paper-shadow-color);
   --paper-shadow-color: #353b302b;
-  --shadow-none: none;
   --backdrop-filter: blur(4px);
   --font-family: 'Advent Pro', 'Arial Narrow', sans-serif;
-  --font-mono: ui-monospace, monospace;
   --text-xs: .85rem;
   --text-sm: 1rem;
   --text-base: 1.125rem;
@@ -84,7 +82,6 @@
   --pressed-offset: .2rem;
   --bubble-width: 85%;
   /* Compatibility names used by the existing puzzle scripts. */
-  --bg: var(--canvas);
   --accent: var(--berry);
   --holly: var(--berry);
   --evergreen: var(--primary);
@@ -180,8 +177,6 @@ html[data-theme="dark"] {
   --call-fallback:#667b77;
   --call-top-shade:#06191877;
   --call-bottom-shade:#071d21ef;
-  --call-shadow-color:#0004;
-  --call-portrait-shade:#000a;
   --call-black:#000;
   --call-hover:#41665e;
   --call-success-bg:#112b29ed;

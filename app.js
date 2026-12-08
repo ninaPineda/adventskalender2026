@@ -34,9 +34,7 @@ const opened = new Set(progress.opened || []);
 const wrongAttempts = progress.wrongAttempts || {};
 const hintCounts = progress.hintCounts || {};
 let allPoints = progress.points ?? 10;
-const SLIDE = "advent_slide";
 const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => document.querySelectorAll(sel);
 const save = () => store.update({ opened: [...opened], points: allPoints, hintCounts, wrongAttempts });
 
 function solvedDays() {
@@ -53,10 +51,14 @@ function updatePoints(amount) {
 
 // Fortschritt und Sterne oben in der Leiste.
 function renderShell() {
-  const solved = solvedDays();
-  $(".progress-count") && ($(".progress-count").textContent = `${solved.length}/24`);
-  $(".progress-count")?.style.setProperty("--done", `${(solved.length / 24) * 100}%`);
-  $(".coin-count") && ($(".coin-count").textContent = allPoints);
+  const solved = solvedDays().length;
+  const progressCount = $(".progress-count");
+  if (progressCount) {
+    progressCount.textContent = `${solved}/24`;
+    progressCount.style.setProperty("--done", `${(solved / 24) * 100}%`);
+  }
+  const coinCount = $(".coin-count");
+  if (coinCount) coinCount.textContent = allPoints;
 }
 
 // ---------------------------------------------------------------------------
@@ -334,16 +336,6 @@ function setupNameChange() {
   });
 }
 
-// Seitenwechsel-Animation der unteren Navigation.
-function setupSlide() {
-  const side = sessionStorage.getItem(SLIDE);
-  sessionStorage.removeItem(SLIDE);
-  if (side) document.body.classList.add(`slide-${side}`);
-  $$("[data-slide]").forEach((link) => {
-    link.addEventListener("click", () => sessionStorage.setItem(SLIDE, link.dataset.slide));
-  });
-}
-
 // ---------------------------------------------------------------------------
 // Freigabe der Tage und Chat-Übersicht
 // ---------------------------------------------------------------------------
@@ -425,7 +417,6 @@ function renderTestPanel() {
 // Start
 // ---------------------------------------------------------------------------
 document.addEventListener("DOMContentLoaded", async () => {
-  setupSlide();
   await loadInitialProgress();
   renderShell();
   renderProfile();

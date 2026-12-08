@@ -22,7 +22,7 @@ Das funktioniert lokal und auf der veröffentlichten Seite gleich.
 1. Tag fertig bauen und im Testmodus ausprobieren.
 2. Tagesnummer in `CHAT_DAYS` ganz oben in `app.js` beim passenden Kontakt eintragen.
 3. Alle Dateien hochladen. Spieler sehen den Tag automatisch ab Mitternacht (Berliner Zeit) an seinem Datum.
-4. Nach Änderungen an `app.js`, `gamey.js`, `storage.js` oder `style.css` die Versionsnummer `?v=...` in den HTML-Dateien ändern, damit die Browser der Spieler die neue Datei laden.
+4. Vor dem Hochladen überall die Versionsnummer `?v=2026-12-09` durch das heutige Datum ersetzen (Suchen und Ersetzen im ganzen Ordner). Dann laden die Browser der Spieler sicher die neuen Dateien.
 
 ## Wo ändere ich was?
 
@@ -30,7 +30,8 @@ Das funktioniert lokal und auf der veröffentlichten Seite gleich.
 | --- | --- |
 | Texte, Fotos und Rätsel eines Tages | `tage/content/1.html` bis `24.html` |
 | Akzeptierte Antworten | `solutions.json` |
-| Drei Hinweise je Tag | `hints.json` |
+| Drei Hinweise je Tag (immer genau drei) | `hints.json` |
+| Preise der Hinweise (1, 3 und 5 Sterne) | `HINT_COSTS` in `tage/gamey.js` |
 | Eigenes Verhalten eines Rätsels | `tage/scripts/<Tag>.js` |
 | Chat, Nachrichten, Hinweise und Bildergalerie | `tage/gamey.js` |
 | Welche Tage in welchem Chat stehen (`CHAT_DAYS`) | `app.js` (ganz oben) |
