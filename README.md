@@ -4,16 +4,25 @@ Das Projekt besteht aus HTML, CSS und JavaScript. Es braucht kein Framework und 
 
 ## Lokal starten
 
-Im Projektordner `python3 scripts/serve.py` ausführen. Der Server zeigt die passende Adresse für den ausgecheckten Branch an.
+Im Projektordner `python3 scripts/serve.py` ausführen und im Browser `http://127.0.0.1:8000` öffnen. Beenden mit Strg+C.
 
-| Branch | Adresse | Freigabe |
-| --- | --- | --- |
-| `dev` | `http://127.0.0.1:8000` | Alle eingetragenen Rätsel sind zum Testen verfügbar. Spielstände bleiben lokal. |
-| `main` | `http://127.0.0.1:8001` | Rätsel werden ab ihrem Kalendertag um Mitternacht in Berlin freigegeben, wie auf der veröffentlichten Seite. |
+## Testmodus: beliebige Tage ausprobieren
 
-Auf `dev` kannst du mit [dieser URL für Tag 9](http://127.0.0.1:8000/tage/template.html?contact=santa&tag=9) direkt zum Rätsel springen. Für andere Tage ersetzt du die Zahl und wählst den passenden Kontakt. Nach einem Branch-Wechsel den Server neu starten.
+Im Profil als Namen `test` speichern (Groß- und Kleinschreibung egal). Dann gilt:
 
-Fertige Rätsel einzeln auf `dev` committen. Wenn du ein einzelnes fertiges Rätsel veröffentlichen willst, übernimm seinen Commit mit `git cherry-pick <Commit>` auf `main` und pushe `main`. Wenn alles auf `dev` fertig ist, kannst du die Branches mit `git merge dev` auf `main` zusammenführen. Die Freigaberegel gilt automatisch.
+- Alle Tage sind sofort offen, egal welches Datum ist. Auch noch nicht fertige Platzhalter-Tage erscheinen im Chat mit dem Weihnachtsmann.
+- Oben in den Chats gibt es einen Kasten mit einem Knopf für jeden Tag und einen Knopf „Test-Spielstand zurücksetzen“.
+- Nichts wird an die Bestenliste geschickt. Ein Eintrag namens „test“ wird in der Bestenliste auch nie angezeigt.
+- Dein echter Spielstand wird beiseitegelegt. Wenn du im Profil wieder deinen echten Namen speicherst, ist er unverändert zurück.
+
+Das funktioniert lokal und auf der veröffentlichten Seite gleich.
+
+## Neuen Tag veröffentlichen
+
+1. Tag fertig bauen und im Testmodus ausprobieren.
+2. Tagesnummer in `CHAT_DAYS` ganz oben in `app.js` beim passenden Kontakt eintragen.
+3. Alle Dateien hochladen. Spieler sehen den Tag automatisch ab Mitternacht (Berliner Zeit) an seinem Datum.
+4. Nach Änderungen an `app.js`, `gamey.js`, `storage.js` oder `style.css` die Versionsnummer `?v=...` in den HTML-Dateien ändern, damit die Browser der Spieler die neue Datei laden.
 
 ## Wo ändere ich was?
 
@@ -24,15 +33,16 @@ Fertige Rätsel einzeln auf `dev` committen. Wenn du ein einzelnes fertiges Rät
 | Drei Hinweise je Tag | `hints.json` |
 | Eigenes Verhalten eines Rätsels | `tage/scripts/<Tag>.js` |
 | Chat, Nachrichten, Hinweise und Bildergalerie | `tage/gamey.js` |
-| Profil, Punkte, Bestenlistenabruf und Chat-Auswahl | `app.js` |
-| Spielstand speichern und alte Daten übernehmen | `storage.js` |
+| Welche Tage in welchem Chat stehen (`CHAT_DAYS`) | `app.js` (ganz oben) |
+| Profil, Punkte, Bestenliste, Testmodus und Chat-Übersicht | `app.js` |
+| Spielstand speichern, Testmodus-Ablage, alte Daten übernehmen | `storage.js` |
 | Aussehen und mobile Darstellung | `style.css` |
 | Automatischer Nachtmodus | `theme.js` |
 | Darstellung der Bestenliste | `highscores.html` |
 
 ## Nur ein gespeicherter Spielstand
 
-Im Local Storage steht jetzt ausschließlich der eigene Eintrag `advent_state`. Andere Anwendungen dürfen ihre Einträge behalten. Der Spielstand enthält:
+Im Local Storage steht der eigene Eintrag `advent_state`. Nur während des Testmodus kommt `advent_state_before_test` dazu (der beiseitegelegte echte Spielstand). Andere Anwendungen dürfen ihre Einträge behalten. Der Spielstand enthält:
 
 ```js
 {
@@ -62,9 +72,9 @@ Die alten Einträge werden einmalig übernommen und erst nach erfolgreichem Spei
 2. Antworten in `solutions.json` und Hinweise in `hints.json` anpassen.
 3. Für normale Textantworten reicht `data-answer-mode="text"` im Tagesinhalt. Mehrstufige Antworten stehen als Liste von Listen in `solutions.json`: jede innere Liste enthält die akzeptierten Varianten eines Schritts.
 4. Nur bei besonderem Verhalten ein Tagesmodul mit `export function setupDay(...)` anlegen und im Tagesinhalt `data-day-script` setzen.
-5. Die Zuordnung zu Weihnachtsmann, Rudolf oder Nikolaus steht in `daysForChat()` in `app.js`.
+5. Die Zuordnung zu Weihnachtsmann, Rudolf oder Nikolaus steht in `CHAT_DAYS` ganz oben in `app.js`.
 
-`releasedChatDay()` prüft auf der veröffentlichten Seite das Berliner Datum. Die lokale Vorschau wird beim Ausliefern und ausschließlich auf `dev` aktiviert.
+`releasedChatDay()` prüft das Berliner Datum. Nur im Testmodus (Name `test`) sind alle Tage sofort offen.
 
 ## Prüfen
 
@@ -74,7 +84,7 @@ Alle Tests ohne zusätzliche Installation ausführen:
 for test in tests/*.cjs; do node "$test" || exit 1; done
 ```
 
-Die Tests prüfen Rätsel, Hinweise, Chatverläufe, Wiederherstellung, Speicherübernahme und Nachtmodus. Eine Sichtprüfung im Browser ergänzt diese Logiktests, besonders bei Änderungen an HTML oder CSS.
+Die Tests prüfen Rätsel, Hinweise, Chatverläufe, Wiederherstellung, Speicherübernahme, Testmodus und Nachtmodus. Eine Sichtprüfung im Browser ergänzt diese Logiktests, besonders bei Änderungen an HTML oder CSS.
 
 ## Design anpassen
 
@@ -100,4 +110,4 @@ Der Chat verlinkt auf `tage/santa-call.html`. Der simulierte Videoanruf benötig
 - `advent_state.santaMaze`: Position, Blickrichtung, Schritte und Abschluss. Der überarbeitete Grundriss verwendet Speicherversion 2 und startet ältere Labyrinthpositionen am Eingang neu. Ein erneuter Durchlauf vergibt keine zusätzlichen Sterne. Bereits früher gelöste Tage bleiben gelöst.
 - `tests/maze.cjs` und `tests/maze-call.cjs`: Erreichbarkeit, Kollisionen, Lösungsweg, Fortsetzen und einmalige Belohnung.
 
-Direkte lokale Vorschau: `http://localhost:8000/tage/santa-call.html`.
+Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/santa-call.html`.

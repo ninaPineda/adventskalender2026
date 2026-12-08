@@ -1,5 +1,5 @@
 const recordings = [
-  "InDerWeihnachtsBa\u0308ckerei.MP3",
+  "InDerWeihnachtsBaeckerei.MP3",
   "AllIWantForChristmas.MP3",
   "RockingAroundTheChristmasTree.MP3",
 ];

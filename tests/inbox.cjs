@@ -2,9 +2,10 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync(require('node:path').join(__dirname, '../app.js'), 'utf8');
+const chatDays = source.slice(source.indexOf('const CHAT_DAYS'), source.indexOf('// ---', source.indexOf('const CHAT_DAYS')));
 function state(now, solved=[], preview=false) {
-  const context = vm.createContext({Intl, Date:class extends Date { constructor(){super(now)} }, opened:new Set(solved), adventDevPreview:preview});
-  vm.runInContext(source.slice(source.indexOf('function releasedChatDay()'), source.indexOf('function renderChatInbox()')), context);
+  const context = vm.createContext({Intl, Date:class extends Date { constructor(){super(now)} }, opened:new Set(solved), isTestPlayer:()=>preview});
+  vm.runInContext(chatDays + source.slice(source.indexOf('function releasedChatDay()'), source.indexOf('function renderChatInbox()')), context);
   return vm.runInContext('[releasedChatDay(), currentChatDay(), currentChatDay("rudolf")]', context);
 }
 assert.equal(String(state('2026-11-30T22:59:00Z')), '0,0,0');
@@ -16,22 +17,29 @@ assert.equal(String(state('2026-11-30T22:59:00Z', [1,2,3,5,6,7,8], true)), '24,9
 assert.equal(String(state('2027-01-01T00:00:00Z', [1,2,3,5,6,7,8])), '24,9,4');
 console.log('OK: Berlin midnight release, hidden future days, catch-up order, separate Santa and Rudolf conversations.');
 
-const list = {innerHTML:""};
-const context = vm.createContext({Intl, Date, adventDevPreview:true, opened:new Set([1,2,3,5,7,8]), store:{read(){return {}}},document:{getElementById(){return list},addEventListener(){}}});
-vm.runInContext(source.slice(source.indexOf('function releasedChatDay()')), context);
+const list = {innerHTML:"", addEventListener(){}};
+const context = vm.createContext({Intl, Date, isTestPlayer:()=>true, opened:new Set([1,2,3,5,7,8]), store:{read(){return {}}},document:{getElementById(){return list},addEventListener(){}}});
+vm.runInContext(chatDays + source.slice(source.indexOf('function releasedChatDay()')), context);
 vm.runInContext('renderChatInbox()', context);
 assert.ok(list.innerHTML.includes('contact=santa'));
 assert.ok(list.innerHTML.includes('contact=rudolf'));
 assert.equal((list.innerHTML.match(/unread-badge/g)||[]).length,3);
+assert.equal(String(vm.runInContext('daysForChat("santa")', context)), '1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24');
 assert.equal((list.innerHTML.match(/class="inbox-avatar"/g)||[]).length, 3);
 assert.ok(list.innerHTML.includes('assets/avatars/rudolf.png'));
 assert.ok(list.innerHTML.includes('tage/ProfilePic.jpeg'));
-console.log('OK: preview lists all three contacts and shows unread missions for each.');
+assert.ok(list.innerHTML.includes('class="test-panel"'));
+assert.ok(list.innerHTML.includes('contact=santa&amp;tag=12'), 'test mode can open placeholder days');
+assert.ok(list.innerHTML.includes('contact=rudolf&amp;tag=4'));
+console.log('OK: test mode lists all three contacts, unread missions and a link for every day.');
 
 assert.equal(String(state('2026-12-05T12:00:00Z', [1,2,3])), '5,5,4');
 assert.equal(String(state('2026-12-05T12:00:00Z', [1,2,3,5])), '5,5,4');
 assert.equal(String(state('2026-12-05T12:00:00Z', [1,2])), '5,3,4');
-assert.equal(String(vm.runInContext('daysForChat("santa")', context)), '1,2,3,5,6,7,8,9');
+context.isTestPlayer=()=>false;
+assert.equal(String(vm.runInContext('daysForChat("santa")', context)), '1,2,3,5,6,7,8,9,10');
+assert.ok(!vm.runInContext('renderTestPanel()', context));
+context.isTestPlayer=()=>true;
 console.log('OK: day five appends to Santa; Rudolf day four excluded from Santa history.');
 
 assert.equal(String(state('2026-12-06T12:00:00Z', [1,2,3,5])), '6,6,4');

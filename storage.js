@@ -12,6 +12,29 @@ const store = {
   saveChat(id, chat) {
     this.update({ chats: { ...this.read().chats, [id]: chat } });
   },
+
+  // Testmodus: Der echte Spielstand wird beiseitegelegt und kommt zurück,
+  // sobald man im Profil wieder einen echten Namen speichert.
+  parkedKey: "advent_state_before_test",
+  startTest(testName) {
+    localStorage.setItem(this.parkedKey, JSON.stringify(this.read()));
+    this.resetTest(testName);
+  },
+  resetTest(testName) {
+    localStorage.setItem(this.key, JSON.stringify({ name: testName, points: 10, opened: [] }));
+  },
+  parkedName() {
+    return JSON.parse(localStorage.getItem(this.parkedKey) || "{}").name || "";
+  },
+  // Holt den beiseitegelegten Spielstand zurück. newName ist nur nötig,
+  // wenn vor dem Test noch kein Name gespeichert war.
+  endTest(newName) {
+    const parked = JSON.parse(localStorage.getItem(this.parkedKey) || "{}");
+    const state = Object.keys(parked).length ? parked : { points: 10, opened: [] };
+    if (newName) state.name = newName;
+    localStorage.setItem(this.key, JSON.stringify(state));
+    localStorage.removeItem(this.parkedKey);
+  },
 };
 
 // Einmalige Übernahme der alten Einträge. Erst nach erfolgreichem Speichern

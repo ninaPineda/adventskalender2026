@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bestenliste</title>
-  <link rel="stylesheet" href="style.css?v=paper-1">
+  <link rel="stylesheet" href="style.css?v=testmodus-1">
   <script src="theme.js?v=night1"></script>
 </head>
 <body class="inbox-page account-page leaderboard-page">
@@ -16,8 +16,8 @@
     <a href="profile.html" aria-label="Profil"><svg class="paper-icon" viewBox="0 0 64 68" aria-hidden="true"><path class="paper-cut" d="M7 35 3 24l14 3C17 7 29 0 38 4l16 18 5 2-3 10 6-5-1 14-12 8C38 66 22 64 13 49L4 44Z"/><path class="icon-sage" d="M16 29C16 12 28 3 36 8l16 19Z"/><path class="icon-gold-edge" d="m22 13 6-5 21 16-2 6Z"/><path class="icon-gold" d="m16 22 3-6 19 14-9 1Z"/><path class="icon-skin" d="m17 33-10-4 4 14 9 3c4 15 22 17 28 0l8-5 2-10-11 4Z"/><path class="icon-ink" d="M17 34c0-15 31-16 31 1l-7-5-4 4-5-5-5 5-4-4Z"/><path class="paper-cut" d="m15 28 3-6 7 3 7-3 7 3 9-2 3 7-10-2-8 2-7-2Z"/><circle class="paper-cut" cx="52" cy="23" r="6"/><ellipse class="icon-ink" cx="25" cy="39" rx="2" ry="3"/><ellipse class="icon-ink" cx="39" cy="39" rx="2" ry="3"/><circle class="icon-cheek" cx="21" cy="46" r="4"/><circle class="icon-cheek" cx="44" cy="46" r="4"/><path class="icon-ink" d="M27 48q5 12 11 0Z"/><path class="icon-cheek" d="m30 40-2 6h7Z"/></svg><span class="nav-label">Profil</span></a>
     <a href="help.html" aria-label="Hilfe"><svg class="paper-icon" viewBox="0 0 64 68" aria-hidden="true"><path class="paper-cut" d="m13 6 30-3 15 15-3 19-16 11 4 13-21 3-5-15 7-14-14-1L5 21Z"/><path class="paper-fold" d="m45 7 10 13-9-2Z"/><path class="icon-gold-edge" d="M17 15c12-11 32-7 32 8 0 10-14 12-15 21l-10-1c-1-14 15-14 15-21 0-7-13-7-14 2l-10-2Z"/><path class="icon-gold" d="M17 15c7-6 14-6 20-3-12 0-15 6-14 10l-8-1Z"/><circle class="icon-gold-edge" cx="29" cy="53" r="6"/></svg><span class="nav-label">Hilfe</span></a>
   </nav>
-  <script src="storage.js?v=compact1"></script>
-  <script src="app.js?v=day8-1"></script>
+  <script src="storage.js?v=testmodus-1"></script>
+  <script src="app.js?v=testmodus-1"></script>
   <script>
     function onScores(data) {
       const latestPerPlayer = new Map();
@@ -31,7 +31,7 @@
           points: Number(String(row.points || 0).replace(",", ".")) || 0,
           timestamp: date.getTime() || 0,
         };
-      }).filter(Boolean).forEach((row) => {
+      }).filter(row => row && !isTestPlayer(row.name)).forEach((row) => {
         if (!solvedPerPlayer.has(row.name)) solvedPerPlayer.set(row.name, new Set());
         if (row.tag >= 1 && row.tag <= 24) solvedPerPlayer.get(row.name).add(row.tag);
         const old = latestPerPlayer.get(row.name);

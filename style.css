@@ -35,7 +35,6 @@ h2 { font-size: var(--text-lg); }
 .icon-gold-edge { fill: var(--gold-edge); }
 .icon-green { fill: var(--primary); }
 .icon-sage { fill: var(--sage); }
-.icon-berry { fill: var(--berry); }
 .icon-skin { fill: var(--skin); }
 .icon-cheek { fill: var(--cheek); }
 .icon-ink { fill: var(--ink); }
@@ -52,6 +51,12 @@ h2 { font-size: var(--text-lg); }
 .chat-row-copy > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
 .chat-row-meta { display: grid; justify-items: end; align-self: stretch; align-content: space-between; gap: var(--space-sm); color: var(--berry); font-size: var(--text-sm); }
 .unread-badge { display: grid; place-items: center; min-width: var(--badge-width); height: var(--badge-height); border-radius: var(--radius-pill); color: var(--surface); background: var(--berry); }
+/* Testmodus (nur sichtbar mit dem Namen "test") */
+.test-panel { display: grid; gap: var(--space-md); margin-bottom: var(--space-lg); padding: var(--space-lg); background: var(--paper); border: var(--border-width) dashed var(--berry); border-radius: var(--radius-card); }
+.test-panel p { margin: 0; }
+.test-days { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.test-days a { padding: var(--space-xs) var(--space-md); border: var(--border-width) solid var(--border); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); }
+.test-days a.done { background: var(--selected); border-color: var(--selected-border); }
 .inbox-empty { padding: var(--space-xl); color: var(--muted); }
 /* Conversations */
 body.day-page { padding: 0; }
@@ -224,15 +229,6 @@ button:disabled { opacity: .5; cursor: default; }
   margin: 0;
 }
 
-.eyebrow {
-  color: var(--accent);
-  font-family: var(--font-family);
-  font-size: var(--detail-font-size-3);
-  font-weight: 800;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
 .streetview-shell,
 .guess-map {
   width: 100%;
@@ -346,31 +342,3 @@ dialog::backdrop { background: var(--overlay); backdrop-filter: var(--backdrop-f
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Final puzzle */
-.finale-part-1 { margin:0; font-family:var(--font-family); background:var(--bg); color:var(--text); }
-.finale-part-2 { max-width:var(--finale-size-1); margin:0 auto; padding:var(--space-2xl) var(--space-lg) var(--finale-size-2); }
-.finale-part-3 { display:flex; align-items:flex-start; gap:var(--space-lg); }
-.finale-part-4 { width:var(--finale-size-3); height:var(--finale-size-3); border-radius:var(--radius-sm); background:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:var(--weight-bold); color:var(--surface); }
-.finale-part-5 { margin:0 0 var(--space-sm); font-size:var(--finale-size-4); letter-spacing:var(--finale-size-5); }
-.finale-part-6 { opacity:.85; line-height:1.4; }
-.finale-part-7 { margin-top:var(--finale-size-6); padding:var(--space-lg); border:var(--border-thin) solid var(--line); border-radius:var(--radius-sm); background:var(--surface); }
-.finale-part-8 { display:flex; align-items:center; justify-content:space-between; gap:var(--space-md); }
-.finale-part-9 { font-weight:var(--weight-bold); }
-.finale-part-10 { font-size:var(--space-md); opacity:.8; }
-.finale-part-11 { margin-top:var(--space-md); height:var(--space-md); border-radius:var(--radius-sm); background:var(--line); overflow:hidden; }
-.finale-part-12 { height:100%; width:0%; background:var(--accent); }
-.finale-part-13 { margin-top:var(--space-md); font-size:var(--finale-size-7); opacity:.9; line-height:1.35; }
-.finale-part-14 { background:var(--line); padding:var(--border-width) var(--space-sm); border-radius:var(--radius-sm); }
-.finale-part-15 { margin-top:var(--space-lg); border-radius:var(--radius-sm); border:var(--border-thin) solid var(--line); overflow:hidden; }
-.finale-part-16 { padding:var(--space-md) var(--space-md); background:var(--surface); display:flex; justify-content:space-between; align-items:center; }
-.finale-part-17 { font-weight:var(--weight-bold); }
-.finale-part-18 { cursor:pointer; border:var(--border-thin) solid var(--line); background:var(--surface); color:var(--text); padding:var(--space-sm) var(--space-md); border-radius:var(--radius-sm); }
-.finale-part-19 { padding:var(--space-md); background:var(--bg); min-height:var(--finale-size-8); max-height:var(--finale-size-9); overflow:auto; font-family:var(--font-family); font-size:var(--finale-size-7); line-height:1.45; }
-.finale-part-20 { display:flex; gap:var(--space-md); padding:var(--space-md); background:var(--surface); border-top:var(--border-thin) solid var(--line); }
-.finale-part-21 { flex:1; padding:var(--space-md) var(--space-md); border-radius:var(--radius-sm); border:var(--border-thin) solid var(--line); background:var(--surface); color:var(--text);  }
-.finale-part-22 { cursor:pointer; padding:var(--space-md) var(--space-lg); border-radius:var(--radius-sm); border:var(--border-thin) solid var(--line); background:var(--accent); color:var(--surface); font-weight:var(--weight-bold); }
-.finale-part-23 { margin-top:var(--space-lg); padding:var(--space-lg); border-radius:var(--radius-sm); border:var(--border-thin) dashed var(--line); background:var(--surface); }
-.finale-part-24 { font-weight:var(--weight-bold); margin-bottom:var(--space-sm); }
-.finale-part-25 { opacity:.88; line-height:1.5; }
-
-.terminal-command { background: var(--soft); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-sm); }

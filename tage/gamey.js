@@ -10,7 +10,8 @@ function dayFromURL() {
   const requestedDay = Number(new URLSearchParams(location.search).get("tag"));
   if (typeof currentChatDay !== "function") return requestedDay || 1;
   const character = chatCharacter();
-  if (globalThis.adventDevPreview === true && daysForChat(character).includes(requestedDay)) {
+  // Im Testmodus darf man per Adresse (…&tag=9) jeden eingetragenen Tag öffnen.
+  if (isTestPlayer() && daysForChat(character).includes(requestedDay)) {
     return requestedDay;
   }
   return currentChatDay(character);

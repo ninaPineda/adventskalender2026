@@ -1,6 +1,34 @@
+// Gemeinsame Spiellogik für alle Seiten: Spielstand, Punkte, Bestenliste,
+// Profil, Chat-Übersicht und Testmodus. Gespeichert wird über storage.js.
+
 const LOG_URL = "https://script.google.com/macros/s/AKfycbx4yiiDjuIbqZ2r0DlZVQHbTEXiknKmS0AnVCiMGVSnFhZrnyVW6j_3KjPH22eyM7WRJQ/exec";
 
-// Spielfortschritt im Arbeitsspeicher; storage.js übernimmt das Speichern.
+// ---------------------------------------------------------------------------
+// Welche Tage in welchem Chat erscheinen
+// ---------------------------------------------------------------------------
+// Einen fertigen Tag hier eintragen. Spieler sehen ihn trotzdem erst ab
+// seinem Datum. Tag 6 steht bei zwei Kontakten, weil er zwei Chats hat.
+const CHAT_DAYS = {
+  santa: [1, 2, 3, 5, 6, 7, 8, 9, 10],
+  rudolf: [4],
+  nikolaus: [6],
+};
+
+// ---------------------------------------------------------------------------
+// Testmodus
+// ---------------------------------------------------------------------------
+// Wer im Profil den Namen "test" speichert, kann jeden Tag sofort öffnen.
+// Im Testmodus wird nichts an die Bestenliste geschickt. Der echte Spielstand
+// wird beim Wechsel zu "test" beiseitegelegt (siehe storage.js).
+const TEST_NAME = "test";
+
+function isTestPlayer(name = savedPlayerName()) {
+  return nameKey(name) === TEST_NAME;
+}
+
+// ---------------------------------------------------------------------------
+// Spielstand im Arbeitsspeicher
+// ---------------------------------------------------------------------------
 const progress = store.read();
 const opened = new Set(progress.opened || []);
 const wrongAttempts = progress.wrongAttempts || {};
@@ -15,47 +43,25 @@ function solvedDays() {
   return [...opened].map(Number).filter((n) => n >= 1 && n <= 24).sort((a, b) => a - b);
 }
 
-function canOpen(day) {
-  return day === 1 || opened.has(day - 1);
+function updatePoints(amount) {
+  if (allPoints < (-amount)) return false;
+  allPoints += amount;
+  save();
+  renderShell();
+  return true;
 }
 
+// Fortschritt und Sterne oben in der Leiste.
 function renderShell() {
   const solved = solvedDays();
   $(".progress-count") && ($(".progress-count").textContent = `${solved.length}/24`);
   $(".progress-count")?.style.setProperty("--done", `${(solved.length / 24) * 100}%`);
   $(".coin-count") && ($(".coin-count").textContent = allPoints);
-  $$(".day-link").forEach((link) => {
-    const day = Number(link.dataset.day);
-    const open = canOpen(day);
-    link.classList.toggle("locked", !open);
-    link.classList.toggle("solved", opened.has(day));
-    link.classList.toggle("current", open && !opened.has(day));
-    link.querySelector(".day-status").textContent = opened.has(day)
-        ? "Gelöst"
-        : open ? "Öffnen" : "Gesperrt";
-    if (!open) link.removeAttribute("href");
-  });
-
-  $$(".day-no").forEach((span) => {
-    const day = Number(span.dataset.day);
-    const open = canOpen(day);
-    span.classList.toggle("locked", !open);});
 }
 
-function renderProfile() {
-  if (!$("#profileName")) return;
-  const savedName = savedPlayerName();
-  $("#profileName").textContent = savedName || "Noch kein Name gespeichert";
-  const nameInput = $("#profileNameInput");
-  if (nameInput) nameInput.value = savedName;
-  const solved = new Set(solvedDays());
-  $("#profileDays").innerHTML = Array.from({ length: 24 }, (_, i) => {
-    const day = i + 1;
-    return `<span class="${solved.has(day) ? "done" : ""}">${day}</span>`;
-  }).join("");
-  setupNameChange();
-}
-
+// ---------------------------------------------------------------------------
+// Spielername
+// ---------------------------------------------------------------------------
 function normalizePlayerName(name) {
   return name.trim().replace(/\s+/g, " ");
 }
@@ -64,6 +70,23 @@ function nameKey(name) {
   return normalizePlayerName(name).toLowerCase();
 }
 
+function savedPlayerName() {
+  const name = store.read().name;
+  return name && name !== "undefined" && name !== "null" ? name : "";
+}
+
+function getUserName() {
+  let name = savedPlayerName();
+  if (!name) {
+    name = normalizePlayerName(prompt("Wie heißt du? (Nur einmal nötig)") || "");
+    if (name) store.update({ name });
+  }
+  return name;
+}
+
+// ---------------------------------------------------------------------------
+// Bestenliste (Google-Tabelle)
+// ---------------------------------------------------------------------------
 let scoreRequest;
 function loadScoreRows() {
   if (scoreRequest) return scoreRequest;
@@ -87,12 +110,41 @@ function loadScoreRows() {
   return scoreRequest;
 }
 
-function savedPlayerName() {
-  const name = store.read().name;
-  return name && name !== "undefined" && name !== "null" ? name : "";
+function logScore(day) {
+  if (isTestPlayer()) return;
+  const name = getUserName();
+  if (!name || isTestPlayer(name)) return;
+  fetch(LOG_URL, {
+    method: "POST",
+    mode: "no-cors",
+    keepalive: true,
+    body: new URLSearchParams({ name, solved: String(day ?? 0), points: String(allPoints) }),
+  }).catch(() => {});
 }
 
+function logNameChange(oldName, newName) {
+  if (isTestPlayer(oldName) || isTestPlayer(newName)) return;
+  const days = solvedDays();
+  const lastSolved = days.length ? days[days.length - 1] : 0;
+  fetch(LOG_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: new URLSearchParams({
+      action: "rename",
+      oldName,
+      newName,
+      name: newName,
+      solved: `${lastSolved}`,
+      points: `${allPoints}`,
+    }),
+  }).catch(() => {});
+}
+
+// ---------------------------------------------------------------------------
+// Spielstand aus der Bestenliste wiederherstellen (z. B. neues Handy)
+// ---------------------------------------------------------------------------
 async function restorePlayerProgress(name) {
+  if (isTestPlayer(name)) return false;
   const rows = (await loadScoreRows()).filter(row =>
     typeof row?.name === "string" && nameKey(row.name) === nameKey(name)
   ).sort((a, b) => (new Date(a.timestamp).getTime() || 0) - (new Date(b.timestamp).getTime() || 0));
@@ -129,7 +181,7 @@ let initialProgress;
 function loadInitialProgress() {
   if (initialProgress) return initialProgress;
   const name = savedPlayerName();
-  if (name && (store.read().opened == null || store.read().points == null)) {
+  if (name && !isTestPlayer(name) && (store.read().opened == null || store.read().points == null)) {
     initialProgress = restorePlayerProgress(name).catch(() => {});
   } else {
     restoreNikolausQuest();
@@ -144,6 +196,23 @@ function restoreNikolausQuest() {
   if (!quest.together) {
     store.update({ quest: {...quest, together: true} });
   }
+}
+
+// ---------------------------------------------------------------------------
+// Profilseite
+// ---------------------------------------------------------------------------
+function renderProfile() {
+  if (!$("#profileName")) return;
+  const savedName = savedPlayerName();
+  $("#profileName").textContent = savedName || "Noch kein Name gespeichert";
+  const nameInput = $("#profileNameInput");
+  if (nameInput) nameInput.value = savedName;
+  const solved = new Set(solvedDays());
+  $("#profileDays").innerHTML = Array.from({ length: 24 }, (_, i) => {
+    const day = i + 1;
+    return `<span class="${solved.has(day) ? "done" : ""}">${day}</span>`;
+  }).join("");
+  setupNameChange();
 }
 
 function setupProgressRestore() {
@@ -180,22 +249,26 @@ function setupProgressRestore() {
   });
 }
 
-function logNameChange(oldName, newName) {
-  if (globalThis.adventDevPreview === true) return;
-  const days = solvedDays();
-  const lastSolved = days.length ? days[days.length - 1] : 0;
-  fetch(LOG_URL, {
-    method: "POST",
-    mode: "no-cors",
-    body: new URLSearchParams({
-      action: "rename",
-      oldName,
-      newName,
-      name: newName,
-      solved: `${lastSolved}`,
-      points: `${allPoints}`,
-    }),
-  }).catch(() => {});
+// Wechsel in den Testmodus und zurück zum echten Namen.
+// Gibt true zurück, wenn der Wechsel hier erledigt wurde.
+function switchTestMode(oldName, newName, status) {
+  if (isTestPlayer(newName)) {
+    store.startTest(TEST_NAME);
+    location.reload();
+    return true;
+  }
+  if (!isTestPlayer(oldName)) return false;
+  const realName = store.parkedName();
+  if (realName && nameKey(realName) === nameKey(newName)) {
+    store.endTest();
+    location.reload();
+    return true;
+  }
+  if (realName) {
+    status.textContent = `Um den Testmodus zu beenden, gib deinen echten Namen „${realName}“ ein.`;
+    return true;
+  }
+  return false;
 }
 
 function setupNameChange() {
@@ -222,6 +295,7 @@ function setupNameChange() {
       pageStatus.textContent = "Name ist unverändert.";
       return;
     }
+    if (switchTestMode(oldName, newName, pageStatus)) return;
 
     saveButton.disabled = true;
     const restoreButton = $("#restoreProgressButton");
@@ -243,6 +317,13 @@ function setupNameChange() {
       return;
     }
 
+    if (isTestPlayer(oldName)) {
+      // Testmodus verlassen, ohne dass vorher ein echter Spielstand da war:
+      // mit dem neuen Namen frisch anfangen.
+      store.endTest(newName);
+      location.reload();
+      return;
+    }
     store.update({ name: newName });
     $("#profileName").textContent = newName;
     input.value = newName;
@@ -253,6 +334,7 @@ function setupNameChange() {
   });
 }
 
+// Seitenwechsel-Animation der unteren Navigation.
 function setupSlide() {
   const side = sessionStorage.getItem(SLIDE);
   sessionStorage.removeItem(SLIDE);
@@ -262,49 +344,12 @@ function setupSlide() {
   });
 }
 
-function getUserName() {
-  let name = savedPlayerName();
-  if (!name) {
-    name = normalizePlayerName(prompt("Wie heißt du? (Nur einmal nötig)") || "");
-    if (name) store.update({ name });
-  }
-  return name;
-}
-
-function logScore(day) {
-  if (globalThis.adventDevPreview === true) return;
-  const name = getUserName();
-  if (!name) return;
-  fetch(LOG_URL, {
-    method: "POST",
-    mode: "no-cors",
-    keepalive: true,
-    body: new URLSearchParams({ name, solved: String(day ?? 0), points: String(allPoints) }),
-  }).catch(() => {});
-}
-
-function updatePoints(amount) {
-  if (allPoints < (-amount)) return false;
-  allPoints += amount;
-  save();
-  renderShell();
-  return true;
-}
-
-document.addEventListener("DOMContentLoaded", async () => {
-  setupSlide();
-  await loadInitialProgress();
-  renderShell();
-  renderProfile();
-  setupProgressRestore();
-  renderChatInbox();
-  const restoreLink = $("#restoreProgressLink");
-  if (restoreLink) restoreLink.hidden = Boolean(savedPlayerName());
-});
-
-// Calendar release is based on the Advent calendar's local time in Berlin.
+// ---------------------------------------------------------------------------
+// Freigabe der Tage und Chat-Übersicht
+// ---------------------------------------------------------------------------
+// Ein Tag wird um Mitternacht in Berlin freigegeben. Im Testmodus sind alle offen.
 function releasedChatDay() {
-  if (globalThis.adventDevPreview === true) return 24;
+  if (isTestPlayer()) return 24;
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Berlin", year: "numeric", month: "numeric", day: "numeric",
   }).formatToParts(new Date());
@@ -312,8 +357,14 @@ function releasedChatDay() {
   if (date.year < 2026 || (date.year === 2026 && date.month < 12)) return 0;
   return date.year > 2026 ? 24 : Math.min(24, date.day);
 }
+// Im Testmodus hängen die noch nicht eingetragenen Tage (Platzhalter)
+// zusätzlich am Chat mit dem Weihnachtsmann, damit man sie ausprobieren kann.
 function daysForChat(character = "santa") {
-  return character === "rudolf" ? [4] : character === "nikolaus" ? [6] : [1, 2, 3, 5, 6, 7, 8, 9];
+  const days = CHAT_DAYS[character] || CHAT_DAYS.santa;
+  if (character !== "santa" || !isTestPlayer()) return days;
+  const listed = new Set(Object.values(CHAT_DAYS).flat());
+  const unlisted = Array.from({ length: 24 }, (_, i) => i + 1).filter(day => !listed.has(day));
+  return [...days, ...unlisted];
 }
 function currentChatDay(character = "santa") {
   const available = daysForChat(character).filter(day => day <= releasedChatDay());
@@ -332,6 +383,11 @@ function hasUnreadDay(character, day) {
 function chatStorageKey(day, character) {
   return `${day}${day === 6 && character === "santa" ? "_santa" : ""}`;
 }
+const CONTACTS = [
+  {id:"santa", name:"Weihnachtsmann 🎅", avatar:"tage/ProfilePic.jpeg",  preview:"Eine neue Weihnachtsmission wartet auf dich."},
+  {id:"nikolaus", name:"Nikolaus 🎁", avatar:"assets/avatars/nikolaus.png", preview:"Moin! Kannst du herausfinden, wo der Weihnachtsmann ist?"},
+  {id:"rudolf", name:"Rudolf 🦌", avatar:"assets/avatars/rudolf.png",  preview:"Ey yo, wo ist mein Geschenkehaufen? Ich brauche deine Hilfe!"},
+];
 function renderChatInbox() {
   const list = document.getElementById("chatList");
   if (!list) return;
@@ -340,20 +396,46 @@ function renderChatInbox() {
     list.innerHTML = '<p class="inbox-empty">Am 1. Dezember schreibt dir der Weihnachtsmann. 🎅</p>';
     return;
   }
-  const contacts = [
-    {id:"santa", name:"Weihnachtsmann 🎅", avatar:"tage/ProfilePic.jpeg",  preview:"Eine neue Weihnachtsmission wartet auf dich."},
-    {id:"nikolaus", name:"Nikolaus 🎁", avatar:"assets/avatars/nikolaus.png", preview:"Moin! Kannst du herausfinden, wo der Weihnachtsmann ist?"},
-    {id:"rudolf", name:"Rudolf 🦌", avatar:"assets/avatars/rudolf.png",  preview:"Ey yo, wo ist mein Geschenkehaufen? Ich brauche deine Hilfe!"},
-  ];
-  list.innerHTML = contacts.filter(c => daysForChat(c.id).some(day => day <= released)).map(c => {
+  list.innerHTML = renderTestPanel() + CONTACTS.filter(c => daysForChat(c.id).some(day => day <= released)).map(c => {
     const available = daysForChat(c.id).filter(day => day <= released);
     const last = available[available.length - 1];
     const unread = available.filter(day => hasUnreadDay(c.id, day)).length;
     return `<a class="chat-row" href="tage/template.html?contact=${c.id}"><img class="inbox-avatar" src="${c.avatar}" alt="" width="58" height="58"><span class="chat-row-copy"><strong>${c.name}</strong><span>${c.id === "santa" && readNikolausQuest().together && !readNikolausQuest().confirmationRead ? "Hey, ich habe gerade den Nikolaus getroffen!" : unread ? c.preview : "Alle Weihnachtsmissionen erledigt. ⭐"}</span></span><span class="chat-row-meta"><time>${last}. Dez.</time>${unread ? `<b class="unread-badge" aria-label="${unread} ungelöste Tagesmissionen">${unread}</b>` : '<span aria-label="Alles gelöst">✓✓</span>'}</span></a>`;
   }).join("");
+  if (isTestPlayer()) {
+    document.getElementById("resetTestButton").addEventListener("click", () => {
+      store.resetTest(TEST_NAME);
+      location.reload();
+    });
+  }
 }
 
-// Restore fresh state when switching back to a cached page or another open chat.
+// Kasten oben in der Chat-Übersicht, nur im Testmodus sichtbar:
+// ein Knopf je Tag und ein Knopf zum Zurücksetzen des Test-Spielstands.
+function renderTestPanel() {
+  if (!isTestPlayer()) return "";
+  const links = CONTACTS.flatMap(c => daysForChat(c.id).map(day => ({ c, day })))
+    .sort((a, b) => a.day - b.day)
+    .map(({ c, day }) => `<a href="tage/template.html?contact=${c.id}&amp;tag=${day}"${opened.has(day) ? ' class="done"' : ""}>${day}${c.id === "santa" ? "" : ` ${c.name.split(" ")[0]}`}</a>`)
+    .join("");
+  return `<section class="test-panel" aria-label="Testmodus"><p><strong>Testmodus</strong> · Alle Tage sind offen. Nichts davon landet in der Bestenliste.</p><nav class="test-days">${links}</nav><button id="resetTestButton" class="btn secondary" type="button">Test-Spielstand zurücksetzen</button></section>`;
+}
+
+// ---------------------------------------------------------------------------
+// Start
+// ---------------------------------------------------------------------------
+document.addEventListener("DOMContentLoaded", async () => {
+  setupSlide();
+  await loadInitialProgress();
+  renderShell();
+  renderProfile();
+  setupProgressRestore();
+  renderChatInbox();
+  const restoreLink = $("#restoreProgressLink");
+  if (restoreLink) restoreLink.hidden = Boolean(savedPlayerName());
+});
+
+// Nach Zurück-Navigation oder Änderungen in einem anderen Tab frisch laden.
 if (typeof window !== "undefined") {
   window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
   window.addEventListener("storage", event => {

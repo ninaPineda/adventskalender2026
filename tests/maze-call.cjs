@@ -13,7 +13,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
    logScore(){throw Error('Anonymous play must not prompt for a name');},
   };
   context.updatePoints=n=>{context.allPoints+=n;state.points=context.allPoints;state.opened=[...context.opened];};
-  vm.createContext(context);vm.runInContext(fs.readFileSync('tage/scripts/santa-maze.js','utf8').replace(/^import .*\n/,''),context);
+  vm.createContext(context);vm.runInContext(fs.readFileSync('tage/scripts/santa-maze.js','utf8').replace(/^import .*\r?\n/,''),context);
   return {context,nodes};
  }
  state.santaMaze={version:1,x:2.5,y:17.5,angle:0,steps:99,won:true};

@@ -173,18 +173,6 @@ html[data-theme="dark"] {
 }
 
 .podium-card { --shadow-podium: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--podium-edge); }
-:root {
-  --finale-size-1: 920px;
-  --finale-size-2: 60px;
-  --finale-size-3: 44px;
-  --finale-size-4: 22px;
-  --finale-size-5: .2px;
-  --finale-size-6: 18px;
-  --finale-size-7: 13px;
-  --finale-size-8: 280px;
-  --finale-size-9: 380px;
-}
-
 /* Immersiver Videoanruf, Tag 7. */
 :root {
   --call-ink:#f5f2e9; --call-glass:#132525dd; --call-line:#ffffff36; --call-green:#c5efc8; --call-red:#be4845;

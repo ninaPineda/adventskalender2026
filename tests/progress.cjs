@@ -100,7 +100,7 @@ async function main() {
 
   manual.run('logScore(); logScore(6)');
   assert.deepEqual(manual.posts.map(post => post.get('solved')), ['0', '6']);
-  manual.run('globalThis.adventDevPreview = true; logScore(9); logNameChange("Katrin", "Test")');
+  manual.run('store.update({name: "Test"}); logScore(9); logNameChange("Katrin", "Test"); logNameChange("test", "Katrin")');
   assert.equal(manual.posts.length, 2);
 
   const offline = session(null, {advent_user_name: 'Katrin'});
