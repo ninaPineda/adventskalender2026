@@ -125,7 +125,7 @@ async function restoreChatLog(day, character, script) {
   }
   if (day === 2) {
     try {
-      const { defaultAssignmentAnswer } = await import("./scripts/2.js?v=2026-12-09");
+      const { defaultAssignmentAnswer } = await import("./scripts/2.js?v=2026-12-10");
       answers = [defaultAssignmentAnswer()];
     } catch {
       return chatLog;
@@ -581,7 +581,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let setupDay;
   if (script?.hasAttribute("data-day-script") && script.dataset.pending !== "true") {
     try {
-      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=2026-12-09`));
+      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=2026-12-10`));
     } catch (error) {
       console.error("Tages-Skript konnte nicht geladen werden", error);
       script.dataset.pending = "true";

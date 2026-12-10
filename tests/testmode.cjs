@@ -30,7 +30,7 @@ const storage = { advent_state: JSON.stringify({ name: 'Nina', points: 55, opene
 let p = page(storage);
 assert.equal(p.run('isTestPlayer()'), false);
 assert.equal(p.run('releasedChatDay()'), 8);
-assert.equal(String(p.run('daysForChat("santa")')), '1,2,3,5,6,7,8,9,10');
+assert.equal(String(p.run('daysForChat("santa")')), '1,2,3,5,6,7,8,9,10,11');
 
 // Wechsel zu "Test" (Groß-/Kleinschreibung egal) im Profil.
 assert.equal(p.run('switchTestMode("Nina", "Test", {})'), true);

@@ -8,7 +8,7 @@ const solutions = JSON.parse(read('solutions.json'));
 const hintsData = JSON.parse(read('hints.json'));
 for (let day = 1; day <= 24; day++) {
   assert.equal(hintsData[day].length, 3);
-  if (day === 2 || day > 10) {
+  if (day === 2 || day > 11) {
     assert.deepEqual(solutions[day], [['Lösung']]);
     if (day !== 2) assert.ok(read(`tage/content/${day}.html`).includes('data-placeholder="true"'));
   }
@@ -23,8 +23,8 @@ function element() {
 function session(day, balance=30, storage={}, intro=[], character="santa", progress={}) {
   const nodes=Object.fromEntries(['.santa-chat','#daySlot','#chatComposer','#chatInput','#sendLocationButton','.santa-chat-script'].map(key=>[key,element()]));
   nodes['#daySlot'].querySelectorAll=()=>intro;
-  nodes['.santa-chat-script'].dataset.placeholder=day===2 || day>10?'true':'false';
-  if(day===4 || day===5 || day===8 || day===10) {
+  nodes['.santa-chat-script'].dataset.placeholder=day===2 || day>11?'true':'false';
+  if(day===4 || day===5 || day===8 || day===10 || day===11) {
     const content=read(`tage/content/${day}.html`);
     for (const [attribute, key] of [['answer-mode','answerMode'], ['chat-version','chatVersion'], ['success-reply','successReply'], ['wrong-reply','wrongReply']]) {
       nodes['.santa-chat-script'].dataset[key]=content.match(new RegExp(`data-${attribute}="([^"]+)"`))[1];
@@ -212,6 +212,17 @@ points.send('5'); points.flush();
 assert.equal(points.balance(), pointsBalance);
 for (const file of ['kba-brief.png', 'punktekatalog.png', 'blitzerfoto.png']) assert.ok(fs.existsSync(path.join(root, 'assets/day-10', file)));
 console.log('OK: day ten points answer, wrong total, image assets and single reward.');
+
+const misprint = session(11, 30);
+misprint.send('11'); misprint.flush();
+assert.ok(!misprint.ctx.opened.has(11));
+misprint.send('Schritt 10'); misprint.flush();
+assert.ok(misprint.ctx.opened.has(11));
+const misprintBalance = misprint.balance();
+misprint.send('10'); misprint.flush();
+assert.equal(misprint.balance(), misprintBalance);
+for (const file of ['packung.png', 'anleitung-1.png', 'anleitung-2.png']) assert.ok(fs.existsSync(path.join(root, 'assets/day-11', file)));
+console.log('OK: day eleven misprinted step, wrong step, image assets and single reward.');
 
 const songQuiz = session(9);
 const recordings = game => game.messages().filter(message => message.kind === 'audio');
