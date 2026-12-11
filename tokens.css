@@ -165,6 +165,26 @@ html[data-theme="dark"] {
   --detail-padding-6: .6rem;
 }
 
+/* Wunschzettel-Globus, Tag 12. Wärmefarben von weit weg (far) bis ganz nah (near). */
+:root {
+  --globe-ocean: #dce8ec;
+  --globe-land: #f7f6f1;
+  --globe-border: #a9b2ad;
+  --globe-grid: #c4d3d8;
+  --globe-found: var(--primary);
+  --heat-far: #fff3c4;
+  --heat-mid: #fdb662;
+  --heat-hot: #e5532b;
+  --heat-near: #8a1010;
+  --globe-size: 30rem;
+}
+html[data-theme="dark"] {
+  --globe-ocean: #1d3036;
+  --globe-land: #3b4236;
+  --globe-border: #6d7766;
+  --globe-grid: #2c434a;
+}
+
 @media (max-width: 430px) {
   :root { --space-xl: 1.15rem; --avatar-size: 3rem; --text-lg: 1.15rem; --nav-size: 4rem; --icon-size: 3rem; --podium-first: 9rem; --podium-second: 6.4rem; --podium-third: 5rem; }
 }

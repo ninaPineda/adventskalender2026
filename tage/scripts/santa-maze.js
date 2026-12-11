@@ -1,4 +1,4 @@
-import { START, EXIT, solid, route, landmarks } from './maze-world.js?v=2026-12-10';
+import { START, EXIT, solid, route, landmarks } from './maze-world.js?v=2026-12-11';
 const canvas=document.querySelector('#camera'),ctx=canvas.getContext('2d',{alpha:false});
 const speech=document.querySelector('#speech'),buttons=[...document.querySelectorAll('[data-turn]')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;

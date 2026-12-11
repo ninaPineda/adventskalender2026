@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wunschzettel-Globus · Tag 12</title>
+<link rel="stylesheet" href="../style.css?v=2026-12-11"><link rel="stylesheet" href="globus.css?v=2026-12-11">
+<script src="../theme.js?v=2026-12-11"></script>
+</head>
+<body class="globe-page">
+<header class="chat-header">
+  <a class="day-back" href="template.html?contact=santa&amp;tag=12" aria-label="Zurück zum Chat"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
+  <div class="chat-contact"><span class="chat-contact-info"><b>Wunschzettel-Globus 🌍</b><small>Woher kommen die Zettel?</small></span></div>
+</header>
+<main class="globe-main">
+  <h1 class="visually-hidden">Wunschzettel-Globus, Tag 12</h1>
+  <ol class="globe-rounds" aria-label="Wunschzettel"></ol>
+
+  <section class="globe-card globe-letter">
+    <a id="letterLink" href="../assets/day-12/zettel_1.png" target="_blank" rel="noopener"><img id="letterImage" src="../assets/day-12/zettel_1.png" width="1122" height="1402" alt=""></a>
+    <div>
+      <p class="globe-kicker" id="letterKicker">Zettel 1 von 3</p>
+      <h2 id="letterTitle">Eva, 5 Jahre</h2>
+      <p id="letterQuestion">Aus welchem Land kommt dieser Wunschzettel?</p>
+    </div>
+  </section>
+
+  <details class="globe-card globe-rules" id="rules">
+    <summary>So funktioniert der Globus</summary>
+    <ul>
+      <li>Tippe irgendein Land ein. Beim ersten Tipp ist das noch reines Raten.</li>
+      <li>Der Globus färbt jedes geratene Land ein. Je wärmer und dunkler die Farbe, desto näher liegt es am gesuchten Land: blassgelb ist weit weg, dunkelrot ist ganz nah.</li>
+      <li>Unter dem Globus steht für jeden Tipp, wie weit die Grenzen der beiden Länder auseinanderliegen. „Grenzt an“ heißt, die Länder sind direkte Nachbarn.</li>
+      <li>So tastest du dich Schritt für Schritt heran. Falsche Tipps kosten keine Sterne.</li>
+      <li>Auch Inseln und besondere Gebiete wie Grönland oder Puerto Rico zählen als eigenes Land.</li>
+      <li>Den Globus kannst du mit dem Finger oder der Maus drehen und mit + und − heranzoomen.</li>
+    </ul>
+  </details>
+
+  <section class="globe-card globe-stage">
+    <canvas id="globe" role="img" aria-label="Globus mit den geratenen Ländern"></canvas>
+    <div class="globe-zoom"><button type="button" id="zoomIn" aria-label="Heranzoomen">+</button><button type="button" id="zoomOut" aria-label="Herauszoomen">−</button></div>
+    <div class="globe-legend" aria-hidden="true"><span>weit weg</span><i></i><span>ganz nah</span></div>
+  </section>
+
+  <form class="globe-form" id="guessForm" autocomplete="off">
+    <label class="visually-hidden" for="guessInput">Land eingeben</label>
+    <input id="guessInput" class="chat-input" list="countryNames" placeholder="Land eingeben, z. B. Frankreich" enterkeyhint="go">
+    <datalist id="countryNames"></datalist>
+    <button class="chat-send-button" type="submit">RATEN</button>
+  </form>
+  <p id="feedback" class="globe-feedback" role="status" aria-live="polite"></p>
+
+  <section class="globe-card globe-found" id="found" hidden>
+    <p id="foundText"></p>
+    <button type="button" class="btn" id="nextRound">Weiter zum nächsten Zettel</button>
+  </section>
+
+  <section class="globe-card globe-done" id="done" hidden>
+    <span class="globe-done-icon" aria-hidden="true">🎁</span>
+    <h2>Alle drei Zettel sind zugeordnet!</h2>
+    <p>Eva, Ben und Alice bekommen ihre Geschenke. Danke fürs Suchen! 🎅</p>
+    <p id="reward"></p>
+    <a class="btn" href="template.html?contact=santa&amp;tag=12">Zurück zum Chat →</a>
+  </section>
+
+  <section class="globe-guesses" aria-labelledby="guessHeading">
+    <h2 id="guessHeading">Deine Tipps <small id="guessCount"></small></h2>
+    <ol id="guessList"></ol>
+  </section>
+</main>
+<script src="../storage.js?v=2026-12-11"></script><script src="../app.js?v=2026-12-11"></script><script type="module" src="scripts/globus.js?v=2026-12-11"></script>
+</body></html>

@@ -22,7 +22,7 @@ Das funktioniert lokal und auf der veröffentlichten Seite gleich.
 1. Tag fertig bauen und im Testmodus ausprobieren.
 2. Tagesnummer in `CHAT_DAYS` ganz oben in `app.js` beim passenden Kontakt eintragen.
 3. Alle Dateien hochladen. Spieler sehen den Tag automatisch ab Mitternacht (Berliner Zeit) an seinem Datum.
-4. Vor dem Hochladen überall die Versionsnummer `?v=2026-12-09` durch das heutige Datum ersetzen (Suchen und Ersetzen im ganzen Ordner). Dann laden die Browser der Spieler sicher die neuen Dateien.
+4. Vor dem Hochladen überall die Versionsnummer `?v=2026-12-11` durch das heutige Datum ersetzen (Suchen und Ersetzen im ganzen Ordner). Dann laden die Browser der Spieler sicher die neuen Dateien.
 
 ## Wo ändere ich was?
 
@@ -112,3 +112,15 @@ Der Chat verlinkt auf `tage/santa-call.html`. Der simulierte Videoanruf benötig
 - `tests/maze.cjs` und `tests/maze-call.cjs`: Erreichbarkeit, Kollisionen, Lösungsweg, Fortsetzen und einmalige Belohnung.
 
 Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/santa-call.html`.
+
+## Tag 12: Wunschzettel-Globus
+
+Drei matschige Wunschzettel (Eva, Ben, Alice) müssen ihrem Land zugeordnet werden, nach den Regeln von Globle: Man rät ein Land, der Globus färbt es nach der Entfernung zum gesuchten Land ein (blassgelb weit weg, dunkelrot ganz nah) und nennt den kürzesten Abstand der Grenzen in km. Lösungen: Schweden, Hongkong, Südafrika. Falsche Tipps kosten nichts; alle drei Zettel geben zusammen 10 Sterne.
+
+- `tage/globus.html`, `tage/globus.css`, `tage/scripts/globus.js`: Seite mit Globus (Drehen, Zoomen), Eingabe und Tippliste. Der Chat (`tage/content/12.html`) verlinkt darauf.
+- `tage/scripts/globle-rules.js`: Zettel, Ziel-Länder, Namenssuche und Spielstand (`advent_state.globle`).
+- `tage/scripts/globle-data.js`: Ländergrenzen und vorberechnete Entfernungen. Wird mit `scripts/build_globle_data.py` aus Natural Earth erzeugt, nicht von Hand ändern. Anderes Ziel-Land: in beiden Dateien eintragen und neu erzeugen.
+- `tage/scripts/vendor/d3-geo.min.js`: Kartenprojektion (d3-geo, ISC-Lizenz), lokal statt aus dem Netz.
+- `tests/globle.cjs`: Daten, Entfernungen, Namen, Spielablauf und Chat.
+
+Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/globus.html`.

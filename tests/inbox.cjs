@@ -37,7 +37,7 @@ assert.equal(String(state('2026-12-05T12:00:00Z', [1,2,3])), '5,5,4');
 assert.equal(String(state('2026-12-05T12:00:00Z', [1,2,3,5])), '5,5,4');
 assert.equal(String(state('2026-12-05T12:00:00Z', [1,2])), '5,3,4');
 context.isTestPlayer=()=>false;
-assert.equal(String(vm.runInContext('daysForChat("santa")', context)), '1,2,3,5,6,7,8,9,10,11');
+assert.equal(String(vm.runInContext('daysForChat("santa")', context)), '1,2,3,5,6,7,8,9,10,11,12');
 assert.ok(!vm.runInContext('renderTestPanel()', context));
 context.isTestPlayer=()=>true;
 console.log('OK: day five appends to Santa; Rudolf day four excluded from Santa history.');

@@ -1,0 +1,39 @@
+/* Wunschzettel-Globus, Tag 12. Farben stehen in tokens.css. */
+body.globe-page { padding: 0; }
+.globe-main { display: grid; gap: var(--space-lg); padding: calc(var(--header-height) + env(safe-area-inset-top) + var(--space-lg)) var(--space-lg) calc(var(--space-2xl) + env(safe-area-inset-bottom)); }
+.globe-card { padding: var(--space-lg); background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.globe-rounds { display: flex; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.globe-rounds li { flex: 1; padding: var(--space-xs) var(--space-sm); text-align: center; border: var(--border-width) solid var(--border); border-radius: var(--radius-pill); background: var(--surface); color: var(--muted); font-size: var(--text-sm); }
+.globe-rounds li[aria-current="step"] { border-color: var(--primary); color: var(--text); font-weight: var(--weight-bold); }
+.globe-rounds li.solved { background: var(--selected); border-color: var(--selected-border); color: var(--text); }
+.globe-letter { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-lg); align-items: center; }
+.globe-letter img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+.globe-letter h2 { margin: 0 0 var(--space-xs); font-size: var(--text-xl); }
+.globe-letter p { margin: 0; }
+.globe-kicker { color: var(--muted); font-size: var(--text-sm); }
+.globe-rules summary { cursor: pointer; font-weight: var(--weight-bold); }
+.globe-rules ul { margin: var(--space-md) 0 0; padding-left: var(--space-xl); display: grid; gap: var(--space-xs); }
+.globe-stage { position: relative; padding: var(--space-sm); }
+#globe { display: block; width: min(100%, var(--globe-size)); aspect-ratio: 1; margin: auto; touch-action: none; cursor: grab; }
+#globe:active { cursor: grabbing; }
+.globe-zoom { position: absolute; top: var(--space-md); right: var(--space-md); display: grid; gap: var(--space-xs); }
+.globe-zoom button { width: var(--control-height); height: var(--control-height); border: var(--border-width) solid var(--border); border-radius: var(--radius-pill); background: var(--surface); color: var(--text); font-size: var(--text-lg); line-height: 1; }
+.globe-legend { display: flex; align-items: center; gap: var(--space-sm); margin-top: var(--space-sm); color: var(--muted); font-size: var(--text-xs); }
+.globe-legend i { flex: 1; height: var(--space-sm); border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--heat-far), var(--heat-mid), var(--heat-hot), var(--heat-near)); }
+.globe-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-sm); padding: var(--space-sm); border: var(--border-width) solid var(--border); border-radius: var(--radius-bubble); background: var(--surface); box-shadow: var(--shadow-card); }
+.globe-form[hidden] { display: none; }
+.globe-feedback { min-height: 1.4em; margin: 0; text-align: center; }
+.globe-found p, .globe-done p { margin-bottom: var(--space-md); }
+.globe-done { text-align: center; }
+.globe-done-icon { font-size: var(--text-score); }
+.globe-done .btn { display: inline-block; }
+.globe-guesses h2 { margin-bottom: var(--space-sm); }
+.globe-guesses small { color: var(--muted); font-weight: var(--weight-normal); }
+#guessList { display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+#guessList li { display: grid; grid-template-columns: var(--space-xl) minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-lg); background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius-pill); }
+#guessList li.latest { border-color: var(--primary); }
+#guessList .swatch { width: var(--space-xl); height: var(--space-xl); border-radius: var(--radius-pill); border: var(--border-thin) solid var(--globe-border); }
+#guessList .km { color: var(--muted); font-variant-numeric: tabular-nums; }
+#guessList .empty { display: block; color: var(--muted); }
+.globe-page .chat-contact { grid-template-columns: minmax(0, 1fr); }
+.globe-form .chat-input { border-radius: var(--radius-pill); }
