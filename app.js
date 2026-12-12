@@ -7,12 +7,16 @@ const LOG_URL = "https://script.google.com/macros/s/AKfycbx4yiiDjuIbqZ2r0DlZVQHb
 // Welche Tage in welchem Chat erscheinen
 // ---------------------------------------------------------------------------
 // Einen fertigen Tag hier eintragen. Spieler sehen ihn trotzdem erst ab
-// seinem Datum. Tag 6 steht bei zwei Kontakten, weil er zwei Chats hat.
+// seinem Datum. Tag 6 und Tag 13 stehen bei zwei Kontakten (siehe SPLIT_DAYS).
 const CHAT_DAYS = {
-  santa: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12],
+  santa: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13],
   rudolf: [4],
   nikolaus: [6],
+  freddi: [13],
 };
+// Tage mit zwei Chats: Der Weihnachtsmann hat dafür einen eigenen Text
+// (tage/content/<Tag>-santa.html) und einen eigenen Verlauf (<Tag>_santa).
+const SPLIT_DAYS = [6, 13];
 
 // ---------------------------------------------------------------------------
 // Testmodus
@@ -373,13 +377,42 @@ function hasUnreadDay(character, day) {
   return !opened.has(day);
 }
 function chatStorageKey(day, character) {
-  return `${day}${day === 6 && character === "santa" ? "_santa" : ""}`;
+  return `${day}${SPLIT_DAYS.includes(day) && character === "santa" ? "_santa" : ""}`;
 }
 const CONTACTS = [
   {id:"santa", name:"Weihnachtsmann 🎅", avatar:"tage/ProfilePic.jpeg",  preview:"Eine neue Weihnachtsmission wartet auf dich."},
   {id:"nikolaus", name:"Nikolaus 🎁", avatar:"assets/avatars/nikolaus.png", preview:"Moin! Kannst du herausfinden, wo der Weihnachtsmann ist?"},
   {id:"rudolf", name:"Rudolf 🦌", avatar:"assets/avatars/rudolf.png",  preview:"Ey yo, wo ist mein Geschenkehaufen? Ich brauche deine Hilfe!"},
+  {id:"freddi", name:"Hauptwichtel Freddi 🧝", avatar:"assets/avatars/freddi.svg",  preview:"DRINGEND! Der Weihnachtsmann muss sofort nach Stockholm!"},
 ];
+// Bordkarte von Tag 13, für die Buchungsseite und den Chat.
+function createTicketCard(ticket) {
+  const card = document.createElement("div");
+  card.className = "ticket-card";
+  const add = (className, entries) => {
+    const row = document.createElement("div");
+    row.className = className;
+    for (const [label, value] of entries) {
+      const cell = document.createElement("span");
+      const small = document.createElement("small");
+      small.textContent = label;
+      const strong = document.createElement("b");
+      strong.textContent = value;
+      cell.append(small, strong);
+      row.appendChild(cell);
+    }
+    card.appendChild(row);
+  };
+  add("ticket-head", [["WichtelAir · Bordkarte", "Weihnachtsmann"]]);
+  add("ticket-route", [["Billund", ticket.from], [`über ${ticket.via}`, "✈"], ["Stockholm", ticket.to]]);
+  add("ticket-facts", [["Flug", ticket.flight], ["Datum", ticket.date], ["Abflug", ticket.dep], ["Ankunft", ticket.arr],
+    ["Sitz", ticket.seat], ["Tarif", ticket.fare], ["Gepäck", ticket.bag], ["Code", ticket.code]]);
+  const barcode = document.createElement("i");
+  barcode.className = "ticket-barcode";
+  barcode.setAttribute("aria-hidden", "true");
+  card.appendChild(barcode);
+  return card;
+}
 function renderChatInbox() {
   const list = document.getElementById("chatList");
   if (!list) return;

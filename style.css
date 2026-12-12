@@ -84,6 +84,17 @@ body.day-page { padding: 0; }
 .media-message img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
 .audio-message { width: 20rem; }
 .audio-message audio { display: block; width: 100%; margin-top: var(--space-xs); }
+/* Bordkarte, Tag 13 */
+.ticket-message { width: 22rem; padding: var(--space-xs); background: var(--sage); }
+.ticket-card { display: grid; gap: var(--space-md); width: min(100%, 22rem); margin: auto; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--paper); color: var(--ink); text-align: left; }
+.ticket-card span { display: grid; min-width: 0; }
+.ticket-card small { font-size: var(--text-xs); line-height: 1.2; }
+.ticket-head { padding-bottom: var(--space-sm); border-bottom: var(--border-width) dashed var(--paper-fold); }
+.ticket-head b { font-size: var(--text-lg); }
+.ticket-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-sm); text-align: center; }
+.ticket-route b { font-size: var(--text-xl); line-height: 1.1; }
+.ticket-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-lg); }
+.ticket-barcode { height: 2.6rem; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, var(--clear) 2px 5px, var(--ink) 5px 9px, var(--clear) 9px 11px, var(--ink) 11px 12px, var(--clear) 12px 16px); }
 .chat-date, .new-messages { color: var(--muted); text-align: center; font-size: var(--text-xs); margin: var(--space-sm) 0; }
 .chat-date { align-self: center; }
 .chat-composer { display: grid; grid-template-columns: var(--control-height) minmax(0, 1fr) auto; flex-shrink: 0; align-items: center; gap: var(--space-sm); margin: var(--space-lg) 0 calc(var(--space-lg) + env(safe-area-inset-bottom)); padding: var(--space-sm); border: var(--border-width) solid var(--border); border-radius: var(--radius-bubble); background: var(--surface); box-shadow: var(--shadow-card); }

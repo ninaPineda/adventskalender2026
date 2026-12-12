@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WichtelAir · Tag 13</title>
+<link rel="stylesheet" href="../style.css?v=2026-12-13"><link rel="stylesheet" href="flug.css?v=2026-12-13">
+<script src="../theme.js?v=2026-12-13"></script>
+</head>
+<body class="flight-page">
+<header class="chat-header">
+  <a class="day-back" href="template.html?contact=freddi&amp;tag=13" aria-label="Zurück zum Chat mit Freddi"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
+  <div class="chat-contact"><span class="chat-contact-info"><b>WichtelAir ✈️</b><small>Wir fliegen, wenn der Schlitten streikt</small></span></div>
+</header>
+<main class="flight-main">
+  <section class="flight-hero">
+    <h1>Billund <span aria-label="nach">→</span> Stockholm</h1>
+    <p>13. Dezember 2026 · 1 Reisender: Weihnachtsmann</p>
+  </section>
+
+  <form id="booking" novalidate>
+    <fieldset class="flight-card">
+      <legend>1. Flug</legend>
+      <p class="flight-note">Unser Winterflugplan. Alle Zeiten sind Ortszeiten.</p>
+      <div id="flights" class="flight-list"></div>
+    </fieldset>
+
+    <fieldset class="flight-card">
+      <legend>2. Tarif</legend>
+      <p class="flight-note">Der Tarif kommt zum Flugpreis dazu.</p>
+      <div id="fares" class="fare-list"></div>
+    </fieldset>
+
+    <fieldset class="flight-card">
+      <legend>3. Aufgabegepäck</legend>
+      <p class="flight-note">Ein Gepäckstück pro Reisendem. Was im Tarif steckt, wird vom Preis abgezogen.</p>
+      <div id="bags" class="option-list"></div>
+    </fieldset>
+
+    <fieldset class="flight-card">
+      <legend>4. Sitzplatz</legend>
+      <p class="flight-note">Vorne ist oben, alle schauen in Flugrichtung.</p>
+      <ul class="seat-legend">
+        <li><i class="seat"></i> frei, 8 €</li><li><i class="seat front"></i> vorne, 14 €</li><li><i class="seat xl"></i> XL, 19 €</li>
+        <li><i class="seat taken"></i> besetzt</li><li><i class="seat child">🧒</i> Kind</li><li><i class="wing-key"></i> Flügel</li>
+      </ul>
+      <div id="seats" class="seat-map"></div>
+      <p id="seatStatus" class="flight-note" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset class="flight-card">
+      <legend>5. Extras</legend>
+      <div id="extras" class="option-list"></div>
+    </fieldset>
+
+    <section class="flight-card flight-info">
+      <h2>Reiseinfos</h2>
+      <ul>
+        <li>Die Gepäckaufgabe in Billund schließt 45 Minuten vor dem Abflug.</li>
+        <li>In Stockholm liegt aufgegebenes Gepäck 40 Minuten nach der Landung auf dem Band, an beiden Flughäfen.</li>
+        <li>Von Stockholm-Arlanda (ARN) fährst du 55 Minuten bis in die Altstadt, von Stockholm-Skavsta (NYO) 90 Minuten.</li>
+        <li>Beim Umsteigen wird aufgegebenes Gepäck automatisch weitergeleitet.</li>
+        <li>Schlitten gelten als Sperrgepäck und fliegen leider nicht mit.</li>
+      </ul>
+    </section>
+
+    <section class="flight-card flight-summary" aria-labelledby="summaryHeading">
+      <h2 id="summaryHeading">Deine Buchung</h2>
+      <dl id="priceLines"></dl>
+      <p class="flight-note">Zahlung: Wichtelkasse. Freddi prüft jede Buchung, bevor es ein Ticket gibt.</p>
+    </section>
+
+    <div class="flight-bar">
+      <p id="feedback" role="status" aria-live="polite" hidden></p>
+      <div><span>Gesamt <b id="total">0 €</b></span><button class="btn" type="submit">Verbindlich buchen</button></div>
+    </div>
+  </form>
+
+  <section class="flight-done" id="done" hidden tabindex="-1">
+    <h2>Freddi sagt: genehmigt! ✅</h2>
+    <div id="ticket"></div>
+    <p id="doneText"></p>
+    <a class="btn" id="sendLink" href="template.html?contact=santa&amp;tag=13">Ticket dem Weihnachtsmann schicken →</a>
+  </section>
+</main>
+<script src="../storage.js?v=2026-12-13"></script><script src="../app.js?v=2026-12-13"></script><script type="module" src="scripts/flug.js?v=2026-12-13"></script>
+</body></html>

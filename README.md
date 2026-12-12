@@ -22,7 +22,7 @@ Das funktioniert lokal und auf der veröffentlichten Seite gleich.
 1. Tag fertig bauen und im Testmodus ausprobieren.
 2. Tagesnummer in `CHAT_DAYS` ganz oben in `app.js` beim passenden Kontakt eintragen.
 3. Alle Dateien hochladen. Spieler sehen den Tag automatisch ab Mitternacht (Berliner Zeit) an seinem Datum.
-4. Vor dem Hochladen überall die Versionsnummer `?v=2026-12-11` durch das heutige Datum ersetzen (Suchen und Ersetzen im ganzen Ordner). Dann laden die Browser der Spieler sicher die neuen Dateien.
+4. Vor dem Hochladen überall die Versionsnummer `?v=2026-12-13` durch das heutige Datum ersetzen (Suchen und Ersetzen im ganzen Ordner). Dann laden die Browser der Spieler sicher die neuen Dateien.
 
 ## Wo ändere ich was?
 
@@ -57,7 +57,7 @@ Im Local Storage steht der eigene Eintrag `advent_state`. Nur während des Testm
 }
 ```
 
-`chats` enthält einen Verlauf je Tag. Nur Tag 6 braucht zwei Verläufe: `6` für Nikolaus und `6_santa` für den Weihnachtsmann. Gekaufte Hinweise werden ausschließlich in `hintCounts` gezählt; eine zusätzliche Liste ist nicht nötig.
+`chats` enthält einen Verlauf je Tag. Nur Tag 6 und Tag 13 brauchen zwei Verläufe: `6` für Nikolaus, `13` für Freddi und `6_santa` bzw. `13_santa` für den Weihnachtsmann (`SPLIT_DAYS` in `app.js`). Gekaufte Hinweise werden ausschließlich in `hintCounts` gezählt; eine zusätzliche Liste ist nicht nötig.
 
 - `store.read()` liest den aktuellen Spielstand.
 - `store.update({ name: "Neuer Name" })` ersetzt die angegebenen Felder und behält den Rest.
@@ -73,7 +73,7 @@ Die alten Einträge werden einmalig übernommen und erst nach erfolgreichem Spei
 2. Antworten in `solutions.json` und Hinweise in `hints.json` anpassen.
 3. Für normale Textantworten reicht `data-answer-mode="text"` im Tagesinhalt. Mehrstufige Antworten stehen als Liste von Listen in `solutions.json`: jede innere Liste enthält die akzeptierten Varianten eines Schritts.
 4. Nur bei besonderem Verhalten ein Tagesmodul mit `export function setupDay(...)` anlegen und im Tagesinhalt `data-day-script` setzen.
-5. Die Zuordnung zu Weihnachtsmann, Rudolf oder Nikolaus steht in `CHAT_DAYS` ganz oben in `app.js`.
+5. Die Zuordnung zu Weihnachtsmann, Rudolf, Nikolaus oder Hauptwichtel Freddi steht in `CHAT_DAYS` ganz oben in `app.js`.
 
 `releasedChatDay()` prüft das Berliner Datum. Nur im Testmodus (Name `test`) sind alle Tage sofort offen.
 
@@ -124,3 +124,17 @@ Drei matschige Wunschzettel (Eva, Ben, Alice) müssen ihrem Land zugeordnet werd
 - `tests/globle.cjs`: Daten, Entfernungen, Namen, Spielablauf und Chat.
 
 Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/globus.html`.
+
+## Tag 13: Flugticket für den Weihnachtsmann
+
+Hauptwichtel Freddi (eigener Chat) braucht den Weihnachtsmann dringend in Stockholm und schickt eine Liste mit Bedingungen. Auf der Buchungsseite der erfundenen Airline WichtelAir stellt man Flug, Tarif, Gepäck, Sitzplatz und Extras zusammen. Nur eine Kombination erfüllt alles: WA 731, Tarif Rentier, Gepäck bis 23 kg, Sitz 17D, Vorrang und Kakao für genau 149 €. Falsche Buchungen kosten nichts und verraten nicht, welcher Punkt nicht passt. Danach schickt man das Ticket im Chat mit dem Weihnachtsmann über den Knopf 🎫 ab. Erst dann ist der Tag gelöst.
+
+- `tage/content/13.html` und `tage/content/13-santa.html`: Texte in den beiden Chats.
+- `tage/scripts/flug-rules.js`: Flugplan, Preise, Sitzplan und Freddis Bedingungen. Wer hier etwas ändert, passt auch Freddis Liste und die Reiseinfos in `tage/flug.html` an.
+- `tage/flug.html`, `tage/flug.css`, `tage/scripts/flug.js`: Buchungsseite.
+- `tage/scripts/13.js`: Ticket senden im Chat. Die Bordkarte baut `createTicketCard` in `app.js`.
+- `assets/avatars/freddi.svg`: Freddis Profilbild (gezeichnet). Für ein Foto wie bei Rudolf den Pfad in `app.js` und `tage/gamey.js` ändern.
+- `advent_state.flug`: Auswahl und ob gebucht wurde.
+- `tests/flug.cjs`: probiert alle Kombinationen durch und prüft, dass genau eine passt.
+
+Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/flug.html`.

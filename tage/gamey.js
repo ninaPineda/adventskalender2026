@@ -3,7 +3,7 @@ let SOLUTIONS = {};
 
 function chatCharacter() {
   const contact = new URLSearchParams(location.search).get("contact");
-  return ["rudolf", "nikolaus"].includes(contact) ? contact : "santa";
+  return ["rudolf", "nikolaus", "freddi"].includes(contact) ? contact : "santa";
 }
 
 function dayFromURL() {
@@ -125,7 +125,7 @@ async function restoreChatLog(day, character, script) {
   }
   if (day === 2) {
     try {
-      const { defaultAssignmentAnswer } = await import("./scripts/2.js?v=2026-12-11");
+      const { defaultAssignmentAnswer } = await import("./scripts/2.js?v=2026-12-13");
       answers = [defaultAssignmentAnswer()];
     } catch {
       return chatLog;
@@ -168,6 +168,9 @@ function createChatBubble(message) {
     audio.setAttribute("aria-label", message.label);
     bubble.appendChild(label);
     bubble.appendChild(audio);
+  } else if (message.kind === "ticket") {
+    bubble.classList.add("ticket-message");
+    bubble.appendChild(createTicketCard(message.ticket));
   } else {
     const text = document.createElement("p");
     text.textContent = message.text;
@@ -224,6 +227,14 @@ function setupSantaChat(setupDay) {
       "Ich habe noch eine Mandarine übrig. Gedanklich ist sie schon bei dir! 🍊",
       "Kurze Verschnaufpause. Auch ein Nikolaus braucht mal einen Schluck Tee. ☕",
       "Bleib schön fröhlich. Das ist wärmer als die dicksten Socken! 🧦",
+    ],
+    freddi: [
+      "Das steht nicht auf meiner Liste. Und was nicht auf der Liste steht, gibt es nicht. 📋",
+      "Ich habe drei Telefone, zwei Klemmbretter und keine Zeit. 🧝",
+      "Schön, schön. Kannst du das bitte in dreifacher Ausfertigung einreichen? 🗂️",
+      "Kurze Pause? Die nächste ist für den 27. Dezember eingeplant. ⏱️",
+      "In der Geschenkbandabteilung ist wieder jemand eingewickelt. Moment. 🎀",
+      "Notiert. Abgeheftet. Vergessen. ✅",
     ],
   };
   const replies = characterReplies[character];
@@ -302,6 +313,7 @@ function setupSantaChat(setupDay) {
   const appendImage = (src, alt, persist = true, animate = true) => {
     if (/^\.\.\/assets\//.test(src)) appendMessage({ kind: "image", sender: "santa", src, alt }, persist, animate);
   };
+  const appendTicket = ticket => appendMessage({ kind: "ticket", sender: "user", ticket }, true, true);
   const appendAudio = (src, label) => {
     if (/^\.\.\/assets\//.test(src)) appendMessage({ kind: "audio", sender: "santa", src, label }, true, true);
   };
@@ -349,6 +361,8 @@ function setupSantaChat(setupDay) {
     saveChat,
     appendImage,
     appendAudio,
+    appendTicket,
+    readState: () => store.read(),
     readQuest: () => readNikolausQuest(),
     saveQuest: quest => store.update({ quest }),
     completeNow: points => rightSolution(day, points),
@@ -509,6 +523,7 @@ async function loadDayContent() {
     santa: {name:"Weihnachtsmann 🎅", status: day >= 6 ? "auf dem Weg nach Norden" : "zuletzt am Glühweinstand", avatar:"ProfilePic.jpeg"},
     rudolf: {name:"Rudolf 🦌", status:"in der Weihnachtswerkstatt", avatar:"../assets/avatars/rudolf.png"},
     nikolaus: {name:"Nikolaus 🎁", status:"heute ordentlich unterwegs", avatar:"../assets/avatars/nikolaus.png"},
+    freddi: {name:"Hauptwichtel Freddi 🧝", status:"hat es eilig", avatar:"../assets/avatars/freddi.svg"},
   };
   const contact = contacts[chatCharacter()];
   document.querySelector(".page-title").textContent = contact.name;
@@ -520,7 +535,7 @@ async function loadDayContent() {
   try {
     const dayNumbers = daysForChat(chatCharacter()).filter(number => number <= day);
     const contents = await Promise.all(dayNumbers.map(async number => {
-      const response = await fetch(`./content/${number}${number === 6 && chatCharacter() === "santa" ? "-santa" : ""}.html`, {cache:"no-store"});
+      const response = await fetch(`./content/${number}${SPLIT_DAYS.includes(number) && chatCharacter() === "santa" ? "-santa" : ""}.html`, {cache:"no-store"});
       if (!response.ok) throw new Error("Chat fehlt");
       return response.text();
     }));
@@ -581,7 +596,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let setupDay;
   if (script?.hasAttribute("data-day-script") && script.dataset.pending !== "true") {
     try {
-      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=2026-12-11`));
+      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=2026-12-13`));
     } catch (error) {
       console.error("Tages-Skript konnte nicht geladen werden", error);
       script.dataset.pending = "true";
