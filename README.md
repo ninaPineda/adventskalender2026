@@ -30,7 +30,7 @@ Das funktioniert lokal und auf der veröffentlichten Seite gleich.
 | --- | --- |
 | Texte, Fotos und Rätsel eines Tages | `tage/content/1.html` bis `24.html` |
 | Akzeptierte Antworten | `solutions.json` |
-| Drei Hinweise je Tag (immer genau drei) | `hints.json` |
+| Drei Hinweise je Tag (Tag 13 hat absichtlich keine) | `hints.json` |
 | Preise der Hinweise (1, 3 und 5 Sterne) | `HINT_COSTS` in `tage/gamey.js` |
 | Eigenes Verhalten eines Rätsels | `tage/scripts/<Tag>.js` |
 | Chat, Nachrichten, Hinweise und Bildergalerie | `tage/gamey.js` |
@@ -127,7 +127,7 @@ Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/globus.html`.
 
 ## Tag 13: Flugticket für den Weihnachtsmann
 
-Hauptwichtel Freddi (eigener Chat) braucht den Weihnachtsmann dringend in Stockholm und schickt eine Liste mit Bedingungen. Auf der Buchungsseite der erfundenen Airline WichtelAir stellt man Flug, Tarif, Gepäck, Sitzplatz und Extras zusammen. Nur eine Kombination erfüllt alles: WA 731, Tarif Rentier, Gepäck bis 23 kg, Sitz 17D, Vorrang und Kakao für genau 149 €. Falsche Buchungen kosten nichts und verraten nicht, welcher Punkt nicht passt. Danach schickt man das Ticket im Chat mit dem Weihnachtsmann über den Knopf 🎫 ab. Erst dann ist der Tag gelöst.
+Hauptwichtel Freddi (eigener Chat) braucht den Weihnachtsmann dringend in Stockholm und schickt eine Liste mit Bedingungen. Auf der Buchungsseite der erfundenen Airline WichtelAir stellt man Flug, Tarif, Gepäck, Sitzplatz und Extras zusammen. Nur eine Kombination erfüllt alles: WA 731, Tarif Rentier, Gepäck bis 23 kg, Sitz 17D, Vorrang und Kakao für genau 149 €. Jede abgelehnte Buchung kostet 1 Stern (`WRONG_BOOKING_COST` in `flug-rules.js`) und verrät nicht, welcher Punkt nicht passt. Dieselbe Buchung kostet nicht doppelt, und unter 0 Sterne geht es nicht. Hinweise gibt es an diesem Tag keine: `data-no-hints` in den beiden Chat-Dateien enthält die Antwort auf „Hilfe“. Danach schickt man das Ticket im Chat mit dem Weihnachtsmann über den Knopf 🎫 ab. Erst dann ist der Tag gelöst.
 
 - `tage/content/13.html` und `tage/content/13-santa.html`: Texte in den beiden Chats.
 - `tage/scripts/flug-rules.js`: Flugplan, Preise, Sitzplan und Freddis Bedingungen. Wer hier etwas ändert, passt auch Freddis Liste und die Reiseinfos in `tage/flug.html` an.

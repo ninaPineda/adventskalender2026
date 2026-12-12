@@ -406,6 +406,11 @@ function setupSantaChat(setupDay) {
       return;
     }
     if (["hilfe", "hilf", "tipp", "hint", "hinweis"].includes(normalizedText)) {
+      // Tage ohne Hinweise: data-no-hints im Tagesinhalt enthält die Antwort.
+      if (script.dataset.noHints) {
+        setTimeout(() => appendBubble(script.dataset.noHints, "santa"), 720);
+        return;
+      }
       if (hintsUsed(day) >= hintsForDay(day).length) {
         sendHintInChat();
         return;

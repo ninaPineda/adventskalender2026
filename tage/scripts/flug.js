@@ -1,7 +1,7 @@
 // Tag 13: Buchungsseite von WichtelAir. Regeln und Daten in flug-rules.js.
 import {
-  DAY, AIRPORTS, BAGS, EXTRAS, FARES, FLIGHTS, LETTERS, ROW_COUNT, SOLUTION, TICKET, WING_ROWS,
-  bagPrice, checkBooking, extraPrice, findFare, missingParts, normalizeState, priceLines, seatInfo, seatPrice, totalPrice,
+  DAY, AIRPORTS, BAGS, EXTRAS, FARES, FLIGHTS, LETTERS, ROW_COUNT, SOLUTION, TICKET, WING_ROWS, WRONG_BOOKING_COST,
+  bagPrice, checkBooking, choiceKey, extraPrice, findFare, missingParts, normalizeState, priceLines, seatInfo, seatPrice, totalPrice,
 } from './flug-rules.js?v=2026-12-13';
 
 const $ = selector => document.querySelector(selector);
@@ -16,7 +16,6 @@ const REFUSALS = [
   'Wieder abgelehnt. Freddi klopft mit dem Stift auf seine Liste und schaut dich sehr lange an.',
   'Abgelehnt. Freddi murmelt etwas von „kann denn hier keiner lesen“. Geh die Liste noch mal Punkt für Punkt durch.',
 ];
-let refusals = 0;
 
 // Baut eine Auswahlkarte mit echtem Radio- oder Ankreuzfeld.
 function option({ type, name, value, checked, title, price, lines = [] }) {
@@ -160,7 +159,15 @@ $('#booking').addEventListener('submit', event => {
   const missing = missingParts(choice);
   if (missing.length) { feedback(`Es fehlt noch: ${missing.join(', ')}.`); return; }
   if (checkBooking(choice).length) {
-    feedback(REFUSALS[Math.min(refusals++, REFUSALS.length - 1)]);
+    const key = choiceKey(choice);
+    if (state.rejected.includes(key)) { feedback('Genau diese Buchung hat Freddi schon abgelehnt. Ändere erst etwas. Das kostet dich diesmal keinen Stern.'); return; }
+    const text = REFUSALS[Math.min(state.rejected.length, REFUSALS.length - 1)];
+    state.rejected.push(key);
+    save();
+    // Wer keine Sterne mehr hat, darf trotzdem weiter buchen.
+    const charged = updatePoints(-WRONG_BOOKING_COST);
+    if (charged && savedPlayerName()) logScore();
+    feedback(`${text} ${charged ? '−1 Stern. ⭐' : 'Du hast keine Sterne mehr, also drückt er bei der Gebühr ein Auge zu.'}`);
     return;
   }
   state.booked = true;

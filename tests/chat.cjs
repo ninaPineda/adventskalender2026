@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const solutions = JSON.parse(read('solutions.json'));
 const hintsData = JSON.parse(read('hints.json'));
 for (let day = 1; day <= 24; day++) {
-  assert.equal(hintsData[day].length, 3);
+  assert.equal(hintsData[day].length, day === 13 ? 0 : 3);
   if (day === 2 || day > 13) {
     assert.deepEqual(solutions[day], [['Lösung']]);
     if (day !== 2) assert.ok(read(`tage/content/${day}.html`).includes('data-placeholder="true"'));
@@ -212,6 +212,19 @@ points.send('5'); points.flush();
 assert.equal(points.balance(), pointsBalance);
 for (const file of ['kba-brief.png', 'punktekatalog.png', 'blitzerfoto.png']) assert.ok(fs.existsSync(path.join(root, 'assets/day-10', file)));
 console.log('OK: day ten points answer, wrong total, image assets and single reward.');
+
+// Tag 13 hat keine Hinweise: „Hilfe“ kostet nichts und bietet auch nichts an.
+for (const [who, file] of [['freddi', '13.html'], ['santa', '13-santa.html']]) {
+  const reply = read(`tage/content/${file}`).match(/data-no-hints="([^"]+)"/)[1];
+  const strict = session(13, 30, {}, [], who);
+  strict.nodes['.santa-chat-script'].dataset.noHints = reply;
+  strict.send('Hilfe'); strict.flush();
+  strict.send('Ja'); strict.flush();
+  assert.equal(strict.messages()[1].text, reply);
+  assert.equal(strict.balance(), 30);
+  assert.equal(strict.ctx.hintCounts[13], undefined);
+}
+console.log('OK: day thirteen refuses hints in both chats without charging stars.');
 
 const misprint = session(11, 30);
 misprint.send('11'); misprint.flush();

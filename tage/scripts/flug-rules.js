@@ -3,6 +3,7 @@
 
 export const DAY = 13;
 export const BUDGET = 149;
+export const WRONG_BOOKING_COST = 1; // Sterne je abgelehnter Buchung
 export const TICKET_CODE = 'LUCIA13';
 
 // Alle Zeiten sind Ortszeiten (Dänemark, Norwegen und Schweden haben dieselbe).
@@ -94,8 +95,12 @@ export function normalizeState(saved) {
   if (BAGS.some(bag => bag.kg === old.bag)) choice.bag = old.bag;
   if (seatInfo(old.seat)?.state === 'free') choice.seat = old.seat;
   if (Array.isArray(old.extras)) choice.extras = EXTRAS.map(extra => extra.id).filter(id => old.extras.includes(id));
-  return { version: 1, choice, booked: Boolean(saved?.booked) && checkBooking(choice).length === 0 };
+  // Schon abgelehnte Kombinationen kosten beim zweiten Mal nichts mehr.
+  const rejected = Array.isArray(saved?.rejected) ? saved.rejected.filter(key => typeof key === 'string') : [];
+  return { version: 1, choice, rejected, booked: Boolean(saved?.booked) && checkBooking(choice).length === 0 };
 }
+
+export const choiceKey = choice => [choice.flight, choice.fare, choice.bag, choice.seat, ...choice.extras].join('|');
 
 export function bagPrice(kg, fare) {
   const priceOf = weight => BAGS.find(bag => bag.kg === weight).price;

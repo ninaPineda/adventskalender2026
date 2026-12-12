@@ -24,9 +24,12 @@ const ticketCard = () => { const app = read('app.js'); const start = app.indexOf
 // Buchungsseite einmal durchspielen: unvollständig, abgelehnt, gebucht, neu geladen.
 async function bookingPage(rules) {
   let state = { chats: { 13: { version: 'freddi-flug-1', messages: [] } } };
+  let stars = 2;
   async function open(openDay = 13) {
     const nodes = {};
-    const context = vm.createContext({ ...rules, console, DAY: 13, opened: new Set(), currentChatDay: () => openDay, loadInitialProgress: async () => {}, scrollTo() {},
+    const context = vm.createContext({ ...rules, console, DAY: 13, opened: new Set(), currentChatDay: () => openDay, loadInitialProgress: async () => {}, savedPlayerName: () => '',
+      logScore() { throw Error('Ohne Namen nichts melden'); },
+      updatePoints(amount) { if (stars + amount < 0) return false; stars += amount; return true; }, scrollTo() {},
       store: { read: () => structuredClone(state), update: changes => Object.assign(state, structuredClone(changes)), saveChat: (id, chat) => { state.chats[id] = structuredClone(chat); } },
       document: { querySelector: key => nodes[key] ||= makeElement(), createElement: makeElement, querySelectorAll: () => nodes['#seats'].all('button') } });
     vm.runInContext(ticketCard(), context);
@@ -41,6 +44,7 @@ async function bookingPage(rules) {
   assert.equal(page.nodes['#seats'].all('button').length, 144);
   page.submit();
   assert.match(page.nodes['#feedback'].textContent, /fehlt noch: Flug, Tarif, Sitzplatz/);
+  assert.equal(stars, 2, 'unvollständig kostet nichts');
   page.change('flight', 'WA 731'); page.change('fare', 'schlitten'); page.change('bag', '23'); page.seat('17D');
   page.seat('16B'); assert.equal(state.flug.choice.seat, '17D', 'besetzte Plätze sind nicht wählbar');
   page.change('extra', 'kakao'); page.change('extra', 'priority'); page.change('extra', 'bart'); page.change('extra', 'bart', false);
@@ -48,12 +52,22 @@ async function bookingPage(rules) {
   page.submit();
   assert.match(page.nodes['#feedback'].textContent, /nicht frei/);
   assert.ok(!state.flug.booked);
+  assert.equal(stars, 1);
+  page.submit();
+  assert.equal(stars, 1, 'dieselbe Buchung kostet nicht doppelt');
   page = await open();
+  page.submit();
+  assert.equal(stars, 1, 'auch nach dem Neuladen nicht');
+  page.change('extra', 'bart'); page.submit(); assert.equal(stars, 0);
+  page.change('extra', 'decke'); page.submit(); assert.equal(stars, 0, 'nie unter null');
+  assert.match(page.nodes['#feedback'].textContent, /keine Sterne mehr/);
+  page.change('extra', 'bart', false); page.change('extra', 'decke', false);
   assert.equal(page.nodes['#total'].textContent, '151 €', 'Auswahl bleibt nach dem Neuladen');
   page.change('fare', 'rentier');
   assert.equal(page.nodes['#total'].textContent, '149 €');
   page.submit();
   assert.ok(state.flug.booked);
+  assert.equal(stars, 0, 'die richtige Buchung kostet nichts');
   assert.equal(page.nodes['#booking'].hidden, true);
   assert.match(page.nodes['#ticket'].textContent, /WA 731.*17D.*LUCIA13/);
   assert.equal(state.chats[13].messages.length, 1);
@@ -119,7 +133,7 @@ function chatWithTicket({ TICKET }) {
   assert.deepEqual(faultsOf({ seat: '' }), ['unvollständig']);
 
   // Gespeicherter Stand.
-  assert.deepEqual(normalizeState(undefined), { version: 1, choice: emptyChoice(), booked: false });
+  assert.deepEqual(normalizeState(undefined), { version: 1, choice: emptyChoice(), rejected: [], booked: false });
   assert.equal(normalizeState({ version: 1, choice: SOLUTION, booked: true }).booked, true);
   assert.equal(normalizeState({ version: 1, choice: { ...SOLUTION, seat: '16D' }, booked: true }).booked, false);
   assert.equal(normalizeState({ version: 1, choice: { seat: '7F', flight: 'XX', extras: ['nix'] } }).choice.seat, '');
@@ -131,13 +145,14 @@ function chatWithTicket({ TICKET }) {
   assert.equal(TICKET.dep, legs[0].dep);
   assert.equal(TICKET.arr, legs.at(-1).arr);
   const answer = JSON.parse(read('solutions.json'))['13'][0][0];
-  const hint = JSON.parse(read('hints.json'))['13'][2];
-  for (const text of [answer, hint]) for (const part of ['WA 731', 'Rentier', '23 kg', '17D', 'Vorrang', 'Kakao']) assert.ok(text.includes(part), `${part} fehlt: ${text}`);
+  for (const part of ['WA 731', 'Rentier', '23 kg', '17D', 'Vorrang', 'Kakao']) assert.ok(answer.includes(part), `${part} fehlt: ${answer}`);
 
   // Beide Chats: Freddi verlinkt die Buchung, der Weihnachtsmann wartet auf das Ticket.
   const freddi = read('tage/content/13.html');
   assert.match(freddi, /href="flug\.html"/);
   assert.match(freddi, /149 €/);
+  assert.match(freddi, /falsche Buchung kostet dich 1 Stern/);
+  assert.match(freddi, /Hinweise gibt es heute keine/);
   assert.match(freddi, /data-chat-version="freddi-flug-1"/);
   const santaChat = read('tage/content/13-santa.html');
   assert.match(santaChat, /Freddi/);
