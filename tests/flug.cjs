@@ -154,6 +154,9 @@ function chatWithTicket({ TICKET }) {
   assert.match(freddi, /falsche Buchung kostet dich 1 Stern/);
   assert.match(freddi, /Hinweise gibt es heute keine/);
   assert.match(freddi, /data-chat-version="freddi-flug-1"/);
+  const bookingHtml = read('tage/flug.html');
+  assert.match(bookingHtml, /href="#reiseinfos"/);
+  assert.match(bookingHtml, /id="reiseinfos"[\s\S]*45 Minuten[\s\S]*40 Minuten[\s\S]*55 Minuten[\s\S]*90 Minuten/);
   const santaChat = read('tage/content/13-santa.html');
   assert.match(santaChat, /Freddi/);
   assert.ok(fs.existsSync(path.join(root, 'assets/avatars/freddi.svg')));

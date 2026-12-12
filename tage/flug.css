@@ -10,6 +10,9 @@ body.flight-page { padding: 0; }
 .flight-card legend { float: left; width: 100%; margin-bottom: var(--space-xs); padding: 0; font-size: var(--text-lg); font-weight: var(--weight-bold); }
 .flight-card legend + * { clear: both; }
 .flight-note { margin: 0 0 var(--space-md); color: var(--muted); font-size: var(--text-sm); }
+.flight-hint { margin: 0 0 var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); background: var(--soft); }
+.flight-hint a { font-weight: var(--weight-bold); text-decoration: underline; }
+.flight-info { scroll-margin-top: calc(var(--header-height) + env(safe-area-inset-top) + var(--space-lg)); }
 .flight-list, .option-list, .fare-list { display: grid; gap: var(--space-sm); }
 .option { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-md); padding: var(--space-md); border: var(--border-width) solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
 .option:hover { border-color: var(--sage); }
