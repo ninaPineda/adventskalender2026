@@ -10,7 +10,7 @@ const LOG_URL = "https://script.google.com/macros/s/AKfycbx4yiiDjuIbqZ2r0DlZVQHb
 // seinem Datum. Tag 6 und Tag 13 stehen bei zwei Kontakten (siehe SPLIT_DAYS).
 const CHAT_DAYS = {
   santa: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13],
-  rudolf: [4],
+  rudolf: [4, 14],
   nikolaus: [6],
   freddi: [13],
 };
@@ -382,7 +382,7 @@ function chatStorageKey(day, character) {
 const CONTACTS = [
   {id:"santa", name:"Weihnachtsmann 🎅", avatar:"tage/ProfilePic.jpeg",  preview:"Eine neue Weihnachtsmission wartet auf dich."},
   {id:"nikolaus", name:"Nikolaus 🎁", avatar:"assets/avatars/nikolaus.png", preview:"Moin! Kannst du herausfinden, wo der Weihnachtsmann ist?"},
-  {id:"rudolf", name:"Rudolf 🦌", avatar:"assets/avatars/rudolf.png",  preview:"Ey yo, wo ist mein Geschenkehaufen? Ich brauche deine Hilfe!"},
+  {id:"rudolf", name:"Rudolf 🦌", avatar:"assets/avatars/rudolf.png",  preview:"Ey yo, wo ist mein Geschenkehaufen? Ich brauche deine Hilfe!", previews:{14:"Ey yo, ich sitze im Stall fest! Kannst du rechnen?"}},
   {id:"freddi", name:"Hauptwichtel Freddi 🧝", avatar:"assets/avatars/freddi.svg",  preview:"DRINGEND! Der Weihnachtsmann muss sofort nach Stockholm!"},
 ];
 // Bordkarte von Tag 13, für die Buchungsseite und den Chat.
@@ -425,7 +425,7 @@ function renderChatInbox() {
     const available = daysForChat(c.id).filter(day => day <= released);
     const last = available[available.length - 1];
     const unread = available.filter(day => hasUnreadDay(c.id, day)).length;
-    return `<a class="chat-row" href="tage/template.html?contact=${c.id}"><img class="inbox-avatar" src="${c.avatar}" alt="" width="58" height="58"><span class="chat-row-copy"><strong>${c.name}</strong><span>${c.id === "santa" && readNikolausQuest().together && !readNikolausQuest().confirmationRead ? "Hey, ich habe gerade den Nikolaus getroffen!" : unread ? c.preview : "Alle Weihnachtsmissionen erledigt. ⭐"}</span></span><span class="chat-row-meta"><time>${last}. Dez.</time>${unread ? `<b class="unread-badge" aria-label="${unread} ungelöste Tagesmissionen">${unread}</b>` : '<span aria-label="Alles gelöst">✓✓</span>'}</span></a>`;
+    return `<a class="chat-row" href="tage/template.html?contact=${c.id}"><img class="inbox-avatar" src="${c.avatar}" alt="" width="58" height="58"><span class="chat-row-copy"><strong>${c.name}</strong><span>${c.id === "santa" && readNikolausQuest().together && !readNikolausQuest().confirmationRead ? "Hey, ich habe gerade den Nikolaus getroffen!" : unread ? c.previews?.[currentChatDay(c.id)] || c.preview : "Alle Weihnachtsmissionen erledigt. ⭐"}</span></span><span class="chat-row-meta"><time>${last}. Dez.</time>${unread ? `<b class="unread-badge" aria-label="${unread} ungelöste Tagesmissionen">${unread}</b>` : '<span aria-label="Alles gelöst">✓✓</span>'}</span></a>`;
   }).join("");
   if (isTestPlayer()) {
     document.getElementById("resetTestButton").addEventListener("click", () => {

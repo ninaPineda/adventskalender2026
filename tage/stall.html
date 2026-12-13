@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rudolf · Videoanruf · Tag 14</title>
+<link rel="stylesheet" href="../tokens.css?v=2026-12-14"><link rel="stylesheet" href="santa-call.css?v=2026-12-14"><link rel="stylesheet" href="stall.css?v=2026-12-14">
+</head>
+<body>
+<!-- Bausteine: Symbole für Stall, Inventar, Zettel und Schlösser -->
+<svg width="0" height="0" class="symbols" aria-hidden="true">
+  <defs>
+    <linearGradient id="brass" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9dc8a"/><stop offset=".5" stop-color="#dba43c"/><stop offset="1" stop-color="#98651d"/></linearGradient>
+    <linearGradient id="steel" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe6e6"/><stop offset=".55" stop-color="#93a3a6"/><stop offset="1" stop-color="#56666b"/></linearGradient>
+    <symbol id="glocke" viewBox="0 0 48 52"><path d="M24 3a5 5 0 0 1 5 5c8 3 11 10 11 19 0 7 2 10 5 13H3c3-3 5-6 5-13C8 18 11 11 19 8a5 5 0 0 1 5-5Z" fill="#c8323a"/><path d="M14 17c2-4 5-5 8-6" fill="none" stroke="#f0888a" stroke-width="3" stroke-linecap="round"/><rect x="2" y="38" width="44" height="5" rx="2.5" fill="#8f1d27"/><circle cx="24" cy="46" r="5" fill="#f1c65a"/></symbol>
+    <symbol id="hufeisen" viewBox="0 0 48 52"><path d="M10 47C2 30 4 5 24 5s22 25 14 42l-9-3c6-14 5-29-5-29s-11 15-5 29Z" fill="url(#steel)" stroke="#3c4a4e" stroke-width="1.5"/><g fill="#3c4a4e"><circle cx="10" cy="22" r="1.8"/><circle cx="12" cy="33" r="1.8"/><circle cx="17" cy="12" r="1.8"/><circle cx="31" cy="12" r="1.8"/><circle cx="38" cy="22" r="1.8"/><circle cx="36" cy="33" r="1.8"/></g></symbol>
+    <symbol id="laterne" viewBox="0 0 48 76"><path d="M14 16a10 11 0 0 1 20 0" fill="none" stroke="#2c2522" stroke-width="3"/><path d="M10 26 24 12l14 14Z" fill="#3d332e"/><rect x="11" y="26" width="26" height="38" rx="3" fill="#ffd779"/><path d="M24 36c7 8 6 18 0 20-6-2-7-12 0-20Z" fill="#fff7d8"/><path d="M11 26v38M24 26v10M37 26v38M11 45h26" stroke="#3d332e" stroke-width="2.5" fill="none"/><rect x="7" y="63" width="34" height="8" rx="3" fill="#3d332e"/></symbol>
+    <symbol id="apfel" viewBox="0 0 48 48"><path d="M24 15c7-6 20-2 19 12-1 11-9 18-14 18-3 0-3-1-5-1s-2 1-5 1C14 45 6 38 5 27 4 13 17 9 24 15Z" fill="#cf3a37"/><path d="M24 15c0-5 1-8 4-11" stroke="#5d3b22" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M27 10c4-6 10-6 13-5-2 6-8 8-13 5Z" fill="#5e8a42"/><path d="M12 22c1-4 4-5 6-5" stroke="#f3a09a" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="keks" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#d29a55"/><circle cx="24" cy="24" r="19" fill="none" stroke="#a56c31" stroke-width="3"/><g fill="#5b3419"><circle cx="17" cy="17" r="3.4"/><circle cx="30" cy="15" r="2.8"/><circle cx="33" cy="27" r="3.4"/><circle cx="21" cy="31" r="3.4"/><circle cx="12" cy="27" r="2.4"/><circle cx="30" cy="36" r="2.4"/></g></symbol>
+    <symbol id="moehre" viewBox="0 0 48 48"><path d="M30 16c5 5 2 11-3 15L7 44c-2 1-4-1-3-3l13-20c4-6 9-9 13-5Z" fill="#ea7f2c"/><path d="m16 25 6 4M11 33l5 3M23 18l5 5" stroke="#b9581a" stroke-width="2" stroke-linecap="round"/><path d="M31 17c-3-7 0-12 3-14 1 4 1 6 0 9 3-4 7-5 11-4-2 5-5 6-8 7 3 0 5 1 7 4-5 2-10 2-13-2Z" fill="#5e8a42"/></symbol>
+
+    <symbol id="item-gabel" viewBox="0 0 64 64"><path d="M14 56 40 26" stroke="#a8713c" stroke-width="6" stroke-linecap="round"/><path d="m33 19 14 13M33 19c2-6 6-10 11-13M40 25c3-5 7-9 12-12M47 32c5-2 9-6 12-11" stroke="url(#steel)" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="item-lampeLeer" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="6" y="25" width="34" height="14" rx="4" fill="#3b4250"/><path d="M40 22h8l10-4v28l-10-4h-8Z" fill="#555f72"/><path d="M58 18v28" stroke="#a98be0" stroke-width="5"/><rect x="18" y="22" width="10" height="5" rx="2" fill="#8b8fa3"/></g><path d="M46 46l12 12M58 46 46 58" stroke="#d8605c" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="item-batterien" viewBox="0 0 64 64"><g><rect x="12" y="16" width="16" height="38" rx="3" fill="#2f3d3a"/><rect x="12" y="16" width="16" height="13" rx="3" fill="url(#brass)"/><rect x="17" y="11" width="6" height="6" fill="#c9d1d1"/><path d="M20 19v7M16.5 22.5h7" stroke="#4d3510" stroke-width="2"/><rect x="35" y="16" width="16" height="38" rx="3" fill="#2f3d3a"/><rect x="35" y="16" width="16" height="13" rx="3" fill="url(#brass)"/><rect x="40" y="11" width="6" height="6" fill="#c9d1d1"/><path d="M43 19v7M39.5 22.5h7" stroke="#4d3510" stroke-width="2"/></g></symbol>
+    <symbol id="item-schwarzlicht" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><path d="M58 18 84 4v56L58 46Z" fill="#9a6bff" opacity=".6"/><rect x="6" y="25" width="34" height="14" rx="4" fill="#3b4250"/><path d="M40 22h8l10-4v28l-10-4h-8Z" fill="#555f72"/><path d="M58 18v28" stroke="#c9a8ff" stroke-width="5"/><rect x="18" y="22" width="10" height="5" rx="2" fill="#a6e48e"/></g></symbol>
+    <symbol id="item-zettelLinks" viewBox="0 0 64 64"><path d="M12 10h24l-5 8 6 9-6 9 5 9-4 9H12Z" fill="#f2e3bd"/><path d="M17 20h13M17 29h14M17 38h12M17 47h13" stroke="#8d7145" stroke-width="2.5"/></symbol>
+    <symbol id="item-zettelRechts" viewBox="0 0 64 64"><path d="M28 10h24v44H28l4-9-5-9 6-9-6-9Z" fill="#f2e3bd"/><path d="M35 20h12M36 29h11M34 38h13M35 47h12" stroke="#8d7145" stroke-width="2.5"/></symbol>
+    <symbol id="item-zettelGanz" viewBox="0 0 64 64"><path d="M10 10h44v44H10Z" fill="#f2e3bd"/><path d="m32 10-4 9 6 9-6 9 5 9-3 8" stroke="#b99b64" stroke-width="2" fill="none"/><path d="M16 22h32M16 32h32M16 42h32" stroke="#8d7145" stroke-width="2.5"/></symbol>
+    <symbol id="item-karte" viewBox="0 0 64 64"><path d="m6 16 17-6 18 6 17-6v38l-17 6-18-6-17 6Z" fill="#ecd9a8"/><path d="M23 10v38M41 16v38" stroke="#b99b64" stroke-width="2"/><path d="M13 42c8-14 16 2 22-12 3-7 9-5 15-10" stroke="#b5322f" stroke-width="3" stroke-dasharray="5 4" fill="none"/><path d="m46 14 8 8M54 14l-8 8" stroke="#b5322f" stroke-width="3"/></symbol>
+    <symbol id="item-schluessel" viewBox="0 0 64 64"><path d="M22 10a13 13 0 1 0 8 23l20 20 6-6-4-4 4-4-6-6-4 4-10-10A13 13 0 0 0 22 10Zm0 8a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z" fill="url(#brass)" fill-rule="evenodd"/></symbol>
+  </defs>
+</svg>
+
+<main class="call stall-call">
+  <div id="room" class="room">
+    <svg id="scene" viewBox="0 0 1600 900" role="group" aria-label="Rudolfs Stall">
+      <defs>
+        <linearGradient id="wallLight" x2="0" y2="1"><stop offset="0" stop-color="#3b2419"/><stop offset=".55" stop-color="#6b4229"/><stop offset="1" stop-color="#50301f"/></linearGradient>
+        <linearGradient id="floorLight" x2="0" y2="1"><stop offset="0" stop-color="#8a6137"/><stop offset="1" stop-color="#3d2817"/></linearGradient>
+        <linearGradient id="night" x2="0" y2="1"><stop offset="0" stop-color="#122445"/><stop offset="1" stop-color="#4d6c94"/></linearGradient>
+        <linearGradient id="hayLight" x2="0" y2="1"><stop offset="0" stop-color="#eec766"/><stop offset="1" stop-color="#b78227"/></linearGradient>
+        <linearGradient id="wood" x2="0" y2="1"><stop offset="0" stop-color="#a66c3d"/><stop offset="1" stop-color="#744422"/></linearGradient>
+        <linearGradient id="redWood" x2="0" y2="1"><stop offset="0" stop-color="#a93a35"/><stop offset="1" stop-color="#74221f"/></linearGradient>
+        <linearGradient id="greenWood" x2="0" y2="1"><stop offset="0" stop-color="#537357"/><stop offset="1" stop-color="#304a38"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd987" stop-opacity=".62"/><stop offset=".45" stop-color="#ffb752" stop-opacity=".22"/><stop offset="1" stop-color="#ffb752" stop-opacity="0"/></radialGradient>
+        <pattern id="planks" width="100" height="600" patternUnits="userSpaceOnUse"><path d="M0 0v600" stroke="#24140c" stroke-width="4"/><path d="M3 0v600" stroke="#8d5c3a" stroke-width="1.5" opacity=".5"/><path d="M28 0c8 130-8 240 2 600M62 0c-10 210 8 330-3 600M82 60c6 100-4 180 0 330" stroke="#2f1b10" stroke-width="1.5" opacity=".35" fill="none"/><ellipse cx="46" cy="396" rx="7" ry="12" fill="#2f1b10" opacity=".35"/></pattern>
+      </defs>
+
+      <!-- Wand, Boden, Balken -->
+      <rect width="1600" height="570" fill="url(#wallLight)"/><rect width="1600" height="570" fill="url(#planks)"/>
+      <rect y="565" width="1600" height="335" fill="url(#floorLight)"/>
+      <path d="M0 620h1600M0 690h1600M0 780h1600M180 565l-60 335M520 565l-30 335M860 565l10 335M1190 565l40 335M1480 565l90 335" stroke="#2c1a0e" stroke-width="3" opacity=".4"/>
+      <rect y="556" width="1600" height="16" fill="#341f13"/>
+      <g fill="#d9ab4c" opacity=".75" stroke="#d9ab4c" stroke-width="3" stroke-linecap="round"><path d="m330 640 28-6M350 655l22 9M720 655l30 5M742 640l18-9M1080 660l30-9M1105 672l26 6M1235 650l18 10M600 668l20-9M90 665l28 5"/></g>
+      <rect y="96" width="1600" height="44" fill="#2b1910"/><path d="M0 100h1600" stroke="#7d5233" stroke-width="3"/>
+      <g fill="#2b1910"><rect x="418" y="96" width="30" height="474"/><rect x="1046" y="96" width="30" height="474"/></g>
+      <g stroke="#7d5233" stroke-width="2"><path d="M421 140v416M1049 140v416"/></g>
+
+      <!-- Lichterkette -->
+      <path d="M0 150Q110 205 220 150T440 150T660 150T880 150T1100 150T1320 150T1600 150" fill="none" stroke="#1e3324" stroke-width="9"/><path d="M0 150Q110 205 220 150T440 150T660 150T880 150T1100 150T1320 150T1600 150" fill="none" stroke="#4f7a4e" stroke-width="13" stroke-dasharray="3 7"/>
+      <g class="bulbs" fill="#ffe39a"><circle cx="55" cy="172" r="6"/><circle cx="165" cy="172" r="6"/><circle cx="275" cy="127" r="6"/><circle cx="385" cy="127" r="6"/><circle cx="495" cy="172" r="6"/><circle cx="605" cy="172" r="6"/><circle cx="715" cy="127" r="6"/><circle cx="825" cy="127" r="6"/><circle cx="935" cy="172" r="6"/><circle cx="1045" cy="172" r="6"/><circle cx="1155" cy="127" r="6"/><circle cx="1265" cy="127" r="6"/><circle cx="1390" cy="170" r="6"/></g>
+
+      <!-- Fenster -->
+      <g><rect x="1404" y="196" width="156" height="176" rx="6" fill="#2b1910"/><rect x="1416" y="208" width="132" height="152" fill="url(#night)"/><circle cx="1514" cy="240" r="15" fill="#f5edcf"/><path d="M1416 330q34-28 66-10t66-14v54h-132Z" fill="#e9f0f4"/><path d="m1440 326 14-40 14 36ZM1462 324l10-30 11 28Z" fill="#274437"/><g class="snow" fill="#fff"><circle cx="1434" cy="232" r="2.5"/><circle cx="1458" cy="256" r="2"/><circle cx="1490" cy="226" r="2"/><circle cx="1484" cy="274" r="2.5"/><circle cx="1530" cy="280" r="2"/><circle cx="1512" cy="300" r="2.5"/><circle cx="1428" cy="284" r="2"/></g><path d="M1482 208v152M1416 284h132" stroke="#4a2d1b" stroke-width="8"/><path d="M1398 372h168v10h-168Z" fill="#7d5233"/><path d="M1404 372q16-12 34-5t40-3 50 2 34 6Z" fill="#f4f7f8"/></g>
+
+      <!-- Stalltür -->
+      <g class="spot" data-spot="tuer" role="button" tabindex="0" aria-label="Stalltür"><rect class="hit" x="60" y="196" width="272" height="400"/>
+        <rect x="92" y="212" width="232" height="356" fill="#24140c"/>
+        <g id="doorClosed"><rect x="104" y="224" width="208" height="344" fill="url(#redWood)"/><path d="M156 224v344M208 224v344M260 224v344" stroke="#4d1513" stroke-width="3"/><path d="M104 250h208v26H104ZM104 506h208v26H104Z" fill="#f0e6d2"/><path d="m112 506 170-230h26L136 506Z" fill="#f0e6d2"/><path d="M104 250h208v26H104ZM104 506h208v26H104Zm8 0 170-230h26L136 506Z" fill="none" stroke="#4d1513" stroke-width="1.5" opacity=".5"/><rect x="274" y="380" width="30" height="58" rx="5" fill="url(#steel)"/><circle cx="289" cy="398" r="7" fill="#2c3538"/><path d="M286 411h6l3 15h-12Z" fill="#2c3538"/></g>
+        <g id="doorOpen" hidden><rect x="104" y="224" width="208" height="344" fill="url(#night)"/><path d="M104 500q60-34 110-12t98-12v92H104Z" fill="#eef4f6"/><path d="m140 496 22-74 22 70ZM246 488l17-56 18 52Z" fill="#274437"/><g fill="#fff"><circle cx="130" cy="270" r="3"/><circle cx="180" cy="320" r="3"/><circle cx="240" cy="280" r="3"/><circle cx="286" cy="350" r="3"/><circle cx="205" cy="390" r="3"/><circle cx="130" cy="380" r="3"/></g><path d="M104 224 40 200v396l64-28Z" fill="#8b2c28" stroke="#4d1513" stroke-width="3"/></g>
+      </g>
+      <use href="#hufeisen" class="count" x="34" y="436" width="48" height="52"/>
+      <use href="#hufeisen" class="count" x="184" y="286" width="48" height="52"/>
+      <use href="#glocke" class="count" x="36" y="290" width="46" height="50"/><path d="M59 250v42" stroke="#24140c" stroke-width="3"/>
+
+      <!-- Laterne links, Heugabel -->
+      <circle cx="372" cy="296" r="170" fill="url(#glow)" class="flicker"/><path d="M348 250h26" stroke="#1d1512" stroke-width="5"/><use href="#laterne" class="count" x="350" y="244" width="46" height="73"/>
+      <g id="sceneFork" class="spot" data-spot="gabel" role="button" tabindex="0" aria-label="Heugabel"><rect class="hit" x="334" y="350" width="84" height="260"/><path d="m360 606 24-190" stroke="#b67b42" stroke-width="9" stroke-linecap="round"/><path d="m364 412 42 6M364 412c-2-20 0-34 6-50M385 415c0-20 2-34 7-50M406 418c2-20 5-34 11-48" stroke="url(#steel)" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+
+      <!-- Wanduhr -->
+      <g class="spot" data-spot="uhr" role="button" tabindex="0" aria-label="Wanduhr"><circle cx="546" cy="262" r="58" fill="#6b3d20"/><circle cx="546" cy="262" r="48" fill="#fbf3df"/><g stroke="#3b2a1c" stroke-width="4"><path d="M546 218v9M546 297v9M502 262h9M581 262h9"/></g><path d="M546 262 520.6 252.8" stroke="#2a211b" stroke-width="7" stroke-linecap="round"/><path d="M546 262 514.8 280" stroke="#2a211b" stroke-width="4.5" stroke-linecap="round"/><circle cx="546" cy="262" r="5" fill="#b5322f"/><rect x="484" y="326" width="124" height="26" rx="4" fill="url(#brass)"/><text x="546" y="344" class="sign">Frühfütterung</text></g>
+      <use href="#hufeisen" class="count" x="462" y="392" width="46" height="50"/>
+
+      <!-- Kalender -->
+      <g class="spot" data-spot="kalender" role="button" tabindex="0" aria-label="Wandkalender"><rect class="hit" x="616" y="190" width="172" height="200"/><path d="M656 226 702 202l46 24" fill="none" stroke="#24140c" stroke-width="3"/><rect x="638" y="224" width="128" height="146" rx="4" fill="#fbf3df"/><rect x="638" y="224" width="128" height="34" rx="4" fill="#a93a35"/><text x="702" y="247" class="sign light">Dezember</text><g fill="#cfc3a6"><rect x="650" y="270" width="18" height="15"/><rect x="674" y="270" width="18" height="15"/><rect x="698" y="270" width="18" height="15"/><rect x="722" y="270" width="18" height="15"/><rect x="650" y="292" width="18" height="15"/><rect x="674" y="292" width="18" height="15"/><rect x="698" y="292" width="18" height="15"/><rect x="722" y="292" width="18" height="15"/><rect x="650" y="314" width="18" height="15"/><rect x="698" y="314" width="18" height="15"/><rect x="722" y="314" width="18" height="15"/><rect x="650" y="336" width="18" height="15"/><rect x="674" y="336" width="18" height="15"/><rect x="698" y="336" width="18" height="15"/></g><circle cx="683" cy="321" r="12" fill="none" stroke="#b5322f" stroke-width="4"/><rect id="calendarUv" hidden x="638" y="224" width="128" height="146" rx="4" fill="#7d49ee" opacity=".55"/></g>
+
+      <!-- Werkbank mit Werkzeugkiste -->
+      <g><rect x="478" y="468" width="336" height="20" rx="3" fill="#c58a52"/><rect x="478" y="486" width="336" height="8" fill="#5b3419"/><rect x="494" y="494" width="22" height="116" fill="url(#wood)"/><rect x="776" y="494" width="22" height="116" fill="url(#wood)"/><rect x="510" y="574" width="272" height="14" fill="#7b4a28"/><path d="M540 574v-34h52v34ZM600 574v-24h64v24Z" fill="#8a5a33" stroke="#4b2c17" stroke-width="3"/><path d="M494 468v-28h26v28Z" fill="#54706b"/><path d="m500 440-4-28M508 440l2-34M515 440l7-26" stroke="#d6b16c" stroke-width="4" stroke-linecap="round"/></g>
+      <g class="spot" data-spot="kiste" role="button" tabindex="0" aria-label="Werkzeugkiste mit drei Symbolen am Schloss"><path id="kisteLid" d="M592 408h164v16H592Z" fill="#b24a3f"/><path d="M640 408v-18h68v18" fill="none" stroke="#39454a" stroke-width="8"/><rect x="586" y="420" width="176" height="50" rx="4" fill="#8f3029"/><rect x="622" y="428" width="104" height="34" rx="4" fill="#2c3538"/><use href="#apfel" x="628" y="432" width="26" height="26"/><use href="#keks" x="661" y="432" width="26" height="26"/><use href="#moehre" x="694" y="432" width="26" height="26"/></g>
+      <use href="#hufeisen" class="count" x="700" y="516" width="44" height="48"/>
+
+      <!-- Laterne Mitte am Balken -->
+      <circle cx="846" cy="256" r="190" fill="url(#glow)" class="flicker late"/><path d="M846 140v66" stroke="#1d1512" stroke-width="4"/><use href="#laterne" class="count" x="821" y="202" width="50" height="79"/>
+
+      <!-- Futterplan -->
+      <g class="spot" data-spot="futterplan" role="button" tabindex="0" aria-label="Futterplan an der Wand"><rect x="886" y="218" width="148" height="164" rx="4" fill="#8a5a33"/><rect x="895" y="227" width="130" height="146" fill="#2c4137"/><text x="960" y="250" class="sign light">Futterplan</text><g><use href="#moehre" x="906" y="262" width="22" height="22"/><use href="#moehre" x="932" y="262" width="22" height="22"/><use href="#moehre" x="958" y="262" width="22" height="22"/><use href="#apfel" x="906" y="296" width="22" height="22"/><use href="#moehre" x="932" y="296" width="22" height="22"/><use href="#keks" x="906" y="330" width="22" height="22"/><use href="#moehre" x="932" y="330" width="22" height="22"/></g><path d="M990 274h22M968 308h30M968 342h26" stroke="#e7eadf" stroke-width="3" stroke-dasharray="8 5"/></g>
+
+      <!-- Heuhaufen -->
+      <g class="spot" data-spot="heu" role="button" tabindex="0" aria-label="Heuhaufen"><path d="M822 620q-6-62 40-92 22-60 82-62 62-4 88 56 48 34 46 98Z" fill="url(#hayLight)"/><g stroke="#8f611b" stroke-width="3" stroke-linecap="round" fill="none"><path d="m858 560 40-22M880 592l52-14M930 520l34 18M966 490l-32 14M992 560l44 14M1010 528l-36 26M944 600l46-16M1030 600l26-12M850 604l22-14M906 556l24 22"/></g><g stroke="#f8e09a" stroke-width="3" stroke-linecap="round"><path d="m892 512 24-18M950 478l24 6M1012 510l18 18M1048 566l10 20M850 548l18-16M912 572l28-8M980 606l30-10"/></g><g id="hayHole" hidden><ellipse cx="950" cy="576" rx="46" ry="26" fill="#6b4413"/></g></g>
+
+      <!-- Futterschrank -->
+      <g class="spot" data-spot="schrank" role="button" tabindex="0" aria-label="Futterschrank mit Uhrzeit-Schloss"><rect x="1104" y="262" width="160" height="342" rx="4" fill="#24382b"/><rect x="1096" y="250" width="176" height="18" rx="4" fill="#6f9271"/><g id="schrankClosed"><rect x="1112" y="274" width="70" height="318" fill="url(#greenWood)"/><rect x="1186" y="274" width="70" height="318" fill="url(#greenWood)"/><path d="M1122 288h50v120h-50ZM1122 440h50v138h-50ZM1196 288h50v120h-50ZM1196 440h50v138h-50Z" fill="none" stroke="#86a584" stroke-width="3"/><rect x="1140" y="406" width="88" height="38" rx="6" fill="#171f1b"/><text x="1184" y="432" class="digits">––:––</text></g><g id="schrankOpen" hidden><path d="M1112 360h144M1112 450h144M1112 530h144" stroke="#86a584" stroke-width="6"/><rect x="1124" y="318" width="34" height="40" rx="5" fill="#c98d4c"/><rect x="1166" y="326" width="28" height="32" rx="5" fill="#e6dcc4"/><rect x="1202" y="312" width="40" height="46" rx="5" fill="#a93a35"/><use href="#moehre" x="1122" y="412" width="38" height="38"/><use href="#moehre" x="1150" y="412" width="38" height="38"/><use href="#apfel" x="1204" y="412" width="36" height="36"/><path d="M1126 528v-40h48v40ZM1188 528v-28h54v28Z" fill="#c98d4c"/></g></g>
+      <use href="#hufeisen" class="count" x="1162" y="200" width="46" height="50"/>
+      <use href="#glocke" class="count" x="1032" y="398" width="46" height="50"/><path d="M1055 384v18" stroke="#caa35a" stroke-width="3"/>
+
+      <!-- Zaumzeug mit Glocken -->
+      <g><path d="M1290 226h86" stroke="#1d1512" stroke-width="8" stroke-linecap="round"/><path d="M1296 228q-8 150 40 156 42-8 34-156" fill="none" stroke="#7b3c22" stroke-width="13"/><path d="M1296 228q-8 150 40 156 42-8 34-156" fill="none" stroke="#d9a85a" stroke-width="2" stroke-dasharray="7 6"/></g>
+      <use href="#glocke" class="count" x="1270" y="278" width="44" height="48"/><use href="#glocke" class="count" x="1312" y="366" width="44" height="48"/><use href="#glocke" class="count" x="1350" y="278" width="44" height="48"/>
+
+      <!-- Kartenkiste -->
+      <g class="spot" data-spot="truhe" role="button" tabindex="0" aria-label="Kartenkiste mit dreistelligem Schloss"><g id="truheClosed"><path d="M1304 508q0-50 50-50h110q50 0 50 50Z" fill="#8a5430"/><path d="M1304 508q0-50 50-50h110q50 0 50 50Z" fill="none" stroke="#3a2112" stroke-width="4"/></g><g id="truheOpen" hidden><path d="M1304 500q6-84 56-88h98q50 4 56 88Z" fill="#54301a" stroke="#3a2112" stroke-width="4"/><path d="M1316 502h186v14h-186Z" fill="#1f120a"/></g><rect x="1300" y="508" width="218" height="106" rx="4" fill="url(#wood)" stroke="#3a2112" stroke-width="4"/><path d="M1300 544h218M1300 580h218" stroke="#3a2112" stroke-width="3" opacity=".6"/><path d="M1324 508v106M1494 508v106" stroke="#d39a3f" stroke-width="11"/><rect x="1366" y="522" width="86" height="46" rx="6" fill="url(#brass)"/><g fill="#fff7df"><rect x="1374" y="531" width="20" height="28" rx="3"/><rect x="1399" y="531" width="20" height="28" rx="3"/><rect x="1424" y="531" width="20" height="28" rx="3"/></g><text x="1409" y="602" class="sign light">Flugkarten</text></g>
+      <use href="#hufeisen" class="count" x="1430" y="396" width="46" height="50"/>
+
+      <!-- Fass mit Laterne -->
+      <circle cx="1556" cy="462" r="170" fill="url(#glow)" class="flicker"/><path d="M1526 506h64q12 54 0 106h-64q-12-52 0-106Z" fill="url(#wood)"/><path d="M1520 528h76M1520 590h76" stroke="#3d4a4e" stroke-width="7"/><use href="#laterne" class="count" x="1533" y="430" width="50" height="79"/>
+      <!-- Hufeisen und Glocke an den Balken -->
+      <use href="#hufeisen" class="count" x="1038" y="300" width="44" height="48"/>
+      <use href="#glocke" class="count" x="410" y="216" width="46" height="50"/><path d="M433 200v20" stroke="#caa35a" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <header class="call-header"><div><span class="live-dot"></span> RUDOLF <span class="call-label">VIDEOANRUF</span><p>Rentierstall · Rückkamera</p></div><span id="timer" aria-label="Anrufdauer und Sterne">00:00</span></header>
+  <div id="pip" class="pip"><img src="../assets/avatars/rudolf.png" alt="Rudolf im Videobild"><span>Rudolf</span></div>
+
+  <section class="controls" aria-label="Rudolf helfen">
+    <p id="speech" role="status" aria-live="polite"></p>
+    <div class="pack"><div id="inventory" class="inventory" role="group" aria-label="Das hat Rudolf dabei"></div><button id="viewItem" class="view-item" hidden>Ansehen</button></div>
+    <div class="call-tools">
+      <div class="pan"><button id="panLeft" aria-label="Kamera nach links">←</button><button id="panRight" aria-label="Kamera nach rechts">→</button></div>
+      <a href="template.html?contact=rudolf" class="hangup" aria-label="Auflegen und zurück zum Chat">☎</a>
+    </div>
+  </section>
+
+  <section id="success" class="success" hidden><span class="success-icon">✦</span><p>STALLTÜR OFFEN</p><h1>Rudolf ist frei!</h1><p>Frische Luft! Schnee! Und eine Route, bei der meine Nase nicht durchbrennt. Stockholm, ich komme! 🦌</p><p id="reward"></p><a href="template.html?contact=rudolf">Zurück zum Chat →</a><button id="replay">Noch mal von vorn spielen</button></section>
+</main>
+
+<dialog id="closeup" class="closeup"><div class="closeup-head"><h2 id="closeupTitle"></h2><button id="closeupClose" aria-label="Schließen">×</button></div><div id="closeupBody"></div><p id="closeupStatus" role="status" aria-live="polite"></p></dialog>
+
+<script src="../storage.js?v=2026-12-14"></script><script src="../app.js?v=2026-12-14"></script><script type="module" src="scripts/stall.js?v=2026-12-14"></script>
+</body></html>

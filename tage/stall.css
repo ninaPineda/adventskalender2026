@@ -1,0 +1,104 @@
+/* Rudolfs Stall, Tag 14. Grundlage ist der Videoanruf aus santa-call.css. */
+.symbols { position:absolute; }
+.stall-call { touch-action:pan-y; }
+.room { position:absolute;inset:0;overflow:hidden;cursor:grab; }
+.room.dragging { cursor:grabbing; }
+#scene { position:absolute;top:0;left:0;display:block;transition:transform .45s ease;user-select:none;-webkit-user-select:none; }
+.room.dragging #scene { transition:none; }
+.sign { font:700 17px 'Advent Pro',system-ui,sans-serif;text-anchor:middle;fill:var(--stall-ink); }
+.sign.light { fill:var(--stall-chalk); }
+.digits { font:700 25px ui-monospace,monospace;text-anchor:middle;fill:var(--call-green);letter-spacing:1px; }
+.spot { cursor:pointer;outline:none; }
+.spot .hit { fill:transparent; }
+/* Lichtschein und Deko liegen über den Dingen und dürfen keine Klicks abfangen. */
+#scene .flicker,#scene .count { pointer-events:none; }
+.spot:hover { filter:brightness(1.14); }
+.spot:focus-visible { filter:drop-shadow(0 0 7px var(--stall-select)) brightness(1.15); }
+[hidden] { display:none !important; }
+.call-header,.camera-label { pointer-events:none; }
+
+.pip { position:absolute;z-index:1;top:92px;right:36px;width:132px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:2px solid var(--call-line);box-shadow:var(--stall-shadow);pointer-events:none; }
+.pip img { width:100%;height:100%;object-fit:cover;object-position:52% 40%;display:block;transform-origin:50% 80%; }
+.pip span { position:absolute;left:10px;bottom:7px;font-size:13px;font-weight:650;text-shadow:0 1px 6px var(--call-black); }
+.pip.talking img { animation:talk .42s ease-in-out 4; }
+@keyframes talk { 0%,100% { transform:none; } 35% { transform:translateY(-2%) rotate(-1.6deg) scale(1.03); } 70% { transform:translateY(1%) rotate(1.4deg) scale(1.02); } }
+.flicker { animation:flicker 4.5s ease-in-out infinite; }
+.flicker.late { animation-delay:-2s; }
+@keyframes flicker { 0%,100% { opacity:1; } 45% { opacity:.82; } 55% { opacity:.95; } 70% { opacity:.78; } }
+
+.stall-call .controls { pointer-events:none;padding-top:0; }
+.stall-call .controls>* { pointer-events:auto; }
+.stall-call #speech { pointer-events:none;min-height:52px;margin-bottom:12px;display:flex;align-items:end;justify-content:center; }
+.pack { display:flex;gap:10px;align-items:center;justify-content:center;min-height:62px; }
+.inventory { display:flex;gap:8px;min-width:0; }
+.inventory:empty::before { content:'Noch nichts eingesammelt';font-size:14px;opacity:.65; }
+.slot { width:60px;height:60px;flex:none;padding:5px;border:2px solid var(--call-line);border-radius:16px;background:var(--call-glass);backdrop-filter:blur(15px); }
+.slot svg { width:100%;height:100%;display:block;overflow:visible; }
+.slot[aria-pressed="true"] { border-color:var(--stall-select);background:var(--call-hover);transform:translateY(-4px); }
+.slot.new { animation:arrive .5s ease-out; }
+@keyframes arrive { from { transform:translateY(-34px) scale(1.5);opacity:0; } }
+.view-item { border:0;border-radius:16px;padding:12px 16px;background:var(--call-green);color:var(--call-success-text);font-weight:650; }
+.stall-call .call-tools { margin-top:12px; }
+.pan { display:flex;gap:8px; }
+.stall-call .pan button { width:58px;height:42px;padding:0;border:1px solid var(--call-line);border-radius:22px;background:var(--call-glass);font:22px system-ui; }
+.pan button:disabled { opacity:.3;cursor:default; }
+.pan.off { visibility:hidden; }
+
+/* Nahaufnahmen */
+.closeup { width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--call-line);border-radius:26px;padding:18px 20px 20px;background:var(--call-background);color:var(--call-ink);box-shadow:var(--stall-shadow); }
+.closeup::backdrop { background:var(--call-success-bg);opacity:.75; }
+.closeup-head { display:flex;align-items:center;justify-content:space-between;margin-bottom:12px; }
+.closeup h2 { font-size:23px;font-weight:600;margin:0; }
+#closeupClose { width:44px;height:44px;border:0;border-radius:50%;background:var(--call-glass);color:var(--call-ink);font:26px/1 system-ui; }
+#closeupBody>svg { display:block;width:100%;height:auto;border-radius:16px; }
+#closeupStatus { min-height:24px;margin:12px 0 0;text-align:center;font-size:17px;line-height:1.4; }
+.closeup p.lead { margin:0 0 14px;font-size:17px;line-height:1.45; }
+.board { background:var(--stall-board);color:var(--stall-chalk);border-radius:16px;padding:22px 12px;display:grid;gap:18px; }
+.sum { display:flex;align-items:center;justify-content:center;gap:8px;font-size:30px;font-weight:600; }
+.sum svg { width:46px;height:46px; }
+.wheels { display:flex;justify-content:center;align-items:end;gap:12px;margin:8px 0 18px; }
+.wheel { display:grid;justify-items:center;gap:6px; }
+.wheel>svg { width:44px;height:44px; }
+.wheel button { width:60px;height:44px;border:1px solid var(--call-line);border-radius:14px;background:var(--call-glass);color:var(--call-ink);font:18px system-ui; }
+.wheel output { display:grid;place-items:center;width:60px;height:66px;border-radius:12px;background:var(--stall-wheel);color:var(--stall-ink);font-size:42px;font-weight:700;font-variant-numeric:tabular-nums; }
+.colon { font-size:40px;font-weight:700;padding-bottom:54px; }
+.action { display:block;width:100%;border:0;border-radius:18px;padding:15px 20px;background:var(--call-green);color:var(--call-success-text);font-size:18px;font-weight:650; }
+.action:disabled { opacity:.4;cursor:default; }
+.quiet { border:0;background:none;color:var(--call-ink);padding:12px;font-size:16px;text-decoration:underline;text-underline-offset:4px; }
+.wrong { animation:shake .38s; }
+@keyframes shake { 25% { transform:translateX(-8px); } 50% { transform:translateX(7px); } 75% { transform:translateX(-4px); } }
+.month { background:var(--stall-paper);color:var(--stall-ink);border-radius:16px;overflow:hidden; }
+.month b { display:block;background:var(--stall-route);color:var(--stall-wheel);text-align:center;padding:10px;font-size:22px; }
+.month ol { list-style:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:18px; }
+.month li { padding:6px 0;border-radius:10px; }
+.month li.past { opacity:.4;text-decoration:line-through; }
+.month li.today { outline:3px solid var(--stall-route); }
+.month p { margin:0;padding:0 16px 16px;text-align:center;font-size:17px; }
+.month.uv { background:var(--stall-uv);color:var(--stall-chalk); }
+.month.uv ol { opacity:.35; }
+.month.uv .secret { color:var(--stall-uv-ink);font-size:24px;font-weight:700;line-height:1.35;text-shadow:0 0 16px var(--stall-uv-ink); }
+.map-rules { margin:0 0 12px;padding-left:20px;font-size:17px;line-height:1.45; }
+.map { touch-action:manipulation; }
+.map .sea { fill:var(--stall-water); }.map .land { fill:var(--stall-land); }
+.map .leg { stroke:var(--stall-ink-soft);stroke-width:1.6;stroke-dasharray:4 4; }
+.map .leg.on { stroke:var(--stall-route);stroke-width:5;stroke-dasharray:none; }
+.map .km { font:700 12.5px 'Advent Pro',system-ui,sans-serif;text-anchor:middle;fill:var(--stall-ink);paint-order:stroke;stroke:var(--stall-land);stroke-width:5px;stroke-linejoin:round; }
+.map .place { cursor:pointer;outline:none; }
+.map .place circle.dot { fill:var(--stall-ink); }
+.map .place.on circle.dot { fill:var(--stall-route); }
+.map .place.next circle.ring { fill:none;stroke:var(--stall-route);stroke-width:2; }
+.map .place circle.ring,.map .place circle.tap { fill:transparent; }
+.map .place:focus-visible circle.tap { stroke:var(--stall-ink);stroke-width:3; }
+.map .place text { font:700 14px 'Advent Pro',system-ui,sans-serif;text-anchor:middle;fill:var(--stall-ink);paint-order:stroke;stroke:var(--stall-land);stroke-width:4px;stroke-linejoin:round; }
+.legs { min-height:26px;margin:12px 0;text-align:center;font-size:18px;font-weight:600; }
+.map-actions { display:grid;grid-template-columns:auto 1fr;gap:8px; }
+
+@media(max-width:600px) {
+  .pip { top:80px;right:16px;width:84px;border-radius:14px; }
+  .pip span { display:none; }
+  .slot { width:54px;height:54px; }
+  .stall-call #speech { font-size:17px;min-height:48px; }
+  .closeup { padding:14px 14px 16px;border-radius:22px; }
+  .wheels { gap:8px; }
+}
+@media(prefers-reduced-motion:reduce) { #scene { transition:none; } .flicker,.pip.talking img,.slot.new,.wrong { animation:none; } }
