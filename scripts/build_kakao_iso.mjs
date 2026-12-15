@@ -20,6 +20,7 @@ add(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}
 @font-face { font-family: "Advent"; src: url("../fonts/AdventPro.ttf"); }
 text { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; fill: #1c2633; }
 .grid { stroke: #c9d6e3; stroke-width: 0.8; }
+.halo { stroke: #f7f8f4; stroke-width: 17; stroke-linecap: butt; }
 .pipe { stroke: #1c2633; stroke-width: 5; stroke-linecap: round; }
 .thin { stroke: #1c2633; stroke-width: 1.6; fill: none; }
 .lead { stroke: #1c2633; stroke-width: 1.2; }
@@ -45,10 +46,19 @@ const floor = room(4.3, 9.6, 7.8, 10.2, 0);
 add(`<polygon points="${floor.map(p => p.map(f).join(',')).join(' ')}" class="room"/>`);
 for (const corner of [[4.3, 10.2], [9.6, 10.2], [4.3, 7.8], [9.6, 7.8]]) line(iso([...corner, 0]), iso([...corner, 3.9]), 'room');
 add(`<polygon points="${room(4.3, 9.6, 7.8, 10.2, 3.9).map(p => p.map(f).join(',')).join(' ')}" class="room"/>`);
-{ const [x, y] = iso([6.9, 9.4, 0]); text(x, y + 6, 'LACKIEREREI', 'class="label" text-anchor="middle"'); }
+{ const [x, y] = iso([9.6, 10.2, 3.9]); text(x + 12, y + 4, 'LACKIEREREI', 'class="label"'); }
 
 // Rohre und Ventilstücke (unter den Symbolen).
-for (const [a, b] of [...PIPES, ...Object.values(VALVES), ...CHECK_VALVES]) line(P(a), P(b), 'pipe');
+// Tiefere Rohre zuerst; jedes Rohr bekommt einen hellen Rand, so entsteht an
+// Kreuzungen ohne Verbindung eine Lücke im hinteren Rohr.
+const segs = [...PIPES, ...Object.values(VALVES), ...CHECK_VALVES]
+  .sort((p, q) => Math.min(NODES[p[0]][2], NODES[p[1]][2]) - Math.min(NODES[q[0]][2], NODES[q[1]][2]));
+const shorten = (a, b, by) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.min(by, l / 2 - 1) / l; return [[a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], [b[0] - (b[0] - a[0]) * k, b[1] - (b[1] - a[1]) * k]]; };
+for (const [a, b] of segs) { const [h1, h2] = shorten(P(a), P(b), 12); line(h1, h2, 'halo'); line(P(a), P(b), 'pipe'); }
+// Abzweige (drei oder mehr Rohre) bekommen einen Punkt.
+const degree = {};
+for (const [a, b] of segs) { degree[a] = (degree[a] || 0) + 1; degree[b] = (degree[b] || 0) + 1; }
+for (const [id, d] of Object.entries(degree)) if (d >= 3) { const [x, y] = P(id); add(`<circle cx="${f(x)}" cy="${f(y)}" r="7.5" fill="#1c2633"/>`); }
 
 // Ventile.
 const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return [dx / l, dy / l]; };
@@ -130,6 +140,8 @@ along('NE', 'C', 0.4, 'DN 50', 22, 6);
 along('X1', 'X2', 0.15, 'DN 25', -20, -12);
 along('r0', 'A', 0.5, 'DN 50', 10, 0);
 along('T', 'v12a', 0.35, 'DN 25', 10, 0);
+along('pd', 'q1', 0.62, 'DN 20', 6, 24);
+{ const [x, y] = P('q1'); text(x - 30, y + 30, '▽ +1,000', 'class="dn"'); }
 { const [x, y] = P('A'); text(x - 96, y - 10, '▽ +3,000', 'class="dn"'); }
 { const [x, y] = P('K'); text(x - 20, y + 104, '▽ ±0,000', 'class="dn"'); }
 {
@@ -157,7 +169,7 @@ add(`<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8
 // Legende.
 {
   const x = 52, y = 52;
-  add(`<rect x="${x}" y="${y}" width="330" height="268" fill="#fff" stroke="#1c2633" stroke-width="2"/>`);
+  add(`<rect x="${x}" y="${y}" width="330" height="304" fill="#fff" stroke="#1c2633" stroke-width="2"/>`);
   text(x + 16, y + 30, 'LEGENDE', 'class="label"');
   const bow = (cx, cy, fill) => add(`<polygon points="${cx},${cy} ${cx - 15},${cy - 11} ${cx - 15},${cy + 11}" fill="${fill}" stroke="#1c2633" stroke-width="2"/><polygon points="${cx},${cy} ${cx + 15},${cy - 11} ${cx + 15},${cy + 11}" fill="${fill}" stroke="#1c2633" stroke-width="2"/>`);
   bow(x + 40, y + 64, '#fff'); text(x + 76, y + 70, 'Absperrventil, offen', 'class="small"');
@@ -169,7 +181,9 @@ add(`<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8
   text(x + 76, y + 192, 'Pumpe', 'class="small"');
   add(`<path d="M${x + 33} ${y + 210} h14 l-4 8 h-6 Z" fill="#1c2633"/><path d="M${x + 30} ${y + 224} h20 l-3 20 h-14 Z" fill="#fff" stroke="#1c2633" stroke-width="2"/>`);
   text(x + 76, y + 236, 'Zapfstelle (Becherfüller)', 'class="small"');
-  text(x + 16, y + 260, 'Alle Rohre ohne Ventil sind durchgehend.', 'class="dn"');
+  add(`<line x1="${x + 22}" y1="${y + 266}" x2="${x + 58}" y2="${y + 266}" stroke="#1c2633" stroke-width="4"/><line x1="${x + 40}" y1="${y + 266}" x2="${x + 40}" y2="${y + 284}" stroke="#1c2633" stroke-width="4"/><circle cx="${x + 40}" cy="${y + 266}" r="6" fill="#1c2633"/>`);
+  text(x + 76, y + 272, 'Abzweig (Kreuzung ohne Punkt:', 'class="small"');
+  text(x + 76, y + 290, 'nicht verbunden)', 'class="small"');
 }
 
 // Schriftfeld.
