@@ -1,8 +1,8 @@
-// Tag 15: Die Wichtel blinken im Nebel ein Wort in Morsezeichen.
+// Tag 15: Die Wichtel blinken im Nebel ein Wort in Morsezeichen (WERKSTATT).
 // Kurz = 1 Einheit, lang = 3, Pause im Buchstaben 1, zwischen Buchstaben 3,
 // nach dem Wort 10 Einheiten. Die Lampe funktioniert auch nach dem Lösen weiter.
-const WORD = "EISBAHN";
-const CODES = { A: ".-", B: "-...", E: ".", H: "....", I: "..", N: "-.", S: "..." };
+const WORD = "WERKSTATT";
+const CODES = { A: ".-", E: ".", K: "-.-", R: ".-.", S: "...", T: "-", W: ".--" };
 const UNIT_MS = 260;
 const SLOW_UNIT_MS = 480;
 
@@ -65,13 +65,13 @@ export function setupDay({ appendBubble, answerMatches, solutions, complete, cel
   return {
     handleAnswer(text) {
       if (answerMatches(text, solutions[0])) {
-        appendBubble("EISBAHN! Auf dem Eis?! Rudolf sagt, er hat Hufe und keine Kufen. 😱 … Okay, wir sind gelandet. Eine Pirouette und eine Bauchlandung später. Danke, ohne dich würden wir immer noch im Nebel kreisen! 🦌⛸️⭐", "santa");
+        appendBubble("WERKSTATT! Na klar, auf dem Platz vor der Werkstatt, da brennt ja auch noch Licht. 🔨 Rudolf setzt zur Landung an … und wir sind da! Die Wichtel jubeln schon. Danke, ohne dich würden wir immer noch im Nebel kreisen! 🦌🛷⭐", "santa");
         celebrate();
         complete();
         return true;
       }
-      const reply = /eis/i.test(text)
-        ? "„Eis“ stimmt schon mal! Aber die Wichtel blinken danach noch weiter. 🌫️"
+      const reply = /werk/i.test(text)
+        ? "„Werk“ stimmt schon mal! Aber die Wichtel blinken danach noch weiter. 🌫️"
         : "Hmm, Rudolf schüttelt den Kopf. Das haben die Wichtel nicht geblinkt. Probier es ruhig langsamer (🐢) und schreib jedes Zeichen mit. 🔦";
       setTimeout(() => appendBubble(reply, "santa"), 720);
       return true;
