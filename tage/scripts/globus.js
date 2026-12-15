@@ -1,8 +1,8 @@
 // Wunschzettel-Globus, Tag 12: Länder raten wie bei Globle.
 // Regeln und Spielstand in globle-rules.js, hier nur Darstellung und Bedienung.
-import { geoOrthographic, geoPath, geoGraticule10, geoCentroid, geoInterpolate, geoDistance } from './vendor/d3-geo.min.js?v=2026-12-15';
-import { COUNTRIES } from './globle-data.js?v=2026-12-15';
-import { ROUNDS, REWARD, byId, distanceKm, guess, heat, normalizeState, rankedGuesses } from './globle-rules.js?v=2026-12-15';
+import { geoOrthographic, geoPath, geoGraticule10, geoCentroid, geoInterpolate, geoDistance } from './vendor/d3-geo.min.js?v=2026-12-16';
+import { COUNTRIES } from './globle-data.js?v=2026-12-16';
+import { ROUNDS, REWARD, byId, distanceKm, guess, heat, normalizeState, rankedGuesses } from './globle-rules.js?v=2026-12-16';
 
 const DAY = 12;
 const $ = selector => document.querySelector(selector);
