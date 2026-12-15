@@ -343,3 +343,15 @@ dialog::backdrop { background: var(--overlay); backdrop-filter: var(--backdrop-f
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
+/* Morse im Nebel, Tag 15. */
+.morse-message { width: var(--bubble-width); }
+.morse-sky { display: grid; place-items: center; gap: var(--space-sm); padding: calc(var(--space-lg) * 2.5) var(--space-sm) var(--space-lg); overflow: hidden; border-radius: var(--radius-card); background: radial-gradient(circle at 50% 40%, var(--morse-fog), var(--morse-fog-deep)); }
+.morse-lamp { width: 4rem; height: 4rem; border-radius: 50%; background: var(--morse-lamp-off); }
+.morse-lamp.on { background: var(--morse-lamp-on); box-shadow: var(--morse-glow); }
+.morse-status { margin: 0; color: var(--morse-ink); font-size: var(--text-sm); text-align: center; }
+.morse-buttons { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs); }
+.morse-button { flex: 1 1 8rem; min-height: 2.75rem; border: 0; border-radius: var(--radius-pill); background: var(--primary); color: var(--surface); font: inherit; cursor: pointer; }
+.morse-button[aria-pressed="true"] { background: var(--berry); }
+.morse-sheet-title { margin: 0 0 var(--space-xs); font-weight: 700; }
+.morse-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; letter-spacing: .12em; gap: .2rem var(--space-xs); margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.morse-sheet b { display: inline-block; width: 1.1em; }

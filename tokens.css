@@ -208,3 +208,8 @@ html[data-theme="dark"] {
   --stall-uv:#35206e; --stall-uv-ink:#c8ff9a; --stall-wheel:#fff7df; --stall-land:#e6d3a2; --stall-water:#b9d0cf;
   --stall-line:#b99b64; --stall-route:#b5322f; --stall-shadow:0 18px 60px #000000a6; --stall-select:#ffd779;
 }
+/* Morse im Nebel, Tag 15. */
+:root {
+  --morse-fog:#9aa8a6; --morse-fog-deep:#56635f; --morse-lamp-off:#3d4442; --morse-lamp-on:#fff4b8;
+  --morse-glow:0 0 2.5rem 1.2rem #ffe58acc; --morse-ink:#1f2a28;
+}
