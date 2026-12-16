@@ -30,8 +30,9 @@ Das funktioniert lokal und auf der veröffentlichten Seite gleich.
 | --- | --- |
 | Texte, Fotos und Rätsel eines Tages | `tage/content/1.html` bis `24.html` |
 | Akzeptierte Antworten | `solutions.json` |
-| Drei Hinweise je Tag (Tag 13 hat absichtlich keine) | `hints.json` |
+| Drei Hinweise je Tag (Tag 13 und 17 haben absichtlich keine) | `hints.json` |
 | Sterne nach Zeit an Tag 14 (3:30 Minuten = 5 Sterne) | `starsForTime` in `tage/scripts/stall-rules.js` |
+| Tempo, Trefferfenster und Sterne der Teddy-Linie an Tag 17 | `tage/scripts/werkstatt-rules.js` |
 | Preise der Hinweise (1, 3 und 5 Sterne) | `HINT_COSTS` in `tage/gamey.js` |
 | Eigenes Verhalten eines Rätsels | `tage/scripts/<Tag>.js` |
 | Chat, Nachrichten, Hinweise und Bildergalerie | `tage/gamey.js` |
@@ -139,3 +140,15 @@ Hauptwichtel Freddi (eigener Chat) braucht den Weihnachtsmann dringend in Stockh
 - `tests/flug.cjs`: probiert alle Kombinationen durch und prüft, dass genau eine passt.
 
 Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/flug.html`.
+
+## Tag 17: Teddy-Linie in der Werkstatt
+
+Der Weihnachtsmann ist zurück, die Elfen (Vorarbeiter) haben gebummelt, und die Teddys stehen ohne Jacken da. Er schickt einen Link zum Remote-Arbeitsplatz `tage/werkstatt.html`. Dort fahren 100 Teddys auf vier Bändern heran (Rot, Gelb, Grün, Blau). Man drückt die Farbe des Bandes, wenn der Teddy an der Düse steht: am Handy die vier Knöpfe oder das Band selbst, am Computer D, F, J, K (oder 1 bis 4). Jeder Teddy kommt etwas schneller (Abstand 0,8 s bis 0,34 s, Fahrzeit 2,4 s bis 1,15 s), die Reihenfolge ist für alle gleich. Treffer zählen bis ±0,12 s; wer bis 0,26 s zu früh drückt, verdirbt die Jacke, damit wildes Hämmern nichts bringt. Jeder Treffer spielt den nächsten Ton von „Jingle Bells“.
+
+- Sterne: `starsFor` in `tage/scripts/werkstatt-rules.js`, 100 Teddys = 10 Sterne, sonst auf Zehner abgerundet. Gewertet wird nur die erste ganze Schicht; danach gibt es Spaß-Schichten ohne Sterne.
+- Pause (⏸, Esc, Tab wechseln) oder Neuladen: Es geht beim ersten offenen Teddy mit Countdown weiter. Stand in `advent_state.werkstatt`.
+- Kein Zoom beim schnellen Tippen: Viewport ohne Skalierung, `touch-action`, Touch- und Doppeltipp-Ereignisse werden auf der Spielfläche abgefangen.
+- Hinweise gibt es keine (`data-no-hints` in `tage/content/17.html`).
+- `tests/werkstatt.cjs`: Tempo, Schaffbarkeit, Wertung, Sterne, Pause und Zoom-Schutz.
+
+Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/werkstatt.html`.

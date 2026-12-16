@@ -9,7 +9,7 @@ const LOG_URL = "https://script.google.com/macros/s/AKfycbx4yiiDjuIbqZ2r0DlZVQHb
 // Einen fertigen Tag hier eintragen. Spieler sehen ihn trotzdem erst ab
 // seinem Datum. Tag 6 und Tag 13 stehen bei zwei Kontakten (siehe SPLIT_DAYS).
 const CHAT_DAYS = {
-  santa: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15],
+  santa: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17],
   rudolf: [4, 14],
   nikolaus: [6],
   freddi: [13, 16],
@@ -380,7 +380,7 @@ function chatStorageKey(day, character) {
   return `${day}${SPLIT_DAYS.includes(day) && character === "santa" ? "_santa" : ""}`;
 }
 const CONTACTS = [
-  {id:"santa", name:"Weihnachtsmann 🎅", avatar:"tage/ProfilePic.jpeg",  preview:"Eine neue Weihnachtsmission wartet auf dich."},
+  {id:"santa", name:"Weihnachtsmann 🎅", avatar:"tage/ProfilePic.jpeg",  preview:"Eine neue Weihnachtsmission wartet auf dich.", previews:{17:"Ich bin zurück. Und die Werkstatt hängt total hinterher! 🧸"}},
   {id:"nikolaus", name:"Nikolaus 🎁", avatar:"assets/avatars/nikolaus.png", preview:"Moin! Kannst du herausfinden, wo der Weihnachtsmann ist?"},
   {id:"rudolf", name:"Rudolf 🦌", avatar:"assets/avatars/rudolf.png",  preview:"Ey yo, wo ist mein Geschenkehaufen? Ich brauche deine Hilfe!", previews:{14:"Ey yo, ich sitze im Stall fest! Kannst du rechnen?"}},
   {id:"freddi", name:"Hauptwichtel Freddi 🧝", avatar:"assets/avatars/freddi.svg",  preview:"DRINGEND! Der Weihnachtsmann muss sofort nach Stockholm!", previews:{16:"NOTFALL! Die Kakaoleitung ist geplatzt! 💦"}},

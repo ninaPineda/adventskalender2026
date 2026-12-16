@@ -1,0 +1,46 @@
+/* Tag 17: Remote-Arbeitsplatz an der Teddy-Linie. Farben in tokens.css. */
+@font-face { font-family:'Advent Pro';src:url('../assets/fonts/AdventPro.ttf') format('truetype');font-weight:100 900;font-display:swap; }
+* { box-sizing:border-box; }
+/* Kein Doppeltipp-Zoom, kein Gummiband-Scrollen, kein Markieren beim Hämmern. */
+html,body { height:100%;margin:0;overflow:hidden;touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%; }
+body { background:var(--teddy-bg);color:var(--teddy-ink);font-family:'Advent Pro',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none; }
+button,a { font:inherit;-webkit-tap-highlight-color:transparent; }
+button { cursor:pointer; }
+button:focus-visible,a:focus-visible { outline:3px solid var(--teddy-line);outline-offset:3px; }
+[hidden] { display:none !important; }
+
+.werkstatt { position:fixed;inset:0;display:flex;flex-direction:column;width:min(620px,100%);margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom)); }
+.ws-header { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.ws-title { display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;letter-spacing:1.5px;font-size:15px; }
+.ws-title small { grid-column:2;letter-spacing:.4px;opacity:.65;font-size:13px; }
+.live-dot { width:8px;height:8px;border-radius:50%;background:var(--teddy-live);animation:blink 1.6s infinite; }
+@keyframes blink { 50% { opacity:.25; } }
+.ws-tools { display:flex;gap:8px; }
+.ws-icon { width:44px;height:40px;border:1px solid var(--teddy-edge);border-radius:20px;background:var(--teddy-panel);color:var(--teddy-ink);font:18px system-ui;padding:0; }
+.ws-hud { display:flex;justify-content:space-between;margin:8px 2px;font-size:19px;font-variant-numeric:tabular-nums; }
+.ws-hud b { font-weight:700; }
+
+.ws-play { position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none; }
+.ws-belt { flex:1;min-height:0;width:100%;display:block;border-radius:22px;background:var(--teddy-hall); }
+.ws-pads { display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:clamp(84px,17vh,140px);flex:none; }
+.pad { touch-action:none;border:0;border-radius:18px;background:var(--pad);color:var(--teddy-pad-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:19px;font-weight:700;box-shadow:var(--teddy-pad-shadow);transition:transform .06s,filter .06s; }
+.pad kbd { font:600 13px ui-monospace,monospace;opacity:.7;border:1px solid currentColor;border-radius:6px;padding:1px 6px; }
+.pad.down { transform:translateY(4px) scale(.97);filter:brightness(1.25);box-shadow:none; }
+@media (hover:none) { .pad kbd { display:none; } }
+
+.ws-panel { position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--teddy-veil);touch-action:manipulation; }
+.ws-card { width:min(440px,100%);max-height:100%;overflow:auto;text-align:center;border:1px solid var(--teddy-edge);border-radius:26px;padding:22px 22px 14px;background:var(--teddy-panel); }
+.ws-kicker { margin:0;letter-spacing:3px;font-size:12px;opacity:.7; }
+.ws-card h1 { margin:6px 0 10px;font-size:clamp(32px,8vw,46px);font-weight:600;line-height:1.05; }
+.ws-card p { line-height:1.45;font-size:17px;margin:8px 0; }
+.ws-reward { font-size:22px !important;font-weight:700;color:var(--teddy-line); }
+.ws-reward:empty { display:none; }
+.ws-big { font-size:44px !important;font-weight:700;margin:4px 0 !important; }
+.ws-colors { display:flex;justify-content:center;gap:6px;margin:12px 0 4px; }
+.ws-colors i { width:26px;height:26px;border-radius:8px;background:var(--c); }
+.ws-go { display:block;width:100%;margin:16px 0 4px;border:0;border-radius:30px;padding:16px;background:var(--teddy-line);color:var(--teddy-pad-ink);font-size:19px;font-weight:700; }
+.ws-quiet { display:block;margin:6px auto;border:1px solid var(--teddy-edge);border-radius:30px;background:none;color:var(--teddy-ink);padding:12px 20px;font-size:16px; }
+.ws-back { display:inline-block;margin-top:6px;padding:10px;color:var(--teddy-ink);opacity:.8;font-size:15px; }
+
+@media (max-height:560px) { .ws-pads { height:72px; } .ws-hud { margin:4px 2px; } }
+@media (hover:none) { .ws-keys { display:none; } }

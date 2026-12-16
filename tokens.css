@@ -213,3 +213,11 @@ html[data-theme="dark"] {
   --morse-fog:#9aa8a6; --morse-fog-deep:#56635f; --morse-lamp-off:#3d4442; --morse-lamp-on:#fff4b8;
   --morse-glow:0 0 2.5rem 1.2rem #ffe58acc; --morse-ink:#1f2a28;
 }
+/* Teddy-Linie, Tag 17. */
+:root {
+  --teddy-bg:#10151f; --teddy-hall:#1a2130; --teddy-panel:#141c2bf0; --teddy-veil:#0a0f18c4; --teddy-edge:#ffffff2e;
+  --teddy-ink:#f5f2e9; --teddy-live:#7ee08a; --teddy-line:#ffd779; --teddy-pad-ink:#1b1a17; --teddy-pad-shadow:0 5px 0 #00000066;
+  --teddy-belt:#2b3343; --teddy-belt-edge:#56617a; --teddy-roller:#3a4458;
+  --teddy-red:#e0463f; --teddy-yellow:#f2c230; --teddy-green:#3fae5a; --teddy-blue:#3d82e3;
+  --teddy-fur:#a8743f; --teddy-fur-dark:#74491f; --teddy-muzzle:#e9cb9c; --teddy-eye:#1d140c; --teddy-miss:#ff7a70;
+}

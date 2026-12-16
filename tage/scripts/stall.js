@@ -2,7 +2,7 @@
 import {
   ITEMS, PLACES, LEGS, ROUTE, START, GOAL, MAX_LEG, MAX_TOTAL,
   checkRoute, clock, combine, finishStep, has, inventory, legLength, normalizeState, routeText, starsForTime, tryCode, useOn,
-} from './stall-rules.js?v=2026-12-16';
+} from './stall-rules.js?v=2026-12-17';
 
 const el = id => document.getElementById(id);
 const call = document.querySelector('.call');
