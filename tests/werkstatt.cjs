@@ -39,6 +39,24 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   assert.ok(shift.done);
   assert.equal(shift.hits, 100);
 
+  // Drei Fehler: Die Schicht ist vorbei, der Rest kommt nicht mehr dran.
+  shift = new Shift();
+  TEDDIES.slice(0, 10).forEach(t => shift.press(t.lane, t.t));
+  shift.expire(TEDDIES[12].t + 0.2);
+  assert.equal(shift.mistakes, 3);
+  assert.ok(shift.out && shift.done, 'nach drei Fehlern ist Schluss');
+  assert.equal(shift.text, 'x'.repeat(10) + '---' + 'o'.repeat(87));
+  assert.equal(shift.press(TEDDIES[13].lane, TEDDIES[13].t).type, 'ignored');
+  assert.equal(r.starsFor(shift.hits), 1);
+  assert.ok(r.isOut(shift.text));
+  assert.equal(r.normalizeState({ results: shift.text }).results, shift.text);
+  // Zwei Fehler sind erlaubt.
+  shift = new Shift();
+  TEDDIES.forEach((t, i) => { if (i !== 5 && i !== 70) shift.press(t.lane, t.t); });
+  shift.expire(1e9);
+  assert.ok(shift.done && !shift.out);
+  assert.equal(shift.hits, 98);
+
   // Daneben: zu spät, zu früh, falsches Band.
   shift = new Shift();
   const [a, b] = TEDDIES;
@@ -53,8 +71,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   // Prellen direkt nach einem Treffer wird ignoriert, auch wenn gleich der nächste Teddy kommt.
   const pair = TEDDIES.findIndex((t, i) => i > 50 && TEDDIES[i + 1]?.lane === t.lane);
   assert.ok(pair > 0);
-  shift = new Shift();
-  shift.expire(TEDDIES[pair].t - 1);
+  shift = new Shift('x'.repeat(pair) + '.'.repeat(100 - pair));
   assert.equal(shift.press(TEDDIES[pair].lane, TEDDIES[pair].t + 0.03).type, 'hit');
   assert.equal(shift.press(TEDDIES[pair].lane, TEDDIES[pair].t + 0.07).type, 'ignored');
   assert.equal(shift.press(TEDDIES[pair].lane, TEDDIES[pair + 1].t).type, 'hit');
@@ -63,7 +80,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   shift = new Shift();
   for (let time = -3; time < TEDDIES.at(-1).t + 1; time += 0.09) shift.press(Math.floor(Math.random() * 4), time);
   shift.expire(1e9);
-  assert.ok(shift.hits < 60, `Hämmern gibt ${shift.hits} Treffer`);
+  assert.ok(shift.out && shift.hits < 20, `Hämmern gibt ${shift.hits} Treffer`);
 
   // Pause oder Neuladen: Es geht beim ersten offenen Teddy weiter, mit Countdown.
   shift = new Shift();
@@ -86,14 +103,17 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   assert.match(js, /pointerdown/);
   assert.deepEqual(r.KEYS, { d: 0, f: 1, j: 2, k: 3, 1: 0, 2: 1, 3: 2, 4: 3 });
   assert.match(js, /event\.repeat/);
-  for (const id of ['belt', 'play', 'panel', 'go', 'replay', 'pause', 'sound', 'count', 'hits', 'stars', 'reward', 'panelKicker', 'panelTitle', 'panelBody']) {
+  for (const id of ['belt', 'play', 'panel', 'go', 'lives', 'pause', 'sound', 'count', 'hits', 'stars', 'reward', 'panelKicker', 'panelTitle', 'panelBody']) {
     assert.match(html, new RegExp(`id="${id}"`), `Element ${id} fehlt`);
   }
   const chat = read('tage/content/17.html');
   assert.match(chat, /href="werkstatt\.html"/);
-  assert.match(chat, /data-chat-version="santa-teddy-1"/);
-  assert.match(js, /CHAT_VERSION = 'santa-teddy-1'/);
+  assert.match(chat, /data-chat-version="santa-teddy-2"/);
+  assert.match(js, /CHAT_VERSION = 'santa-teddy-2'/);
   assert.match(chat, /data-no-hints="[^"]+"/);
   assert.match(chat, /10 Sterne/);
+  assert.match(chat, /nur EINEN Versuch/);
+  assert.match(chat, /dritten Fehler/);
+  assert.match(js, /nur EINEN Versuch/);
   console.log('OK: Teddy-Linie mit 100 Teddys, immer schneller, schaffbar, Sterne, Pause und Zoom-Schutz.');
 })().catch(error => { console.error(error); process.exit(1); });

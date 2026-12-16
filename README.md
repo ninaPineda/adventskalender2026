@@ -145,7 +145,9 @@ Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/flug.html`.
 
 Der Weihnachtsmann ist zurück, die Elfen (Vorarbeiter) haben gebummelt, und die Teddys stehen ohne Jacken da. Er schickt einen Link zum Remote-Arbeitsplatz `tage/werkstatt.html`. Dort fahren 100 Teddys auf vier Bändern heran (Rot, Gelb, Grün, Blau). Man drückt die Farbe des Bandes, wenn der Teddy an der Düse steht: am Handy die vier Knöpfe oder das Band selbst, am Computer D, F, J, K (oder 1 bis 4). Jeder Teddy kommt etwas schneller (Abstand 0,8 s bis 0,34 s, Fahrzeit 2,4 s bis 1,15 s), die Reihenfolge ist für alle gleich. Treffer zählen bis ±0,12 s; wer bis 0,26 s zu früh drückt, verdirbt die Jacke, damit wildes Hämmern nichts bringt. Jeder Treffer spielt den nächsten Ton von „Jingle Bells“.
 
-- Sterne: `starsFor` in `tage/scripts/werkstatt-rules.js`, 100 Teddys = 10 Sterne, sonst auf Zehner abgerundet. Gewertet wird nur die erste ganze Schicht; danach gibt es Spaß-Schichten ohne Sterne.
+- Nur ein Versuch: Beim dritten Fehler (verpasst oder zu früh, `MAX_MISTAKES`) schaltet der Roboter ab, die übrigen Teddys kommen nicht mehr dran (`o` im Spielstand). Chat und Startseite sagen das vorher deutlich.
+- Sterne: `starsFor` in `tage/scripts/werkstatt-rules.js`, 100 Teddys = 10 Sterne, sonst auf Zehner abgerundet.
+- Aussehen: Farben, Schrift und Nachtmodus wie im Chat (`theme.js`, `tokens.css`); das Werkstattbild (Holzwand, Girlande, Klappe, Zuckerstangen-Geländer) malt `werkstatt.js` mit den `--teddy-*`-Farben.
 - Pause (⏸, Esc, Tab wechseln) oder Neuladen: Es geht beim ersten offenen Teddy mit Countdown weiter. Stand in `advent_state.werkstatt`.
 - Kein Zoom beim schnellen Tippen: Viewport ohne Skalierung, `touch-action`, Touch- und Doppeltipp-Ereignisse werden auf der Spielfläche abgefangen.
 - Hinweise gibt es keine (`data-no-hints` in `tage/content/17.html`).

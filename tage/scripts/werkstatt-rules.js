@@ -20,6 +20,7 @@ export const GAP_END = 0.34;      // Abstand zwischen Teddy 99 und 100
 export const TRAVEL_START = 2.4;  // so lange fährt Teddy 1 vom Horizont bis zur Düse
 export const TRAVEL_END = 1.15;   // … und Teddy 100
 export const COUNTDOWN = 3;
+export const MAX_MISTAKES = 3;     // beim dritten Fehler ist die Schicht vorbei
 
 // Fester Zufall: Alle spielen dieselbe Schicht.
 function random(seed) {
@@ -51,15 +52,18 @@ export const TEDDIES = buildTeddies();
 // Für alle 100 Teddys 10 Sterne, sonst auf volle Zehner abgerundet.
 export const starsFor = hits => Math.floor(Math.max(0, Math.min(TEDDY_COUNT, hits)) / 10);
 
-// Ergebnis je Teddy als Text: "." offen, "x" mit Jacke, "-" verpasst.
+// Ergebnis je Teddy als Text: "." offen, "x" mit Jacke, "-" Fehler
+// (verpasst oder zu früh), "o" nicht mehr drangekommen, weil die Schicht vorbei war.
 export const emptyResults = () => '.'.repeat(TEDDY_COUNT);
 export function normalizeState(saved) {
-  const results = typeof saved?.results === 'string' && /^[.x-]{100}$/.test(saved.results) ? saved.results : emptyResults();
+  const results = typeof saved?.results === 'string' && /^[.xo-]{100}$/.test(saved.results) ? saved.results : emptyResults();
   return { version: 1, results, awarded: Boolean(saved?.awarded) };
 }
 export const countHits = results => [...results].filter(r => r === 'x').length;
 export const countDone = results => [...results].filter(r => r !== '.').length;
 export const firstOpen = results => results.indexOf('.');
+export const countMistakes = results => [...results].filter(r => r === '-').length;
+export const isOut = results => countMistakes(results) >= MAX_MISTAKES;
 
 // Eine Schicht: nimmt Tastendrücke mit Zeitpunkt entgegen und wertet sie.
 export class Shift {
@@ -70,12 +74,20 @@ export class Shift {
   get text() { return this.results.join(''); }
   get hits() { return countHits(this.results); }
   get done() { return !this.results.includes('.'); }
+  get mistakes() { return countMistakes(this.results); }
+  get out() { return this.mistakes >= MAX_MISTAKES; }
+  // Fehler eintragen. Beim dritten schaltet der Roboter ab, der Rest bleibt liegen.
+  mistake(index) {
+    if (this.done) return;
+    this.results[index] = '-';
+    if (this.out) this.results = this.results.map(r => (r === '.' ? 'o' : r));
+  }
   // Teddys, die an der Düse vorbei sind, bleiben ohne Jacke.
   expire(time) {
     const missed = [];
     for (const teddy of TEDDIES) {
       if (this.results[teddy.index] === '.' && teddy.t + HIT_WINDOW < time) {
-        this.results[teddy.index] = '-';
+        this.mistake(teddy.index);
         missed.push(teddy.index);
       }
     }
@@ -86,6 +98,7 @@ export class Shift {
   }
   press(lane, time) {
     const missed = this.expire(time);
+    if (this.done) return { type: 'ignored', missed };
     if (time - this.lastHit[lane] < COOLDOWN) return { type: 'ignored', missed };
     const teddy = this.next(lane);
     if (!teddy) return { type: 'empty', missed };
@@ -96,7 +109,7 @@ export class Shift {
       return { type: 'hit', index: teddy.index, offset: -early, missed };
     }
     if (early > HIT_WINDOW && early <= EARLY_WINDOW) {
-      this.results[teddy.index] = '-';
+      this.mistake(teddy.index);
       return { type: 'early', index: teddy.index, missed };
     }
     return { type: 'empty', missed };

@@ -213,11 +213,14 @@ html[data-theme="dark"] {
   --morse-fog:#9aa8a6; --morse-fog-deep:#56635f; --morse-lamp-off:#3d4442; --morse-lamp-on:#fff4b8;
   --morse-glow:0 0 2.5rem 1.2rem #ffe58acc; --morse-ink:#1f2a28;
 }
-/* Teddy-Linie, Tag 17. */
+/* Teddy-Linie, Tag 17: Werkstatt im Bild, Jackenfarben und Knöpfe. */
 :root {
-  --teddy-bg:#10151f; --teddy-hall:#1a2130; --teddy-panel:#141c2bf0; --teddy-veil:#0a0f18c4; --teddy-edge:#ffffff2e;
-  --teddy-ink:#f5f2e9; --teddy-live:#7ee08a; --teddy-line:#ffd779; --teddy-pad-ink:#1b1a17; --teddy-pad-shadow:0 5px 0 #00000066;
-  --teddy-belt:#2b3343; --teddy-belt-edge:#56617a; --teddy-roller:#3a4458;
-  --teddy-red:#e0463f; --teddy-yellow:#f2c230; --teddy-green:#3fae5a; --teddy-blue:#3d82e3;
-  --teddy-fur:#a8743f; --teddy-fur-dark:#74491f; --teddy-muzzle:#e9cb9c; --teddy-eye:#1d140c; --teddy-miss:#ff7a70;
+  --teddy-red:#cf3a45; --teddy-yellow:#ecb623; --teddy-green:#5b9d3e; --teddy-blue:#3d78c8;
+  --teddy-pad-ink:#1d2017; --teddy-pad-edge:#2b261c66;
+  --teddy-wall:#7a4a2a; --teddy-wall-dark:#5a341c; --teddy-wall-line:#45260f; --teddy-floor:#b98552; --teddy-floor-line:#91612f;
+  --teddy-belt:#3d403b; --teddy-roller:#575b54; --teddy-rail:#cf3a45; --teddy-rail-light:#fbf3e6;
+  --teddy-garland:#2e5a31; --teddy-garland-light:#4f7f45; --teddy-bulb:#ffd56a; --teddy-bauble:#cf3a45;
+  --teddy-hatch:#1b110a; --teddy-flap:#8d2a2f; --teddy-metal:#a9b0ae; --teddy-metal-dark:#5d6462;
+  --teddy-sign:#f4e7c6; --teddy-sign-ink:#4a2a16; --teddy-sky:#1f3655; --teddy-snow:#ffffff;
+  --teddy-fur:#a8743f; --teddy-fur-dark:#74491f; --teddy-muzzle:#e9cb9c; --teddy-eye:#1d140c; --teddy-miss:#fff3d6; --teddy-miss-bg:#b51b4c;
 }

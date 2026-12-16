@@ -7,20 +7,26 @@
 <meta name="format-detection" content="telephone=no">
 <title>Wichtelwerk Remote · Teddy-Linie · Tag 17</title>
 <link rel="stylesheet" href="../tokens.css?v=2026-12-17"><link rel="stylesheet" href="werkstatt.css?v=2026-12-17">
+<script src="../theme.js?v=2026-12-17"></script>
 </head>
 <body class="werkstatt-page">
 <main class="werkstatt">
   <header class="ws-header">
-    <div class="ws-title"><span class="live-dot"></span><b>WICHTELWERK REMOTE</b><small>Halle 3 · Teddy-Linie · Roboter R-17</small></div>
+    <a class="ws-back-icon" href="template.html?contact=santa" aria-label="Zurück zum Chat"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
+    <div class="ws-contact">
+      <img class="ws-avatar" src="ProfilePic.jpeg" alt="">
+      <span class="ws-contact-info"><b>Wichtelwerk 🔧</b><small><span class="live-dot"></span> Remote · Halle 3 · Teddy-Linie</small></span>
+    </div>
     <div class="ws-tools">
       <button type="button" id="sound" class="ws-icon" aria-pressed="true" aria-label="Ton an oder aus">🔊</button>
       <button type="button" id="pause" class="ws-icon" aria-label="Pause">⏸</button>
     </div>
   </header>
-  <div class="ws-hud" aria-live="off">
-    <span>🧸 <b id="count">0</b>/100</span>
-    <span>🧥 <b id="hits">0</b></span>
-    <span><b id="stars">0</b> ⭐</span>
+  <div class="ws-hud">
+    <span class="ws-chip">🧸 <b id="count">0</b>/100</span>
+    <span class="ws-chip">🧥 <b id="hits">0</b></span>
+    <span class="ws-chip ws-lives" id="lives" aria-label="Noch 3 Fehler erlaubt"><i></i><i></i><i></i></span>
+    <span class="ws-chip"><b id="stars">0</b> ⭐</span>
   </div>
 
   <div id="play" class="ws-play" aria-label="Teddy-Linie. Drück die Farbe, wenn ein Teddy unten an der Düse ist.">
@@ -40,7 +46,6 @@
       <div id="panelBody"></div>
       <p id="reward" class="ws-reward"></p>
       <button type="button" id="go" class="ws-go">Schicht starten</button>
-      <button type="button" id="replay" class="ws-quiet" hidden>Noch eine Schicht, nur zum Spaß</button>
       <a href="template.html?contact=santa" class="ws-back">Zurück zum Chat</a>
     </div>
   </section>
