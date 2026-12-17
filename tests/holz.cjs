@@ -1,0 +1,28 @@
+// Tag 20: falsche Räume kosten 1 Stern, jeder Raum nur einmal; Dachboden und Smalltalk kosten nichts.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.join(__dirname, '..');
+const src = fs.readFileSync(path.join(root, 'tage/scripts/20.js'), 'utf8').replace(/export /g, '');
+let points = 3; const bubbles = []; let logs = 0;
+const ctx = vm.createContext({ setTimeout: fn => fn(), updatePoints: n => (points + n < 0 ? false : (points += n, true)), savedPlayerName: () => 'Nina', logScore: () => logs++ });
+vm.runInContext(src + ';this.setupDay = setupDay; this.wrongRoomIn = wrongRoomIn;', ctx);
+const solutions = JSON.parse(fs.readFileSync(path.join(root, 'solutions.json'), 'utf8'))['20'];
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+const answerMatches = (t, list) => list.some(a => norm(a) === norm(t));
+const chatLog = {};
+const game = ctx.setupDay({ chatLog, saveChat() {}, appendBubble: t => bubbles.push(t), answerMatches, solutions });
+assert.equal(game.handleAnswer('Auf dem Dachboden'), false);
+assert.equal(game.handleAnswer('hä?'), false);
+assert.equal(points, 3);
+assert.equal(game.handleAnswer('Im Pausenraum neben dem Ofen'), true);
+assert.equal(points, 2);
+assert.equal(game.handleAnswer('pausenraum'), true);
+assert.equal(points, 2, 'derselbe Raum kostet nur einmal');
+assert.equal(game.handleAnswer('Nähstube'), true);
+assert.equal(points, 1);
+assert.equal(ctx.wrongRoomIn('Kesselraum'), 'Kesselraum');
+assert.equal(ctx.wrongRoomIn('Dachboden'), null);
+assert.match(fs.readFileSync(path.join(root, 'tage/content/20.html'), 'utf8'), /falsche Raum kostet dich 1 Stern/);
+console.log('OK: Tag 20 zieht für jeden falschen Raum einmal 1 Stern ab.');

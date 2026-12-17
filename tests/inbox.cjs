@@ -24,7 +24,7 @@ vm.runInContext('renderChatInbox()', context);
 assert.ok(list.innerHTML.includes('contact=santa'));
 assert.ok(list.innerHTML.includes('contact=rudolf'));
 assert.equal((list.innerHTML.match(/unread-badge/g)||[]).length,4);
-assert.equal(String(vm.runInContext('daysForChat("santa")', context)), '1,2,3,5,6,7,8,9,10,11,12,13,15,17,19,20,21,22,23,24');
+assert.equal(String(vm.runInContext('daysForChat("santa")', context)), '1,2,3,5,6,7,8,9,10,11,12,13,15,17,18,19,21,22,23,24');
 assert.equal((list.innerHTML.match(/class="inbox-avatar"/g)||[]).length, 4);
 assert.ok(list.innerHTML.includes('assets/avatars/rudolf.png'));
 assert.ok(list.innerHTML.includes('tage/ProfilePic.jpeg'));
