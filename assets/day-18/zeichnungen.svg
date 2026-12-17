@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1600" height="1040" fill="#f7f5ec"/>
+  <rect x="20" y="20" width="1560" height="1000" fill="none" stroke="#1f2a3a" stroke-width="4"/>
+  <rect x="34" y="34" width="1532" height="972" fill="none" stroke="#1f2a3a" stroke-width="1.2"/>
+<rect x="60" y="60" width="730" height="440" fill="none" stroke="#1f2a3a" stroke-width="1.5"/>
+<text x="84" y="104" font-size="30" font-weight="700" fill="#1f2a3a">Teil 1</text>
+<rect x="120" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="120" y="204" width="64" height="64" fill="#fdfcf7"/>
+<rect x="120" y="140" width="64" height="64" fill="#fdfcf7"/>
+<rect x="184" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="248" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="248" y="204" width="64" height="64" fill="#fdfcf7"/>
+<path d="M120,140 V204 M120,204 V268 M120,268 V332 M184,140 V204 M184,204 V268 M248,204 V268 M248,268 V332 M312,204 V268 M312,268 V332 M120,140 H184 M248,204 H312 M184,268 H248 M120,332 H184 M184,332 H248 M248,332 H312" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="216.0" y="362" text-anchor="middle" font-size="19" fill="#5d6b80">von vorn</text>
+<rect x="436" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="372" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="372" y="204" width="64" height="64" fill="#fdfcf7"/>
+<rect x="372" y="140" width="64" height="64" fill="#fdfcf7"/>
+<rect x="436" y="204" width="64" height="64" fill="#fdfcf7"/>
+<path d="M372,140 V204 M372,204 V268 M372,268 V332 M436,140 V204 M436,204 V268 M436,268 V332 M500,204 V268 M500,268 V332 M372,140 H436 M436,204 H500 M372,268 H436 M372,332 H436 M436,332 H500" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="436.0" y="362" text-anchor="middle" font-size="19" fill="#5d6b80">von rechts</text>
+<rect x="560" y="204" width="64" height="64" fill="#fdfcf7"/>
+<rect x="560" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="624" y="204" width="64" height="64" fill="#fdfcf7"/>
+<rect x="624" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="688" y="204" width="64" height="64" fill="#fdfcf7"/>
+<path d="M560,204 V268 M560,268 V332 M624,268 V332 M688,204 V268 M688,268 V332 M752,204 V268 M560,204 H624 M624,204 H688 M688,204 H752 M560,268 H624 M688,268 H752 M560,332 H624 M624,332 H688" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="656.0" y="362" text-anchor="middle" font-size="19" fill="#5d6b80">von oben</text>
+<rect x="810" y="60" width="730" height="440" fill="none" stroke="#1f2a3a" stroke-width="1.5"/>
+<text x="834" y="104" font-size="30" font-weight="700" fill="#1f2a3a">Teil 2</text>
+<rect x="870" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="870" y="204" width="64" height="64" fill="#fdfcf7"/>
+<rect x="934" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="998" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="998" y="204" width="64" height="64" fill="#fdfcf7"/>
+<path d="M870,204 V268 M870,268 V332 M934,204 V268 M998,204 V268 M1062,204 V268 M1062,268 V332 M870,204 H934 M998,204 H1062 M934,268 H998 M998,268 H1062 M870,332 H934 M934,332 H998 M998,332 H1062" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="966.0" y="362" text-anchor="middle" font-size="19" fill="#5d6b80">von vorn</text>
+<rect x="1186" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1186" y="204" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1122" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1122" y="204" width="64" height="64" fill="#fdfcf7"/>
+<path d="M1122,204 V268 M1122,268 V332 M1186,204 V268 M1250,204 V268 M1250,268 V332 M1122,204 H1186 M1186,204 H1250 M1122,268 H1186 M1122,332 H1186 M1186,332 H1250" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="1186.0" y="362" text-anchor="middle" font-size="19" fill="#5d6b80">von rechts</text>
+<rect x="1310" y="204" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1310" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1374" y="268" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1438" y="204" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1438" y="268" width="64" height="64" fill="#fdfcf7"/>
+<path d="M1310,204 V268 M1310,268 V332 M1374,204 V268 M1374,268 V332 M1438,204 V268 M1502,204 V268 M1502,268 V332 M1310,204 H1374 M1438,204 H1502 M1374,268 H1438 M1438,268 H1502 M1310,332 H1374 M1374,332 H1438 M1438,332 H1502" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="1406.0" y="362" text-anchor="middle" font-size="19" fill="#5d6b80">von oben</text>
+<rect x="60" y="530" width="730" height="440" fill="none" stroke="#1f2a3a" stroke-width="1.5"/>
+<text x="84" y="574" font-size="30" font-weight="700" fill="#1f2a3a">Teil 3</text>
+<rect x="120" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="120" y="674" width="64" height="64" fill="#fdfcf7"/>
+<rect x="184" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="184" y="674" width="64" height="64" fill="#fdfcf7"/>
+<rect x="184" y="610" width="64" height="64" fill="#fdfcf7"/>
+<rect x="248" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="248" y="674" width="64" height="64" fill="#fdfcf7"/>
+<path d="M120,674 V738 M120,738 V802 M184,610 V674 M248,610 V674 M248,674 V738 M312,674 V738 M312,738 V802 M184,610 H248 M120,674 H184 M248,674 H312 M248,738 H312 M120,802 H184 M184,802 H248 M248,802 H312" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="216.0" y="832" text-anchor="middle" font-size="19" fill="#5d6b80">von vorn</text>
+<rect x="372" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="372" y="674" width="64" height="64" fill="#fdfcf7"/>
+<rect x="372" y="610" width="64" height="64" fill="#fdfcf7"/>
+<rect x="436" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="436" y="674" width="64" height="64" fill="#fdfcf7"/>
+<path d="M372,610 V674 M372,674 V738 M372,738 V802 M436,610 V674 M436,674 V738 M500,674 V738 M500,738 V802 M372,610 H436 M436,674 H500 M372,738 H436 M372,802 H436 M436,802 H500" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="436.0" y="832" text-anchor="middle" font-size="19" fill="#5d6b80">von rechts</text>
+<rect x="560" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="624" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="688" y="674" width="64" height="64" fill="#fdfcf7"/>
+<rect x="688" y="738" width="64" height="64" fill="#fdfcf7"/>
+<path d="M560,738 V802 M624,738 V802 M688,674 V738 M688,738 V802 M752,674 V738 M752,738 V802 M688,674 H752 M560,738 H624 M624,738 H688 M688,738 H752 M560,802 H624 M624,802 H688 M688,802 H752" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="656.0" y="832" text-anchor="middle" font-size="19" fill="#5d6b80">von oben</text>
+<rect x="810" y="530" width="730" height="440" fill="none" stroke="#1f2a3a" stroke-width="1.5"/>
+<text x="834" y="574" font-size="30" font-weight="700" fill="#1f2a3a">Teil 4</text>
+<rect x="870" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="870" y="674" width="64" height="64" fill="#fdfcf7"/>
+<rect x="934" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="998" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="998" y="674" width="64" height="64" fill="#fdfcf7"/>
+<path d="M870,674 V738 M870,738 V802 M934,674 V738 M998,674 V738 M1062,674 V738 M1062,738 V802 M870,674 H934 M998,674 H1062 M934,738 H998 M870,802 H934 M934,802 H998 M998,802 H1062" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="966.0" y="832" text-anchor="middle" font-size="19" fill="#5d6b80">von vorn</text>
+<rect x="1122" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1122" y="674" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1186" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1186" y="674" width="64" height="64" fill="#fdfcf7"/>
+<path d="M1122,674 V738 M1122,738 V802 M1250,674 V738 M1250,738 V802 M1122,674 H1186 M1186,674 H1250 M1122,802 H1186 M1186,802 H1250" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="1186.0" y="832" text-anchor="middle" font-size="19" fill="#5d6b80">von rechts</text>
+<rect x="1310" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1374" y="738" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1438" y="674" width="64" height="64" fill="#fdfcf7"/>
+<rect x="1438" y="738" width="64" height="64" fill="#fdfcf7"/>
+<path d="M1310,738 V802 M1374,738 V802 M1438,674 V738 M1438,738 V802 M1502,674 V738 M1502,738 V802 M1438,674 H1502 M1310,738 H1374 M1374,738 H1438 M1310,802 H1374 M1374,802 H1438 M1438,802 H1502" fill="none" stroke="#1f2a3a" stroke-width="3" stroke-linecap="square"/>
+<text x="1406.0" y="832" text-anchor="middle" font-size="19" fill="#5d6b80">von oben</text><text x="60" y="996" font-size="17" fill="#5d6b80">Freddi · Werkstatt Korvatunturi · Bauklotz-Kasten „Polarstern“ · Jedes Kästchen ist ein Würfel aus Buche. · Von rechts: vorn ist links. · Von oben: vorn ist unten.</text>
+</svg>
