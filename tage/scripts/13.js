@@ -1,6 +1,6 @@
 // Tag 13: Freddi schickt die Bedingungen, gebucht wird auf flug.html,
 // und das fertige Ticket geht im Chat an den Weihnachtsmann.
-import { TICKET, TICKET_CODE, normalizeState } from './flug-rules.js?v=2026-12-17';
+import { TICKET, TICKET_CODE, normalizeState } from './flug-rules.js?v=2026-12-18';
 
 export function setupDay({ character, locationButton, readState, chatLog = {}, saveChat = () => {}, appendBubble, appendTicket, completeNow, celebrate }) {
   const booked = () => normalizeState(readState().flug).booked;

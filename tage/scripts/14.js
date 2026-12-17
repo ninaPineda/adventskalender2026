@@ -1,6 +1,6 @@
 // Tag 14: Rudolf sitzt im Stall fest. Gespielt wird im Videoanruf (stall.html),
 // dort wird der Tag auch gewertet.
-import { has, normalizeState } from './stall-rules.js?v=2026-12-17';
+import { has, normalizeState } from './stall-rules.js?v=2026-12-18';
 
 export function setupDay({ appendBubble, readState }) {
   return { handleAnswer(text) {

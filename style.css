@@ -355,3 +355,13 @@ dialog::backdrop { background: var(--overlay); backdrop-filter: var(--backdrop-f
 .morse-sheet-title { margin: 0 0 var(--space-xs); font-weight: 700; }
 .morse-sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.05rem; letter-spacing: .12em; gap: .2rem var(--space-xs); margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
 .morse-sheet b { display: inline-block; width: 1.1em; }
+
+/* Lagerbuch, Tag 18 */
+.lagerbuch-message { width: var(--bubble-width); background: var(--lager-paper); color: var(--lager-ink); }
+.lagerbuch-title { margin: 0 0 var(--space-xs); font-weight: 700; }
+.lagerbuch { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.lagerbuch th, .lagerbuch td { padding: .3rem .35rem; border-bottom: 1px solid var(--lager-line); text-align: left; vertical-align: top; }
+.lagerbuch td:first-child, .lagerbuch th:first-child { border-right: 2px solid var(--lager-margin); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kakao-fleck { display: inline-block; padding: 0 .3em; border-radius: 45% 55% 50% 40%; background: var(--lager-kakao); color: transparent; box-shadow: var(--lager-kakao-shadow); user-select: none; }
+.lagerbuch-plan { margin: var(--space-sm) 0 0; font-size: .95rem; }
+.elfen-aussagen { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--space-xs); }

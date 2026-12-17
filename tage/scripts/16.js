@@ -2,7 +2,7 @@
 // Wichtel an die Ventile und merkt sich, was schon zu ist („V4 auf“ dreht wieder
 // auf). Geprüft wird am Netz aus kakao-net.js: Leck trocken, alle Werkstätten
 // versorgt, und kein Ventil zu viel.
-import { VALVES, NORMALLY_CLOSED, ANSWER, simulate } from './kakao-net.js?v=2026-12-17';
+import { VALVES, NORMALLY_CLOSED, ANSWER, simulate } from './kakao-net.js?v=2026-12-18';
 
 const list = numbers => {
   const names = [...numbers].sort((a, b) => a - b).map(n => `V${n}`);

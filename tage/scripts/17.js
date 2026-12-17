@@ -1,6 +1,6 @@
 // Tag 17: Teddy-Linie. Gespielt wird auf dem Remote-Arbeitsplatz
 // (werkstatt.html), dort wird der Tag auch gewertet.
-import { countDone, normalizeState } from './werkstatt-rules.js?v=2026-12-17';
+import { countDone, normalizeState } from './werkstatt-rules.js?v=2026-12-18';
 
 export function setupDay({ appendBubble, readState }) {
   return { handleAnswer() {

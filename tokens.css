@@ -224,3 +224,7 @@ html[data-theme="dark"] {
   --teddy-sign:#f4e7c6; --teddy-sign-ink:#4a2a16; --teddy-sky:#1f3655; --teddy-snow:#ffffff;
   --teddy-fur:#a8743f; --teddy-fur-dark:#74491f; --teddy-muzzle:#e9cb9c; --teddy-eye:#1d140c; --teddy-miss:#fff3d6; --teddy-miss-bg:#b51b4c;
 }
+/* Lagerbuch, Tag 18: liniertes Papier und Kakaofleck. */
+:root {
+  --lager-paper:#fbf4dc; --lager-ink:#2f2a1d; --lager-line:#c9d6e3; --lager-margin:#d98b8b; --lager-kakao:#6b3f22; --lager-kakao-edge:#8a5a37; --lager-kakao-shadow:0 0 0 .15em #8a5a37;
+}
