@@ -116,6 +116,31 @@ function loadScoreRows() {
   return scoreRequest;
 }
 
+// Sterne je Tag für einen Spieler, berechnet aus seinen Einträgen in der Tabelle.
+// Dort steht nur der Kontostand. Abzüge (Hinweise, Fehlversuche) haben keine
+// Tagesnummer und zählen deshalb zum nächsten gelösten Tag. `open` sind Abzüge,
+// auf die noch kein gelöster Tag folgt. Startguthaben + Tage + open = Kontostand.
+const START_POINTS = 10;
+function starsPerDay(rows) {
+  const days = new Map();
+  let balance = START_POINTS;
+  let open = 0;
+  const time = (row) => new Date(row.timestamp).getTime() || 0;
+  for (const row of [...rows].sort((a, b) => time(a) - time(b))) {
+    const points = Number(String(row.points ?? "").trim().replace(",", ".") || NaN);
+    if (Number.isFinite(points)) {
+      open += points - balance;
+      balance = points;
+    }
+    const day = Number(String(row.solved ?? "").match(/\d+/)?.[0]);
+    if (day >= 1 && day <= 24) {
+      days.set(day, (days.get(day) || 0) + open);
+      open = 0;
+    }
+  }
+  return { days, open };
+}
+
 function logScore(day) {
   if (isTestPlayer()) return;
   const name = getUserName();

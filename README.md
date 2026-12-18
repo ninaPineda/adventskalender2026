@@ -41,7 +41,8 @@ Das funktioniert lokal und auf der veröffentlichten Seite gleich.
 | Spielstand speichern, Testmodus-Ablage, alte Daten übernehmen | `storage.js` |
 | Aussehen und mobile Darstellung | `style.css` |
 | Automatischer Nachtmodus | `theme.js` |
-| Darstellung der Bestenliste | `highscores.html` |
+| Darstellung der Bestenliste (Podium und Sterne pro Spiel) | `highscores.html` |
+| Berechnung der Sterne pro Spiel aus den Kontoständen | `starsPerDay` in `app.js` |
 
 ## Nur ein gespeicherter Spielstand
 

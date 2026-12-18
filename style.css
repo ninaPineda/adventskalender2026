@@ -130,14 +130,16 @@ button:disabled { opacity: .5; cursor: default; }
 .podium-3 { --podium-color: var(--bronze); --podium-edge: var(--bronze-edge); --podium-height: var(--podium-third); grid-column: 3; }
 .podium-card strong { order: -1; display: grid; place-items: center; width: 100%; height: var(--podium-height); margin-bottom: var(--space-sm); border: var(--border-width) solid var(--podium-edge); border-radius: var(--radius-card); background: var(--podium-color); color: var(--surface); box-shadow: var(--shadow-podium); font-size: var(--text-score); font-weight: var(--weight-normal); }
 .podium-card b { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-lg); font-weight: var(--weight-normal); }
-.podium-card .avatar, .podium-card .crown, .rank-head { display: none; }
+.podium-card .avatar, .podium-card .crown { display: none; }
 .coin-pill { display: inline-flex; align-items: center; gap: var(--space-xs); white-space: nowrap; font-weight: var(--weight-normal); }
-.rank-list { display: grid; gap: var(--space-xl); padding: var(--space-xs) var(--space-sm) var(--space-md) 0; }
-.rank-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-md); align-items: center; margin: 0; padding: var(--space-md) var(--space-xl); border: var(--border-width) solid var(--border); border-radius: var(--radius-bubble); box-shadow: var(--shadow-card); }
-.rank-row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rank-row > b:first-child { color: var(--muted); font-size: var(--text-sm); }
-.rank-row.is-self { border-color: var(--sage); font-weight: var(--weight-bold); }
-.rank-row.is-self .coin-pill { font-weight: var(--weight-bold); }
+.star-table { padding: var(--space-xl) var(--space-lg); border: var(--border-width) solid var(--border); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.star-table h2 { margin: 0 0 var(--space-md); font-size: var(--text-lg); }
+.star-table table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.star-table th, .star-table td { padding: var(--space-sm) var(--space-xs); overflow: hidden; text-align: right; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-normal); }
+.star-table th:first-child { text-align: left; color: var(--muted); }
+.star-table thead th, .star-table tfoot :is(th, td) { color: var(--text); font-weight: var(--weight-bold); }
+.star-table tbody tr, .star-table tfoot tr { border-top: var(--border-thin) solid var(--border); }
+.star-table p { margin: var(--space-md) 0 0; color: var(--muted); font-size: var(--text-sm); }
 .help-card summary { cursor: pointer; font-weight: var(--weight-bold); }
 .help-card p { margin: var(--space-lg) 0 0; color: var(--muted); }
 /* Specialized puzzle layouts */

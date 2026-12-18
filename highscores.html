@@ -23,7 +23,7 @@
       const latestPerPlayer = new Map();
       const solvedPerPlayer = new Map();
       data.map((row) => {
-        const m = String(row.solved || "").match(/(?:Tag\s*)?(\d+)/i);
+        const m = String(row.solved ?? "").match(/(?:Tag\s*)?(\d+)/i);
         const date = new Date(row.timestamp);
         return m && {
           name: row.name || "Unbekannt",
@@ -54,11 +54,27 @@
         <span class="coin-pill">${data.points.toLocaleString("de-DE")} <svg class="star-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 4.3 9 9.7 1.4-7 6.8 1.7 9.6L16 24.3l-8.7 4.5L9 19.2l-7-6.8 9.7-1.4Z"/></svg></span>
         <strong>${rank}</strong>
       </div>`;
-      const row = ([name, data], i) => `<p class="rank-row${nameKey(name) === nameKey(savedPlayerName()) ? ' is-self' : ''}">
-        <b>${i + 4}</b>
-        <span>${escapeHTML(name)}</span>
-        <b class="coin-pill">${data.points.toLocaleString("de-DE")} <svg class="star-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 4.3 9 9.7 1.4-7 6.8 1.7 9.6L16 24.3l-8.7 4.5L9 19.2l-7-6.8 9.7-1.4Z"/></svg></b>
-      </p>`;
+      const players = leaders.slice(0, 3).map(([name, latest]) => ({
+        name, total: latest.points, ...starsPerDay(data.filter(row => (row.name || "Unbekannt") === name)),
+      }));
+      const lastDay = Math.max(0, ...players.flatMap(player => [...player.days.keys()]));
+      const number = (value) => value.toLocaleString("de-DE").replace("-", "−");
+      const line = (label, value) => `<tr><th scope="row">${label}</th>${players.map(player => `<td>${value(player)}</td>`).join("")}</tr>`;
+      const dayLines = Array.from({ length: lastDay }, (_, i) => i + 1).map(day =>
+        line(`Tag ${day}`, player => player.days.has(day) ? number(player.days.get(day)) : "–"));
+      const starTable = `<section class="leaderboard-card star-table">
+          <h2>Sterne pro Spiel</h2>
+          <table>
+            <thead><tr><th scope="col">Spiel</th>${players.map(player => `<th scope="col">${escapeHTML(player.name)}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${line("Start", () => number(START_POINTS))}
+              ${dayLines.join("")}
+              ${players.some(player => player.open) ? line("Offen", player => player.open ? number(player.open) : "–") : ""}
+            </tbody>
+            <tfoot>${line("Gesamt", player => number(player.total))}</tfoot>
+          </table>
+          <p>Abzüge für Hinweise und Fehlversuche sind schon eingerechnet.</p>
+        </section>`;
       document.getElementById("scoreList").innerHTML = leaders.length
         ? `<section class="leaderboard-card">
           <div class="podium">
@@ -67,12 +83,7 @@
             ${leaders[2] ? card(leaders[2], 3) : ""}
           </div>
         </section>
-        <section class="leaderboard-card leaderboard-table">
-          <div class="rank-head"><b>Rang</b><b>Spieler</b><b>Sterne</b></div>
-          <div class="rank-list">
-            ${leaders.slice(3).map(row).join("")}
-          </div>
-        </section>`
+        ${starTable}`
         : "Noch keine Einträge.";
     }
     loadScoreRows().then(onScores).catch(() => {
