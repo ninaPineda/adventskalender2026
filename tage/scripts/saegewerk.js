@@ -69,7 +69,9 @@ function drawSled() {
   const bed = table.flatMap((row, r) => row.flatMap((m, c) => (m ? [{ r, c, m }] : [])));
   const runner = y => `<path class="runner" d="M-35 ${y}H${W - 160}Q${W - 40} ${y} ${W - 10} ${y < 0 ? y + 70 : y - 70}"/>`;
   const strut = x => `<path class="strut" d="M${x} -42V${H + 42}"/>`;
-  sledSvg.setAttribute('viewBox', `${-PAD} ${-PAD} ${W + 2 * PAD} ${H + 2 * PAD}`);
+  // Alle Schlitten im selben Ausschnitt, damit beim Wechsel nichts springt.
+  const view = Math.max(...SLEDS.map(({ bed: rows_ }) => rows_[0].length)) * 100;
+  sledSvg.setAttribute('viewBox', `${-PAD - (view - W) / 2} ${-PAD} ${view + 2 * PAD} ${H + 2 * PAD}`);
   sledSvg.setAttribute('aria-label', `Schlitten ${state.sled + 1}, ${countLoaded(state)} von ${PER_SLED} Kisten geladen. Pfeiltasten wählen ein Feld, Eingabe legt die Kiste ab, R dreht sie.`);
   sledSvg.innerHTML = `${runner(-44)}${runner(H + 44)}${strut(70)}${strut(W - 270)}<path class="frame" d="${areaPath(bed)}"/><path class="deck" d="${areaPath(bed)}"/><path class="slot" d="${bed.map(cell => areaPath([cell])).join('')}"/>${sled().knut ? knutSvg(sled().knut) : ''}${
     state.crates.map((crate, i) => (isLoaded(crate) && drag?.index !== i ? `<g transform="translate(${crate.col * 100} ${crate.row * 100})">${crateSvg(i, crate.turn).markup}</g>` : '')).join('')}<path id="ghost" class="ghost"/><rect class="cursor" x="${cursor.col * 100 + 4}" y="${cursor.row * 100 + 4}" width="92" height="92" rx="10"/>`;
@@ -79,7 +81,6 @@ const buttons = [];
 function buildTray() {
   tray.innerHTML = '';
   buttons.length = 0;
-  tray.style.setProperty('--columns', sled().crates.length === 4 ? 4 : 3);
   sled().crates.forEach((_, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -117,8 +118,8 @@ function render() {
 // ---------------------------------------------------------------------------
 const INTRO = [
   'Birka: „Kiste antippen, nochmal antippen dreht sie. Dann auf den Schlitten tippen.“',
-  'Birka: „Fünf Kisten, aber nur vier passen. Eine bleibt hier.“',
-  'Birka: „Da sitzt Wichtel Knut. Der steht nicht auf. Zwei Kisten bleiben hier.“',
+  'Birka: „Der nächste ist länger. Alle vier Kisten müssen drauf.“',
+  'Birka: „Da sitzt Wichtel Knut. Der steht nicht auf, also ladet drumherum.“',
 ];
 function commit(next) {
   state = next;
@@ -132,8 +133,6 @@ function afterLoading(index) {
     say('Birka: „Passt wie angegossen! Ab damit.“');
     el('go').focus({ preventScroll: true });
     el('go').scrollIntoView({ block: 'nearest' });
-  } else if (countLoaded(state) === PER_SLED) {
-    say('Birka: „Vier Kisten, aber noch Lücken. Tausch mal eine aus.“');
   } else {
     say(`Kiste ${letter(index)} liegt. Antippen holt sie wieder runter.`);
   }
@@ -273,22 +272,42 @@ el('clear').addEventListener('click', () => {
   commit({ ...state, crates: state.crates.map(crate => ({ ...crate, row: null, col: null })) });
   say(INTRO[state.sled]);
 });
+// Der volle Schlitten fährt nach rechts weg, der leere kommt von links nach.
+// Beide fahren gleich schnell, damit sie sich nie überholen.
+const DRIVE_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1700;
 el('go').addEventListener('click', () => {
   if (leaving || !isFull(state)) return;
   leaving = true;
-  render();
-  // Sofort speichern: Wer jetzt neu lädt, verliert den Schlitten nicht.
-  const next = newState(state.sled + 1);
-  store.update({ saegewerk: next });
-  sledSvg.classList.add('leaving');
+  const full = sledSvg.cloneNode(true);
+  full.removeAttribute('id');
+  full.removeAttribute('tabindex');
+  full.setAttribute('aria-hidden', 'true');
+  full.querySelectorAll('[id]').forEach(part => part.removeAttribute('id'));
+  full.classList.add('leaving');
+  sledSvg.after(full);
+  const timing = { duration: DRIVE_MS, easing: 'ease-in-out', fill: 'both' };
+  full.animate([{ transform: 'none' }, { transform: 'translateX(110%)' }], timing);
+
+  state = newState(state.sled + 1);
+  selected = -1;
+  cursor = { row: 0, col: 0 };
+  persist();
+  const last = state.sled >= SLEDS.length;
+  let arriving;
+  if (last) {
+    sledSvg.style.visibility = 'hidden';
+    el('go').disabled = true;
+    el('clear').disabled = true;
+  } else {
+    show();
+    arriving = sledSvg.animate([{ transform: 'translateX(-110%)' }, { transform: 'none' }], timing);
+  }
   setTimeout(() => {
     leaving = false;
-    state = next;
-    selected = -1;
-    cursor = { row: 0, col: 0 };
-    sledSvg.classList.remove('leaving');
+    full.remove();
+    arriving?.cancel();
     show();
-  }, 1150);
+  }, DRIVE_MS + 50);
 });
 
 // ---------------------------------------------------------------------------

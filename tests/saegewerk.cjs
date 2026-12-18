@@ -46,14 +46,12 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   }
 
   assert.equal(SLEDS.length * r.PER_SLED, 12, 'zusammen 12 Kisten wie im Lagerbuch an Tag 20');
-  assert.deepEqual(SLEDS.map(s => s.crates.length), [4, 5, 6]);
+  assert.deepEqual(SLEDS.map(s => s.crates.length), [4, 4, 4], 'alle Kisten fahren mit');
   const solutions = SLEDS.map(solve);
-  const left = [];
   SLEDS.forEach((sled, n) => {
     assert.equal(solutions[n].length, 1, `Schlitten ${n + 1} hat genau eine Lösung`);
     const [solution] = solutions[n];
     assert.equal(solution.filter(Boolean).length, r.PER_SLED);
-    left.push(sled.crates.filter((_, i) => !solution[i]).map(c => c.id));
     assert.equal(new Set(sled.bed.map(row => row.length)).size, 1);
     sled.crates.forEach(c => assert.equal(new Set(c.shape.map(row => row.length)).size, 1));
     assert.ok(!r.isFull(r.newState(n)));
@@ -78,7 +76,6 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
     assert.equal(r.countLoaded(state), 4);
     assert.deepEqual(r.normalizeState(JSON.parse(JSON.stringify(state))), state, 'Neuladen behält die Ladung');
   });
-  assert.deepEqual(left, [[], ['B'], ['A', 'E']]);
 
   // Belegte Plätze, Ränder, Abladen und kaputte Spielstände.
   let state = r.load(r.newState(0), 1, r.validSpots(r.newState(0), 1)[0]);
@@ -87,16 +84,19 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   assert.equal(r.load(state, 2, { row: -1, col: 0 }), null);
   assert.equal(r.load(state, 2, null), null);
   assert.equal(r.countLoaded(r.unload(state, 1)), 0);
-  for (const broken of [undefined, null, {}, { sled: 9 }, { sled: 0, crates: 'x' }, { sled: 0, crates: [{ turn: 7, row: 0 }] }]) assert.deepEqual(r.normalizeState(broken), r.newState(0));
-  const overlap = r.normalizeState({ sled: 0, crates: [null, { turn: 0, row: 0, col: 0 }, { turn: 0, row: 0, col: 0 }] });
+  for (const broken of [undefined, null, {}, { version: 1, sled: 2 }, { version: 2, sled: 9 }, { version: 2, sled: 0, crates: 'x' }, { version: 2, sled: 0, crates: [{ turn: 7, row: 0 }] }]) assert.deepEqual(r.normalizeState(broken), r.newState(0));
+  const overlap = r.normalizeState({ version: 2, sled: 0, crates: [null, { turn: 0, row: 0, col: 0 }, { turn: 0, row: 0, col: 0 }] });
   assert.equal(r.countLoaded(overlap), 1, 'überlappende Kisten landen im Hof');
-  assert.equal(r.normalizeState({ sled: 3 }).sled, 3);
+  assert.equal(r.normalizeState({ version: 2, sled: 3 }).sled, 3);
 
   // Hinweise passen zur Lösung.
   const hints = JSON.parse(read('hints.json'))['19'];
   assert.equal(hints.length, 3);
-  assert.match(hints[1], /Schlitten 2 bleibt Kiste B/);
-  assert.match(hints[1], /Schlitten 3 bleiben A und E/);
+  SLEDS.forEach((sled, n) => {
+    const tip = Math.max(...sled.bed.map(row => row.length)) - 1;
+    const inTip = sled.crates.filter((c, i) => r.shapeCells(c.shape, solutions[n][0][i].turn).cells.some(cell => cell.c + solutions[n][0][i].col === tip));
+    assert.deepEqual(inTip.map(c => c.id), [hints[1].match(new RegExp(`Schlitten ${n + 1} Kiste (\\w)`))[1]]);
+  });
 
   // Seite, Chat und Geschichte.
   const html = read('tage/saegewerk.html'), js = read('tage/scripts/saegewerk.js'), chat = read('tage/content/19.html');
@@ -108,7 +108,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   assert.match(read('app.js'), /freddi: \[[^\]]*\b19\b/);
   const tokens = read('tokens.css'), css = read('tage/saegewerk.css');
   assert.ok(!/#[\da-f]{3,8}\b/i.test(css), 'Farben stehen in tokens.css');
-  for (const [, name] of css.matchAll(/var\((--[\w-]+)/g)) assert.ok(tokens.includes(`${name}:`) || js.includes(`setProperty('${name}'`), `${name} fehlt in tokens.css`);
+  for (const [, name] of css.matchAll(/var\((--[\w-]+)/g)) assert.ok(tokens.includes(`${name}:`), `${name} fehlt in tokens.css`);
 
   const { setupDay } = await import('../tage/scripts/19.js');
   const bubbles = [];

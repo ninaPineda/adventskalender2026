@@ -25,8 +25,8 @@ export const area = rows => toCells(rows).reduce((sum, { m }) => sum + (m === 15
 // Ladefläche als Tabelle: noch freie Viertel je Feld.
 export const bedTable = rows => rows.map(row => [...row].map(ch => MASKS[ch] || 0));
 
-// Vier Kisten füllen einen Schlitten. Jeder Schlitten hat genau eine Lösung,
-// ab Schlitten 2 stehen Kisten im Hof, die nicht mitfahren.
+// Vier Kisten füllen einen Schlitten, es bleibt nie eine übrig.
+// Jeder Schlitten hat genau eine Lösung.
 // turn: so liegt die Kiste am Anfang im Hof (absichtlich verdreht).
 export const PER_SLED = 4;
 export const SLEDS = [
@@ -43,22 +43,19 @@ export const SLEDS = [
     bed: ['#####d.', '######d', '######a', '#####a.'],
     crates: [
       { id: 'A', turn: 1, shape: ['###', '.##', '..#'] },
-      { id: 'B', turn: 0, shape: ['.##.', '###a'] },
-      { id: 'C', turn: 3, shape: ['#...', '##.d', '###a'] },
-      { id: 'D', turn: 1, shape: ['..cd', 'b##a', 'c#a.'] },
-      { id: 'E', turn: 2, shape: ['##d', '##a'] },
+      { id: 'B', turn: 3, shape: ['#...', '##.d', '###a'] },
+      { id: 'C', turn: 1, shape: ['..cd', 'b##a', 'c#a.'] },
+      { id: 'D', turn: 2, shape: ['##d', '##a'] },
     ],
   },
   {
     bed: ['#####d.', '##.###d', '######a', '#####a.'],
     knut: { row: 1, col: 2 }, // hier sitzt Wichtel Knut
     crates: [
-      { id: 'A', turn: 1, shape: ['##a.', '###d'] },
-      { id: 'B', turn: 2, shape: ['c##', '##d'] },
-      { id: 'C', turn: 3, shape: ['bd.', '.#d', '##a', '#a.'] },
-      { id: 'D', turn: 1, shape: ['###', '##.', 'a..'] },
-      { id: 'E', turn: 0, shape: ['#d#', '###'] },
-      { id: 'F', turn: 1, shape: ['.#d', '.##', '.#.', 'b#.'] },
+      { id: 'A', turn: 2, shape: ['c##', '##d'] },
+      { id: 'B', turn: 3, shape: ['bd.', '.#d', '##a', '#a.'] },
+      { id: 'C', turn: 1, shape: ['###', '##.', 'a..'] },
+      { id: 'D', turn: 1, shape: ['.#d', '.##', '.#.', 'b#.'] },
     ],
   },
 ];
@@ -66,7 +63,7 @@ export const REWARD = 10;
 
 // Spielstand: Schlitten (3 = alle weg) und je Kiste Drehung und Platz.
 const emptyCrates = sled => (SLEDS[sled]?.crates || []).map(({ turn }) => ({ turn, row: null, col: null }));
-export const newState = (sled = 0) => ({ version: 1, sled, crates: emptyCrates(sled) });
+export const newState = (sled = 0) => ({ version: 2, sled, crates: emptyCrates(sled) });
 
 const cellsOf = (state, index, crate = state.crates[index]) => shapeCells(SLEDS[state.sled].crates[index].shape, crate.turn).cells;
 export const isLoaded = crate => crate.row !== null;
@@ -117,7 +114,8 @@ export const isFull = state => state.sled < SLEDS.length && freeTable(state).fla
 
 // Gespeicherten Stand prüfen. Was nicht passt, steht wieder im Hof.
 export function normalizeState(saved) {
-  const sled = Number.isInteger(saved?.sled) && saved.sled >= 0 && saved.sled <= SLEDS.length ? saved.sled : 0;
+  if (saved?.version !== 2) return newState();
+  const sled = Number.isInteger(saved.sled) && saved.sled >= 0 && saved.sled <= SLEDS.length ? saved.sled : 0;
   let state = newState(sled);
   state.crates.forEach((_, i) => {
     const crate = saved?.crates?.[i];
