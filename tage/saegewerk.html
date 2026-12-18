@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sägewerk Birka · Tag 19</title>
+<link rel="stylesheet" href="../tokens.css?v=2026-12-19"><link rel="stylesheet" href="saegewerk.css?v=2026-12-19">
+<script src="../theme.js?v=2026-12-19"></script>
+</head>
+<body>
+<main class="saege">
+  <header class="sw-header">
+    <a class="sw-back-icon" href="template.html?contact=freddi" aria-label="Zurück zum Chat"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
+    <h1>Sägewerk Birka 🪵</h1>
+    <span class="sw-count" id="count" aria-live="polite"></span>
+  </header>
+
+  <section id="game">
+    <p class="sw-say" id="say" role="status"></p>
+    <div class="sw-yard">
+      <svg class="sw-scene" viewBox="0 0 800 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect class="s-sky" width="800" height="120"/>
+        <circle class="s-moon" cx="690" cy="34" r="17"/>
+        <g class="s-snow"><circle cx="60" cy="24" r="2.5"/><circle cx="150" cy="52" r="2"/><circle cx="235" cy="18" r="2.5"/><circle cx="455" cy="22" r="2"/><circle cx="530" cy="55" r="2.5"/><circle cx="610" cy="20" r="2"/><circle cx="755" cy="62" r="2.5"/><circle cx="640" cy="66" r="2"/></g>
+        <g class="s-tree"><path d="m85 34 34 44H98l28 34H44l28-34H51Z"/><path d="m160 54 24 32h-14l20 26h-60l20-26h-14Z"/><path d="m655 48 28 36h-16l22 28h-68l22-28h-16Z"/><path d="m745 40 32 42h-18l26 30h-80l26-30h-18Z"/></g>
+        <g><path class="s-wall" d="M300 62h190v56H300z"/><path class="s-line" d="M300 76h190M300 90h190M300 104h190"/><path class="s-roof" d="m282 66 40-40h146l40 40Z"/><path class="s-snowcap" d="m302 46 20-20h146l20 20q-12 8-24 0t-24 0-24 0-24 0-24 0-24 0-24 0-18 0Z"/><path class="s-window" d="M316 78h34v24h-34z"/><path class="s-dark" d="M372 74h60v44h-60z"/><path class="s-blade" d="m402 78 6 6 8-2 2 8 8 2-2 8 6 6-6 6H380l-6-6 6-6-2-8 8-2 2-8 8 2Z"/><circle class="s-dark" cx="402" cy="106" r="4"/></g>
+        <g class="s-logs"><circle cx="530" cy="106" r="11"/><circle cx="553" cy="106" r="11"/><circle cx="576" cy="106" r="11"/><circle cx="541" cy="86" r="11"/><circle cx="564" cy="86" r="11"/></g>
+        <path class="s-ground" d="M0 112q200-12 400 0t400 0v18H0Z"/>
+      </svg>
+      <div class="sw-sledbox"><svg id="sled" class="sw-sled" tabindex="0" role="application"></svg></div>
+    </div>
+    <div class="sw-tools">
+      <button type="button" id="turn" class="sw-button">↻ Drehen</button>
+      <button type="button" id="clear" class="sw-button">Alles abladen</button>
+    </div>
+    <button type="button" id="go" class="sw-go" hidden></button>
+    <div id="tray" class="sw-tray" role="group" aria-label="Kisten im Hof"></div>
+  </section>
+
+  <section id="done" class="sw-done" hidden>
+    <p class="sw-big" aria-hidden="true">🛷🛷🛷</p>
+    <h2 tabindex="-1" id="doneTitle">12 Kisten unterwegs!</h2>
+    <p>„Pass gut drauf auf“, sagt Birka. „Das war mein letztes Holz vor Weihnachten.“</p>
+    <p id="reward" class="sw-reward"></p>
+    <a href="template.html?contact=freddi" class="sw-go">Zurück zu Freddi</a>
+  </section>
+</main>
+<svg id="floating" class="sw-floating" aria-hidden="true" hidden></svg>
+<script src="../storage.js?v=2026-12-19"></script><script src="../app.js?v=2026-12-19"></script><script type="module" src="scripts/saegewerk.js?v=2026-12-19"></script>
+</body>
+</html>

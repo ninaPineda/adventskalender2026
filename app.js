@@ -12,7 +12,7 @@ const CHAT_DAYS = {
   santa: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17],
   rudolf: [4, 14],
   nikolaus: [6],
-  freddi: [13, 16, 18, 20],
+  freddi: [13, 16, 18, 19, 20],
 };
 // Tage mit zwei Chats: Der Weihnachtsmann hat dafür einen eigenen Text
 // (tage/content/<Tag>-santa.html) und einen eigenen Verlauf (<Tag>_santa).

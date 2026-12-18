@@ -228,3 +228,10 @@ html[data-theme="dark"] {
 :root {
   --lager-paper:#fbf4dc; --lager-ink:#2f2a1d; --lager-line:#c9d6e3; --lager-margin:#d98b8b; --lager-kakao:#6b3f22; --lager-kakao-edge:#8a5a37; --lager-kakao-shadow:0 0 0 .15em #8a5a37;
 }
+/* Sägewerk, Tag 19: Hof im Schnee, Schlitten und sechs Holzsorten. */
+:root {
+  --saege-sky:#26405c; --saege-moon:#fff0b8; --saege-ground:#f4f7f8; --saege-tree:#2f5c43; --saege-wall:#a5713f; --saege-dark:#5f3a1f; --saege-window:#ffd56a; --saege-blade:#c9cfce;
+  --saege-edge:#3f2614; --saege-runner:#b8313b; --saege-deck:#e9dcc4; --saege-slot:#b59e7a; --saege-ghost:#5b9d3e66; --saege-mark:#2f6b25; --saege-label:#fff6e0;
+  --saege-crate-1:#dba864; --saege-crate-2:#c77f45; --saege-crate-3:#e6c88a; --saege-crate-4:#b5714f; --saege-crate-5:#cf9a7a; --saege-crate-6:#a98b5b;
+}
+html[data-theme="dark"] { --saege-sky:#14253a; --saege-ground:#c3ced6; }

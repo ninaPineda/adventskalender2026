@@ -154,3 +154,13 @@ Der Weihnachtsmann ist zurück, die Elfen (Vorarbeiter) haben gebummelt, und die
 - `tests/werkstatt.cjs`: Tempo, Schaffbarkeit, Wertung, Sterne, Pause und Zoom-Schutz.
 
 Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/werkstatt.html`.
+
+## Tag 19: Holzbestellung im Sägewerk
+
+Freddi lässt auf `tage/saegewerk.html` 12 schiefe Kisten auf drei Schlitten laden, vier pro Schlitten und ohne Lücke. Kiste antippen wählt sie aus, nochmal antippen dreht sie, ein Tipp auf den Schlitten legt sie ab. Ziehen geht auch. Ausprobieren kostet nichts, es gibt keine Uhr; alle drei Schlitten geben 10 Sterne. Ab Schlitten 2 bleiben Kisten übrig, auf Schlitten 3 sitzt Wichtel Knut im Weg. Die 12 Kisten sind die Lieferung aus dem Lagerbuch an Tag 20.
+
+- `tage/scripts/saegewerk-rules.js`: Schlitten und Kisten als Textzeichnung, Regeln und Spielstand (`advent_state.saegewerk`). Wer hier etwas ändert, passt auch die Hinweise an. `node tests/saegewerk.cjs --show` zeigt die Lösungen.
+- `tage/saegewerk.html`, `tage/saegewerk.css`, `tage/scripts/saegewerk.js`: Seite und Bedienung (auch mit Tastatur).
+- `tests/saegewerk.cjs`: prüft, dass jeder Schlitten genau eine Lösung hat.
+
+Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/saegewerk.html`.
