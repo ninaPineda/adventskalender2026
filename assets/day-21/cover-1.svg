@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <!-- Selbst gezeichnete Andeutung, kein Verlagscover. Platz 1. -->
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f4a"/><stop offset="1" stop-color="#5b2a5e"/></linearGradient></defs>
+  <rect width="300" height="400" fill="url(#sky)"/>
+  <g fill="#fff8d0"><circle cx="40" cy="130" r="2"/><circle cx="250" cy="120" r="2.5"/><circle cx="210" cy="150" r="1.5"/><circle cx="70" cy="170" r="1.5"/><circle cx="270" cy="180" r="2"/></g>
+  <circle cx="232" cy="140" r="18" fill="#f6eec0"/>
+  <!-- Schloss mit Türmen -->
+  <g fill="#14122e">
+    <path d="M30 300V215h14v-18l9-20 9 20v18h14v35h20v-50h10v-22l10-24 10 24v22h10v50h24v-30h12v-16l8-18 8 18v16h12v30h22v-40h12v-14l9-20 9 20v14h12v95Z"/>
+  </g>
+  <g fill="#ffd56a"><rect x="49" y="230" width="6" height="10"/><rect x="113" y="215" width="6" height="12"/><rect x="113" y="240" width="6" height="10"/><rect x="171" y="245" width="6" height="10"/><rect x="238" y="240" width="6" height="10"/></g>
+  <!-- Junge mit runder Brille, Blitznarbe und gestreiftem Schal -->
+  <path d="M84 400q4-62 66-62t66 62Z" fill="#2b2b33"/>
+  <path d="M106 352q44 22 88 0l8 16q-52 26-104 0Z" fill="#a3172a"/>
+  <path d="M120 360l10 5-4 10-10-5Zm30 6h11v11h-11Zm28-5l10-4 4 10-10 4Z" fill="#e8b630"/>
+  <ellipse cx="150" cy="296" rx="40" ry="46" fill="#f1c9a5"/>
+  <path d="M108 290q-4-46 42-50 46 2 42 48-6-18-14-22-4 10-14 6-6 10-18 4-10 8-18-2-12 4-20 16Z" fill="#1a1414"/>
+  <path d="M150 252l-8 12h7l-6 12 13-16h-7l6-8Z" fill="#c2412f"/>
+  <g fill="none" stroke="#1a1414" stroke-width="3.5"><circle cx="134" cy="300" r="12"/><circle cx="166" cy="300" r="12"/><path d="M146 300h8M122 298l-12-4M178 298l12-4"/></g>
+  <circle cx="134" cy="301" r="3" fill="#2f6b3a"/><circle cx="166" cy="301" r="3" fill="#2f6b3a"/>
+  <path d="M140 324q10 6 20 0" fill="none" stroke="#8a4b3a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="0" y="0" width="14" height="400" fill="#000" opacity=".18"/><rect x="14" y="0" width="3" height="400" fill="#fff" opacity=".15"/>
+  <g font-family="Helvetica, Arial, sans-serif"><rect x="24" y="22" width="252" height="58" rx="4" fill="#111" stroke="#666" stroke-width="2"/><rect x="60" y="88" width="180" height="16" rx="3" fill="#111" stroke="#666" stroke-width="2"/><g transform="rotate(-12 150 64)"><rect x="78" y="44" width="144" height="40" rx="6" fill="none" stroke="#e0262f" stroke-width="5"/><text x="150" y="73" font-size="26" font-weight="700" fill="#e0262f" text-anchor="middle" letter-spacing="2">ZENSIERT</text></g></g>
+</svg>

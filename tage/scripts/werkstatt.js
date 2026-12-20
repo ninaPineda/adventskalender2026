@@ -5,7 +5,7 @@
 import {
   COUNTDOWN, KEYS, LANES, MAX_MISTAKES, Shift, TEDDIES, TEDDY_COUNT,
   countDone, countHits, countMistakes, firstOpen, isOut, normalizeState, resumeTime, starsFor,
-} from './werkstatt-rules.js?v=2026-12-19';
+} from './werkstatt-rules.js?v=2026-12-21';
 
 const DAY = 17;
 const CHAT_VERSION = 'santa-teddy-2';

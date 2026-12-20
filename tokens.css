@@ -235,3 +235,9 @@ html[data-theme="dark"] {
   --saege-crate-1:#dba864; --saege-crate-2:#c77f45; --saege-crate-3:#e6c88a; --saege-crate-4:#b5714f; --saege-crate-5:#cf9a7a; --saege-crate-6:#a98b5b;
 }
 html[data-theme="dark"] { --saege-sky:#14253a; --saege-ground:#c3ced6; }
+/* Bücherliste, Tag 21: Buchstabenkästchen und Bücherregal. */
+:root {
+  --buch-tile:#fffaf0; --buch-tile-edge:#c9b48e; --buch-letter:#2c2416; --buch-bought:#f3dfa6; --buch-open:#d7e8c4; --buch-open-edge:#7f9f5c;
+  --buch-rank:#8b2f3c; --buch-rank-text:#fff6e0; --buch-shelf:#8a5a32; --buch-shelf-dark:#5f3a1f; --buch-miss:#b8313b; --buch-backdrop:#000000a8;
+}
+html[data-theme="dark"] { --buch-tile:#33392c; --buch-tile-edge:#5a6449; --buch-letter:#f6f5ec; --buch-bought:#5d5232; --buch-open:#3f5530; --buch-open-edge:#86a964; --buch-miss:#ee7e9d; }

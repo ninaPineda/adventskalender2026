@@ -9,7 +9,7 @@ const LOG_URL = "https://script.google.com/macros/s/AKfycbx4yiiDjuIbqZ2r0DlZVQHb
 // Einen fertigen Tag hier eintragen. Spieler sehen ihn trotzdem erst ab
 // seinem Datum. Tag 6 und Tag 13 stehen bei zwei Kontakten (siehe SPLIT_DAYS).
 const CHAT_DAYS = {
-  santa: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17],
+  santa: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 21],
   rudolf: [4, 14],
   nikolaus: [6],
   freddi: [13, 16, 18, 19, 20],

@@ -4,7 +4,7 @@
 import {
   PER_SLED, REWARD, SLEDS, bedTable, countLoaded, crateAt, freeTable, isFull, isLoaded,
   load, newState, normalizeState, shapeCells, spotAt, turnCrate, unload, validSpots,
-} from './saegewerk-rules.js?v=2026-12-19';
+} from './saegewerk-rules.js?v=2026-12-21';
 
 const DAY = 19;
 const CHAT_VERSION = 'freddi-saege-1';

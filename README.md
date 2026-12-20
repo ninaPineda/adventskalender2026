@@ -165,3 +165,14 @@ Freddi lässt auf `tage/saegewerk.html` 12 schiefe Kisten auf drei Schlitten lad
 - `tests/saegewerk.cjs`: prüft, dass jeder Schlitten genau eine Lösung hat.
 
 Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/saegewerk.html`.
+
+## Tag 21: Bücherliste
+
+Halbes Holz, also Plan B: Der Weihnachtsmann bestellt Bücher. Auf `tage/buecher.html` errät man die fünf meistgegoogelten Kinder- und Jugendbücher 2026 (Harry Potter, Bibi und Tina, Die drei ???, Pinocchio, Der Grüffelo). Man sieht nur Kästchen pro Wort. Jeder Tipp deckt alle Wörter auf, die darin vorkommen; Tippfehler in langen Wörtern sind erlaubt, falsche Tipps kosten nichts.
+
+- Joker (`COSTS` in `tage/scripts/buecher-rules.js`): Buchstabe 1 Stern (in allen Titeln aufgedeckt), Cover 3 Sterne, Wort lösen 5 Sterne. Alle 5 Titel geben 10 Sterne.
+- `assets/day-21/cover-1.svg` bis `cover-5.svg`: selbst gezeichnete Cover-Andeutungen mit geschwärztem Titel, keine Verlagscover.
+- `advent_state.buecher`: gekaufte Buchstaben, Wörter, Cover und falsche Tipps.
+- `tests/buecher.cjs`: Schreibweisen, Joker, Speicherstand, Chat und Hinweise.
+
+Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/buecher.html`.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bücherliste 2026 · Tag 21</title>
+<link rel="stylesheet" href="../tokens.css?v=2026-12-21"><link rel="stylesheet" href="buecher.css?v=2026-12-21">
+<script src="../theme.js?v=2026-12-21"></script>
+</head>
+<body>
+<main class="buecher">
+  <header class="bk-header">
+    <a class="bk-back-icon" href="template.html?contact=santa" aria-label="Zurück zum Chat"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
+    <h1>Bücherliste 2026 📚</h1>
+    <span class="bk-count" id="count" aria-live="polite"></span>
+  </header>
+
+  <section id="game">
+    <p class="bk-intro">Die 5 Kinder- und Jugendbücher, die 2026 am meisten gegoogelt wurden. Die Tinte ist alle, man sieht nur die Kästchen.</p>
+    <ol class="bk-list" id="list"></ol>
+
+    <form class="bk-form" id="guessForm" autocomplete="off">
+      <input id="guess" class="bk-input" type="text" enterkeyhint="send" placeholder="Buchtitel oder ein Wort daraus" aria-label="Dein Tipp">
+      <button type="submit" class="bk-send">Raten</button>
+    </form>
+    <p class="bk-say" id="say" role="status">Tipp einfach drauflos. Falsch raten kostet nichts.</p>
+
+    <div class="bk-jokers" id="jokers">
+      <button type="button" class="bk-joker" id="jLetter">🔤 Buchstabe<small>1 ⭐</small></button>
+      <button type="button" class="bk-joker" id="jCover">🖼️ Cover<small>3 ⭐</small></button>
+      <button type="button" class="bk-joker" id="jWord">💡 Wort lösen<small>5 ⭐</small></button>
+    </div>
+    <div class="bk-picker" id="picker" hidden>
+      <div class="bk-keys" id="keys" role="group" aria-label="Buchstabe kaufen"></div>
+    </div>
+    <button type="button" class="bk-cancel" id="cancel" hidden>Abbrechen</button>
+    <p class="bk-stars" id="stars"></p>
+    <p class="bk-misses" id="misses"></p>
+  </section>
+
+  <section id="done" class="bk-done" hidden>
+    <p class="bk-big" aria-hidden="true">📚📚📚</p>
+    <h2 tabindex="-1" id="doneTitle">Alle 5 Bücher erraten!</h2>
+    <p>Die Bestellung ist raus. Die Wichtel packen schon Platz im Regal frei.</p>
+    <ol class="bk-final" id="final"></ol>
+    <p id="reward" class="bk-reward"></p>
+    <a href="template.html?contact=santa" class="bk-go">Zurück zum Weihnachtsmann</a>
+  </section>
+</main>
+<dialog class="bk-dialog" id="coverDialog">
+  <img id="coverImage" alt="">
+  <form method="dialog"><button class="bk-go">Schließen</button></form>
+</dialog>
+<script src="../storage.js?v=2026-12-21"></script><script src="../app.js?v=2026-12-21"></script><script type="module" src="scripts/buecher.js?v=2026-12-21"></script>
+</body>
+</html>

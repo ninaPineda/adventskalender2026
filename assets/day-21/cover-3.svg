@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <!-- Selbst gezeichnete Andeutung, kein Verlagscover. Platz 3. -->
+  <rect width="300" height="400" fill="#121212"/>
+  <!-- Fußspuren -->
+  <g fill="#333"><ellipse cx="60" cy="370" rx="8" ry="13"/><ellipse cx="84" cy="350" rx="8" ry="13"/><ellipse cx="70" cy="320" rx="8" ry="13"/><ellipse cx="96" cy="300" rx="8" ry="13"/></g>
+  <!-- Lupe mit drei Fragezeichen -->
+  <rect x="200" y="300" width="22" height="80" rx="8" fill="#6b4a2a" transform="rotate(-40 211 340)"/>
+  <circle cx="160" cy="230" r="92" fill="#1d1d1d" stroke="#b9b9b9" stroke-width="12"/>
+  <g font-family="Georgia, serif" font-weight="700" font-size="96" text-anchor="middle">
+    <text x="108" y="262" fill="#f4f4f4">?</text>
+    <text x="160" y="262" fill="#d8262f">?</text>
+    <text x="212" y="262" fill="#2a6fdb">?</text>
+  </g>
+  <path d="M100 170q30-30 70-28" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/>
+  <rect x="0" y="0" width="14" height="400" fill="#000" opacity=".18"/><rect x="14" y="0" width="3" height="400" fill="#fff" opacity=".15"/>
+  <g font-family="Helvetica, Arial, sans-serif"><rect x="24" y="22" width="252" height="58" rx="4" fill="#111" stroke="#666" stroke-width="2"/><rect x="60" y="88" width="180" height="16" rx="3" fill="#111" stroke="#666" stroke-width="2"/><g transform="rotate(-12 150 64)"><rect x="78" y="44" width="144" height="40" rx="6" fill="none" stroke="#e0262f" stroke-width="5"/><text x="150" y="73" font-size="26" font-weight="700" fill="#e0262f" text-anchor="middle" letter-spacing="2">ZENSIERT</text></g></g>
+</svg>
