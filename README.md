@@ -168,7 +168,7 @@ Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/saegewerk.html`.
 
 ## Tag 21: Bücherliste
 
-Halbes Holz, also Plan B: Der Weihnachtsmann bestellt Bücher. Auf `tage/buecher.html` errät man die fünf meistgegoogelten Kinder- und Jugendbücher 2026 (Harry Potter, Bibi und Tina, Die drei ???, Pinocchio, Der Grüffelo). Man sieht nur Kästchen pro Wort. Jeder Tipp deckt alle Wörter auf, die darin vorkommen; Tippfehler in langen Wörtern sind erlaubt, falsche Tipps kosten nichts.
+Halbes Holz, also Plan B: Der Weihnachtsmann bestellt Bücher. Auf `tage/buecher.html` errät man die fünf meistgegoogelten Kinder- und Jugendbücher 2026 (Harry Potter, Bibi und Tina, Die drei ???, Pinocchio, Der Grüffelo). Man sieht nur Kästchen pro Wort. Jeder Tipp deckt alle Wörter auf, die darin vorkommen; falsche Tipps kosten nichts. Großzügig (`allowedTypos` in `buecher-rules.js`): ab 4 Buchstaben 1 Tippfehler, ab 7 zwei, ab 10 drei; Doppelbuchstaben, ph/f, ck/k, y/i und vertauschte Buchstaben sind egal; zusammengeschriebene Titel zählen; DIE, DER und UND kommen von selbst dazu.
 
 - Joker (`COSTS` in `tage/scripts/buecher-rules.js`): Buchstabe 1 Stern (in allen Titeln aufgedeckt), Cover 3 Sterne, Wort lösen 5 Sterne. Alle 5 Titel geben 10 Sterne.
 - `assets/day-21/cover-1.png` bis `cover-5.png`: Buchcover (von Nina ausgesucht), Titel und Autor geschwärzt, 480 px breit. Die Originale sind nicht im Projekt.

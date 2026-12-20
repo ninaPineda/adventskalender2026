@@ -13,7 +13,10 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   // Ganze Titel in vielen Schreibweisen.
   for (const [text, t] of [['Harry Potter', 0], ['harry poter', 0], ['Bibi & Tina', 1], ['bibi und tina', 1],
     ['Die drei ???', 2], ['die 3 Fragezeichen', 2], ['Die drei Fragezeichen', 2], ['Pinocchio', 3], ['pinochio', 3],
-    ['Der Grüffelo', 4], ['der grueffelo', 4], ['Der Gruffelo', 4], ['der Gruffalo', 4]]) {
+    ['Der Grüffelo', 4], ['der grueffelo', 4], ['Der Gruffelo', 4], ['der Gruffalo', 4],
+    // Großzügig: Tippfehler, Klang, zusammengeschrieben, ohne Artikel.
+    ['Hari Pottter', 0], ['harrypotter', 0], ['Bibi Tina', 1], ['bibbi u tina', 1], ['dreifragezeichen', 2], ['drei fragezeichen', 2],
+    ['die dri fragezeichn', 2], ['Pinokkio', 3], ['Pinokio', 3], ['grufalo', 4], ['Grüffello', 4], ['Grüffölo', 4]]) {
     const { state, titles } = r.guess(r.newState(), text);
     assert.deepEqual(titles, [t], text);
     assert.ok(r.isTitleOpen(state, t), text);
@@ -26,7 +29,8 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   assert.equal(miss.result, 'miss');
   assert.deepEqual(miss.state.misses, ['Gregs Tagebuch']);
   assert.equal(r.guess(r.newState(), 'das').result, 'miss');
-  assert.equal(r.guess(r.newState(), 'Tine').result, 'miss');
+  for (const other of ['Peter Pan', 'Pippi Langstrumpf', 'Momo', 'Heidi', 'Conni', 'Tintenherz']) assert.equal(r.guess(r.newState(), other).result, 'miss', other);
+  assert.deepEqual(r.guess(r.newState(), 'Tim und Struppi').found.map(r.wordOf), ['UND']);
   assert.equal(r.guess(s, 'potter').result, 'known');
   assert.equal(r.guess(r.newState(), '   ').result, 'empty');
 
