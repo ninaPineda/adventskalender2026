@@ -69,7 +69,8 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   // Seite, Chat, Cover und Geschichte.
   const html = read('tage/buecher.html'), js = read('tage/scripts/buecher.js'), chat = read('tage/content/21.html');
   for (const [, id] of js.matchAll(/el\('(\w+)'\)/g)) assert.match(html, new RegExp(`id="${id}"`), `Element ${id} fehlt`);
-  for (let n = 1; n <= 5; n++) assert.match(read(`assets/day-21/cover-${n}.svg`), /ZENSIERT/);
+  for (let n = 1; n <= 5; n++) assert.ok(fs.statSync(path.join(__dirname, '..', `assets/day-21/cover-${n}.png`)).size > 10000);
+  assert.ok(!/[\u{1F300}-\u{1FAFF}]/u.test(html.slice(html.indexOf('bk-jokers'), html.indexOf('id="picker"'))), 'Joker ohne Emojis');
   assert.match(chat, /href="buecher\.html"/);
   const version = chat.match(/data-chat-version="([^"]+)"/)[1];
   assert.ok(js.includes(`CHAT_VERSION = '${version}'`));

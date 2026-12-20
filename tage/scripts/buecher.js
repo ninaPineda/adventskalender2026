@@ -8,7 +8,7 @@ import {
 const DAY = 21;
 const CHAT_VERSION = 'santa-buecher-1';
 const el = id => document.getElementById(id);
-const coverSrc = t => `../assets/day-21/cover-${t + 1}.svg`;
+const coverSrc = t => `../assets/day-21/cover-${t + 1}.png`;
 
 let state = normalizeState(store.read().buecher);
 let mode = null; // null, 'letter', 'cover' oder 'word'
