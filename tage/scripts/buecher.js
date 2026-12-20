@@ -1,7 +1,7 @@
 // Tag 21: Bücherliste. Darstellung und Bedienung, die Regeln stehen in buecher-rules.js.
 // Raten kostet nichts. Joker kosten Sterne: Buchstabe 1, Cover 3, Wort lösen 5.
 import {
-  COSTS, LETTERS, REWARD, TITLES, buyCover, buyLetter, buyWord, countOpen, guess, isDone,
+  COSTS, LETTERS, REWARD, TITLES, buyCover, buyLetter, buyWord, guess, isDone,
   isTitleOpen, isWordOpen, normalizeState,
 } from './buecher-rules.js?v=2026-12-21';
 
@@ -58,8 +58,8 @@ function render() {
     list.append(row);
   });
 
-  el('count').textContent = `${countOpen(state)}/5`;
-  el('stars').textContent = `Deine Sterne: ${stars()} ⭐`;
+  el('stars').textContent = `${stars()} ★`;
+  el('stars').setAttribute('aria-label', `${stars()} Sterne`);
   el('misses').textContent = state.misses.length ? `Nicht auf der Liste: ${state.misses.slice(-8).join(' · ')}` : '';
   el('picker').hidden = mode !== 'letter';
   el('cancel').hidden = !mode;
@@ -158,7 +158,7 @@ function after() {
 async function finish() {
   el('game').hidden = true;
   el('done').hidden = false;
-  el('count').textContent = '5/5';
+  el('stars').textContent = `${stars()} ★`;
   el('final').innerHTML = TITLES.map(t => `<li>${t.name}</li>`).join('');
   await loadInitialProgress();
   // Neu lesen, falls in einem anderen Tab schon Sterne vergeben wurden.
@@ -185,5 +185,45 @@ async function finish() {
   el('doneTitle').focus({ preventScroll: true });
 }
 
+// ---------------------------------------------------------------------------
+// Anleitung mit kleiner Vorführung, beim ersten Besuch automatisch
+// ---------------------------------------------------------------------------
+const DEMO = [['ROTE', 'NASE'], ['BUNTE', 'MÜTZE']];
+const DEMO_STEPS = [
+  { typed: '', open: [], letters: [], text: 'Tippe einen Titel oder nur ein Wort daraus.' },
+  { typed: 'Nase', open: [], letters: [], text: 'Tippe einen Titel oder nur ein Wort daraus.' },
+  { typed: 'Nase', open: ['0-1'], letters: [], text: 'Jedes passende Wort wird aufgedeckt. Falsch raten kostet nichts.' },
+  { typed: '', open: ['0-1'], letters: ['E'], text: 'Buchstabe (1 ★): erscheint in allen Wörtern, hier das E.' },
+  { typed: '', open: ['0-1', '1-1'], letters: ['E'], text: 'Wort lösen (5 ★) verrät ein ganzes Wort. Cover (3 ★) zeigt das Bild mit geschwärztem Titel.' },
+];
+let demoTimer = null;
+function demoStep(n) {
+  const step = DEMO_STEPS[n];
+  el('demoInput').textContent = step.typed || '\u00a0';
+  el('demoRows').innerHTML = DEMO.map((words, t) => `<div class="bk-demo-row">${words.map((word, w) => {
+    const open = step.open.includes(`${t}-${w}`);
+    return `<span class="bk-word${open ? ' open' : ''}">${[...word].map(l => {
+      const shown = open || step.letters.includes(l);
+      return `<span class="bk-tile${shown && !open ? ' bought' : ''}">${shown ? l : ''}</span>`;
+    }).join('')}</span>`;
+  }).join('')}</div>`).join('');
+  el('demoCaption').textContent = step.text;
+  demoTimer = setTimeout(() => demoStep((n + 1) % DEMO_STEPS.length), n === DEMO_STEPS.length - 1 ? 3600 : 1700);
+}
+function showHelp() {
+  clearTimeout(demoTimer);
+  demoStep(0);
+  el('helpDialog').showModal();
+}
+el('help').addEventListener('click', showHelp);
+el('helpDialog').addEventListener('close', () => {
+  clearTimeout(demoTimer);
+  if (!state.seen) { state = { ...state, seen: true }; persist(); }
+});
+
 if (isDone(state)) finish();
-else render();
+else {
+  render();
+  say('Falsch raten kostet nichts.');
+  if (!state.seen) showHelp();
+}

@@ -9,26 +9,25 @@ button:disabled { cursor:default; }
 [hidden] { display:none !important; }
 .buecher { width:min(var(--page-width),100%);min-height:100svh;margin:0 auto;padding-bottom:max(var(--space-lg),env(safe-area-inset-bottom));overflow-x:clip; }
 
-.bk-header { display:grid;grid-template-columns:var(--space-2xl) minmax(0,1fr) auto;gap:var(--space-md);align-items:center;padding:calc(var(--space-sm) + env(safe-area-inset-top)) var(--space-lg) var(--space-sm);background:var(--surface);border-bottom:var(--border-thin) solid var(--border); }
+.bk-header { display:grid;grid-template-columns:var(--space-2xl) minmax(0,1fr) auto auto;gap:var(--space-md);align-items:center;padding:calc(var(--space-sm) + env(safe-area-inset-top)) var(--space-lg) var(--space-sm);background:var(--surface);border-bottom:var(--border-thin) solid var(--border); }
 .bk-header h1 { margin:0;font-size:var(--text-lg);line-height:1.2; }
 .bk-back-icon { display:grid;place-items:center;min-height:var(--control-height); }
 .paper-icon { width:var(--space-2xl);height:var(--space-2xl);overflow:visible;filter:drop-shadow(var(--shadow-paper)); }
 .paper-cut { fill:var(--paper); } .icon-green { fill:var(--primary); } .icon-sage { fill:var(--sage); }
-.bk-count { font-weight:var(--weight-bold);white-space:nowrap; }
-
-.bk-intro { margin:var(--space-sm) var(--space-md) 0;color:var(--muted);font-size:var(--text-sm);line-height:1.3; }
+.bk-stars { font-weight:var(--weight-bold);white-space:nowrap; }
+.bk-help { width:2rem;height:2rem;padding:0;border:var(--border-width) solid var(--border);border-radius:50%;background:none;font-weight:var(--weight-bold);color:var(--muted); }
 
 /* Liste der fünf Bücher */
-.bk-list { list-style:none;margin:var(--space-sm) var(--space-md);padding:0;display:grid;gap:var(--space-xs); }
-.bk-row { display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:var(--space-sm);align-items:center;padding:var(--space-xs) var(--space-sm);background:var(--surface);border:var(--border-thin) solid var(--border);border-radius:var(--radius-card);border-bottom:5px solid var(--buch-shelf); }
-.bk-row.open { border-color:var(--buch-open-edge);border-bottom-color:var(--buch-shelf); }
-.bk-rank { position:absolute;right:1px;bottom:1px;display:grid;place-items:center;width:1.15rem;height:1.15rem;font-size:.8rem;border-radius:50%;background:var(--buch-rank);color:var(--buch-rank-text);font-weight:var(--weight-bold); }
-.bk-cover { position:relative;display:grid;place-items:center;width:2.6rem;height:3.4rem;padding:0;overflow:hidden;border:var(--border-thin) solid var(--buch-tile-edge);border-radius:4px;background:var(--buch-tile);color:var(--muted);font-weight:var(--weight-bold); }
+.bk-list { list-style:none;margin:var(--space-md) var(--space-md) 0;padding:0; }
+.bk-row { display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:var(--space-sm);align-items:center;min-height:3.4rem;padding:var(--space-xs) 0;border-bottom:var(--border-thin) solid var(--border); }
+.bk-row:last-child { border-bottom:0; }
+.bk-rank { position:absolute;right:1px;bottom:1px;display:grid;place-items:center;width:1.1rem;height:1.1rem;font-size:.75rem;border-radius:50%;background:var(--buch-rank);color:var(--buch-rank-text);font-weight:var(--weight-bold); }
+.bk-cover { position:relative;display:grid;place-items:center;width:2.2rem;height:2.9rem;padding:0;overflow:hidden;border:0;border-radius:3px;background:none;color:var(--muted);font-weight:var(--weight-bold); }
 .bk-cover img { display:block;width:100%;height:100%;object-fit:cover; }
 .bk-cover:not(:disabled):has(img) { cursor:zoom-in; }
 .bk-words { display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-sm); }
 .bk-word { display:flex;gap:2px;padding:2px;border:0;border-radius:6px;background:none; }
-.bk-tile { display:grid;place-items:center;width:clamp(1.2rem,calc((100vw - 7.6rem) / 12 - 2px),1.5rem);height:1.8rem;border:var(--border-thin) solid var(--buch-tile-edge);border-radius:4px;background:var(--buch-tile);color:var(--buch-letter);font-weight:var(--weight-bold);font-size:1.05rem;line-height:1; }
+.bk-tile { display:grid;place-items:center;width:clamp(1.2rem,calc((100vw - 6.4rem) / 12 - 2px),1.5rem);height:1.8rem;border:var(--border-thin) solid var(--buch-tile-edge);border-radius:4px;background:var(--buch-tile);color:var(--buch-letter);font-weight:var(--weight-bold);font-size:1.05rem;line-height:1; }
 .bk-tile.bought { background:var(--buch-bought); }
 .bk-word.open .bk-tile { background:var(--buch-open);border-color:var(--buch-open-edge); }
 .bk-row.open .bk-word.open .bk-tile { animation:bk-pop .35s ease-out; }
@@ -42,21 +41,20 @@ button:disabled { cursor:default; }
 .bk-form { display:flex;gap:var(--space-sm);margin:var(--space-md) var(--space-md) 0; }
 .bk-input { flex:1;min-width:0;min-height:var(--control-height);padding:0 var(--space-md);border:var(--border-width) solid var(--border);border-radius:var(--radius-pill);background:var(--surface);font-size:max(16px,var(--text-base)); }
 .bk-send { min-height:var(--control-height);padding:0 var(--space-lg);border:0;border-radius:var(--radius-pill);background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow-button);font-weight:var(--weight-bold); }
-.bk-say { min-height:2.6rem;margin:var(--space-sm) var(--space-md);padding:var(--space-xs) var(--space-md);background:var(--surface);border:var(--border-thin) solid var(--border);border-radius:var(--radius-card);line-height:1.3; }
+.bk-say { min-height:2.6em;margin:var(--space-xs) var(--space-md) 0;color:var(--muted);font-size:var(--text-sm);line-height:1.3;text-align:center; }
 
 /* Joker */
 .bk-jokers { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);margin:var(--space-lg) var(--space-md) 0; }
-.bk-joker { position:relative;display:grid;place-items:center;padding:var(--space-sm) var(--space-xs) var(--space-xs);min-height:calc(var(--control-height) + .4rem);border:var(--border-width) solid var(--border);border-radius:var(--radius-card);background:var(--surface);font-weight:var(--weight-bold);line-height:1.15; }
+.bk-joker { position:relative;display:grid;place-items:center;padding:var(--space-xs);min-height:var(--control-height);border:var(--border-width) solid var(--border);border-radius:var(--radius-pill);background:none;font-weight:var(--weight-bold);line-height:1.15; }
 /* Preisschild an einer Schnur, oben rechts am Knopf. */
 .bk-tag { position:absolute;top:-.85rem;right:.35rem;padding:.1rem .45rem .1rem 1rem;background:var(--buch-tag);color:var(--buch-tag-text);font-size:var(--text-sm);font-weight:var(--weight-bold);line-height:1.2;white-space:nowrap;clip-path:polygon(.6rem 0,100% 0,100% 100%,.6rem 100%,0 50%);transform:rotate(8deg);transform-origin:left center;filter:drop-shadow(0 1px 0 var(--buch-tag-edge)); }
-.bk-tag::before { content:'';position:absolute;left:.45rem;top:50%;width:.3rem;height:.3rem;margin-top:-.15rem;border-radius:50%;background:var(--surface); }
+.bk-tag::before { content:'';position:absolute;left:.45rem;top:50%;width:.3rem;height:.3rem;margin-top:-.15rem;border-radius:50%;background:var(--canvas); }
 .bk-picker { margin:0 var(--space-md); }
 .bk-keys { display:grid;grid-template-columns:repeat(auto-fill,minmax(2.3rem,1fr));gap:4px; }
 .bk-key { min-height:2.6rem;border:var(--border-thin) solid var(--buch-tile-edge);border-radius:6px;background:var(--buch-tile);color:var(--buch-letter);font-weight:var(--weight-bold); }
 .bk-key:disabled { opacity:.3; }
 .bk-cancel { display:block;margin:var(--space-sm) auto 0;padding:var(--space-xs) var(--space-lg);border:var(--border-width) solid var(--border);border-radius:var(--radius-pill);background:var(--surface);font-weight:var(--weight-bold); }
-.bk-stars { margin:var(--space-sm) var(--space-md) 0;text-align:center;font-weight:var(--weight-bold); }
-.bk-misses { margin:var(--space-xs) var(--space-md);color:var(--muted);font-size:var(--text-sm);text-align:center; }
+.bk-misses { margin:var(--space-md) var(--space-md) 0;color:var(--muted);font-size:var(--text-sm);text-align:center; }
 
 /* Cover groß */
 .bk-dialog { width:min(22rem,92vw);padding:var(--space-md);border:0;border-radius:var(--radius-card);background:var(--surface);color:var(--text);text-align:center; }
@@ -71,4 +69,14 @@ button:disabled { cursor:default; }
 .bk-reward { color:var(--primary);font-size:var(--text-xl);font-weight:var(--weight-bold); }
 .bk-go { display:block;width:calc(100% - 2 * var(--space-md));margin:0 var(--space-md) var(--space-sm);padding:var(--space-md);border:0;border-radius:var(--radius-pill);background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow-button);font-size:var(--text-lg);font-weight:var(--weight-bold);text-align:center;text-decoration:none; }
 @media (max-width:380px) { .bk-tile { height:1.6rem;font-size:.95rem; } .bk-row { gap:var(--space-xs); } }
-.bk-cover:not(:has(img)) .bk-rank { position:static;width:1.7rem;height:1.7rem;font-size:.95rem; }
+
+/* Anleitung */
+.bk-howto h2 { margin:0 0 var(--space-xs);font-size:var(--text-xl); }
+.bk-howto-text { margin:0 0 var(--space-md);color:var(--muted);font-size:var(--text-sm);line-height:1.3; }
+.bk-demo { display:grid;gap:var(--space-sm);justify-items:center;padding:var(--space-md);border:var(--border-thin) solid var(--border);border-radius:var(--radius-card); }
+.bk-demo-input { width:100%;padding:var(--space-xs) var(--space-md);border:var(--border-width) solid var(--border);border-radius:var(--radius-pill);text-align:left;min-height:2.2rem; }
+.bk-demo-row { display:flex;gap:var(--space-sm); }
+.bk-demo .bk-tile { width:1.45rem; }
+.bk-demo .bk-word.open .bk-tile { animation:bk-pop .35s ease-out; }
+.bk-demo-caption { min-height:3.9em;margin:var(--space-sm) 0;line-height:1.3; }
+.bk-cover:not(:has(img)) .bk-rank { position:static;width:auto;height:auto;background:none;color:var(--muted);font-size:var(--text-lg); }

@@ -11,19 +11,19 @@
 <main class="buecher">
   <header class="bk-header">
     <a class="bk-back-icon" href="template.html?contact=santa" aria-label="Zurück zum Chat"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
-    <h1>Bücherliste 2026 📚</h1>
-    <span class="bk-count" id="count" aria-live="polite"></span>
+    <h1>Bücherliste</h1>
+    <span class="bk-stars" id="stars" aria-live="polite"></span>
+    <button type="button" class="bk-help" id="help" aria-label="So geht's">?</button>
   </header>
 
   <section id="game">
-    <p class="bk-intro">Die 5 Kinder- und Jugendbücher, die 2026 am meisten gegoogelt wurden. Die Tinte ist alle, man sieht nur die Kästchen.</p>
     <ol class="bk-list" id="list"></ol>
 
     <form class="bk-form" id="guessForm" autocomplete="off">
-      <input id="guess" class="bk-input" type="text" enterkeyhint="send" placeholder="Buchtitel oder ein Wort daraus" aria-label="Dein Tipp">
+      <input id="guess" class="bk-input" type="text" enterkeyhint="send" placeholder="Titel oder ein Wort daraus" aria-label="Dein Tipp">
       <button type="submit" class="bk-send">Raten</button>
     </form>
-    <p class="bk-say" id="say" role="status">Tipp einfach drauflos. Falsch raten kostet nichts.</p>
+    <p class="bk-say" id="say" role="status"></p>
 
     <div class="bk-jokers" id="jokers">
       <button type="button" class="bk-joker" id="jLetter">Buchstabe<span class="bk-tag" aria-label="kostet 1 Stern">1 ★</span></button>
@@ -34,7 +34,6 @@
       <div class="bk-keys" id="keys" role="group" aria-label="Buchstabe kaufen"></div>
     </div>
     <button type="button" class="bk-cancel" id="cancel" hidden>Abbrechen</button>
-    <p class="bk-stars" id="stars"></p>
     <p class="bk-misses" id="misses"></p>
   </section>
 
@@ -47,6 +46,16 @@
     <a href="template.html?contact=santa" class="bk-go">Zurück zum Weihnachtsmann</a>
   </section>
 </main>
+<dialog class="bk-dialog bk-howto" id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">So geht's</h2>
+  <p class="bk-howto-text">Errate die 5 meistgegoogelten Kinderbücher 2026. Jedes Kästchen ist ein Buchstabe.</p>
+  <div class="bk-demo" aria-hidden="true">
+    <div class="bk-demo-input" id="demoInput"></div>
+    <div class="bk-demo-rows" id="demoRows"></div>
+  </div>
+  <p class="bk-demo-caption" id="demoCaption" aria-live="polite"></p>
+  <form method="dialog"><button class="bk-go">Los geht's</button></form>
+</dialog>
 <dialog class="bk-dialog" id="coverDialog">
   <img id="coverImage" alt="">
   <form method="dialog"><button class="bk-go">Schließen</button></form>

@@ -172,7 +172,7 @@ Halbes Holz, also Plan B: Der Weihnachtsmann bestellt Bücher. Auf `tage/buecher
 
 - Joker (`COSTS` in `tage/scripts/buecher-rules.js`): Buchstabe 1 Stern (in allen Titeln aufgedeckt), Cover 3 Sterne, Wort lösen 5 Sterne. Alle 5 Titel geben 10 Sterne.
 - `assets/day-21/cover-1.png` bis `cover-5.png`: Buchcover (von Nina ausgesucht), Titel und Autor geschwärzt, 480 px breit. Die Originale sind nicht im Projekt.
-- `advent_state.buecher`: gekaufte Buchstaben, Wörter, Cover und falsche Tipps.
+- `advent_state.buecher`: gekaufte Buchstaben, Wörter, Cover, falsche Tipps und ob die Anleitung schon gezeigt wurde (`seen`). Die Anleitung mit kleiner Vorführung kommt beim ersten Öffnen und über den Knopf „?“.
 - `tests/buecher.cjs`: Schreibweisen, Joker, Speicherstand, Chat und Hinweise.
 
 Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/buecher.html`.

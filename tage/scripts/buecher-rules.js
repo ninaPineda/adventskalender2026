@@ -61,7 +61,7 @@ export function wordMatches(typed, word) {
 export const wordIds = () => TITLES.flatMap((title, t) => title.words.map((_, w) => `${t}-${w}`));
 export const wordOf = id => { const [t, w] = id.split('-').map(Number); return TITLES[t]?.words[w]; };
 
-export const newState = () => ({ version: 1, letters: [], words: [], covers: [], misses: [] });
+export const newState = () => ({ version: 1, letters: [], words: [], covers: [], misses: [], seen: false });
 
 export function normalizeState(saved) {
   if (saved?.version !== 1) return newState();
@@ -73,6 +73,7 @@ export function normalizeState(saved) {
     words: list(saved.words, id => ids.includes(id)),
     covers: list(saved.covers, n => Number.isInteger(n) && n >= 0 && n < TITLES.length),
     misses: list(saved.misses, m => typeof m === 'string').slice(-30),
+    seen: saved.seen === true,
   };
 }
 

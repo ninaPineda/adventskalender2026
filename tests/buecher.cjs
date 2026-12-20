@@ -58,7 +58,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   // Gespeicherter Stand wird geprüft.
   assert.deepEqual(r.normalizeState(null), r.newState());
   assert.deepEqual(r.normalizeState({ version: 1, letters: ['A', 'A', '7'], words: ['0-0', '9-9'], covers: [1, 5], misses: [3, 'x'] }),
-    { version: 1, letters: ['A'], words: ['0-0'], covers: [1], misses: ['x'] });
+    { version: 1, letters: ['A'], words: ['0-0'], covers: [1], misses: ['x'], seen: false });
 
   // Hinweise und Lösung.
   const hints = JSON.parse(read('hints.json'))[21];
