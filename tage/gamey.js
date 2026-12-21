@@ -125,7 +125,7 @@ async function restoreChatLog(day, character, script) {
   }
   if (day === 2) {
     try {
-      const { defaultAssignmentAnswer } = await import("./scripts/2.js?v=2026-12-21");
+      const { defaultAssignmentAnswer } = await import("./scripts/2.js?v=2026-12-22");
       answers = [defaultAssignmentAnswer()];
     } catch {
       return chatLog;
@@ -526,7 +526,7 @@ async function loadDayContent() {
   const day = dayFromURL();
   const contacts = {
     santa: {name:"Weihnachtsmann 🎅", status: day >= 6 ? "auf dem Weg nach Norden" : "zuletzt am Glühweinstand", avatar:"ProfilePic.jpeg"},
-    rudolf: {name:"Rudolf 🦌", status: opened.has(14) ? "auf dem Weg nach Stockholm" : day >= 14 ? "steckt im Stall fest" : "in der Weihnachtswerkstatt", avatar:"../assets/avatars/rudolf.png"},
+    rudolf: {name:"Rudolf 🦌", status: day >= 22 ? "leuchtet mit der Nase" : opened.has(14) ? "auf dem Weg nach Stockholm" : day >= 14 ? "steckt im Stall fest" : "in der Weihnachtswerkstatt", avatar:"../assets/avatars/rudolf.png"},
     nikolaus: {name:"Nikolaus 🎁", status:"heute ordentlich unterwegs", avatar:"../assets/avatars/nikolaus.png"},
     freddi: {name:"Hauptwichtel Freddi 🧝", status:"hat es eilig", avatar:"../assets/avatars/freddi.svg"},
   };
@@ -601,7 +601,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let setupDay;
   if (script?.hasAttribute("data-day-script") && script.dataset.pending !== "true") {
     try {
-      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=2026-12-21`));
+      ({ setupDay } = await import(`./scripts/${dayFromURL()}.js?v=2026-12-22`));
     } catch (error) {
       console.error("Tages-Skript konnte nicht geladen werden", error);
       script.dataset.pending = "true";

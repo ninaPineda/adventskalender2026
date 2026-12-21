@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!-- Kein Zoomen: Beim Steuern mit dem Daumen soll der Browser nicht heranzoomen. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Licht aus! · Tag 22</title>
+<link rel="stylesheet" href="../tokens.css?v=2026-12-22"><link rel="stylesheet" href="licht.css?v=2026-12-22">
+<script src="../theme.js?v=2026-12-22"></script>
+</head>
+<body>
+<main class="licht">
+  <header class="li-header">
+    <a class="li-back-icon" href="template.html?contact=rudolf" aria-label="Zurück zum Chat"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
+    <div class="li-contact">
+      <img class="li-avatar" src="../assets/avatars/rudolf.png" alt="">
+      <span class="li-contact-info"><b id="roomName">Geschenkelager</b><small id="roomNumber">Raum 1 von 3</small></span>
+    </div>
+    <div class="li-tools">
+      <button type="button" id="sound" class="li-icon" aria-pressed="true" aria-label="Ton an oder aus">🔊</button>
+      <button type="button" id="pause" class="li-icon" aria-label="Pause">⏸</button>
+    </div>
+  </header>
+  <div class="li-hud">
+    <span class="li-hats" id="hats" role="img" aria-label="0 von 3 Wichteln gefunden"></span>
+    <span class="li-power" id="power" role="img" aria-label="Licht"><i id="powerFill"></i></span>
+    <b class="li-seconds" id="seconds">45 s</b>
+  </div>
+
+  <div id="play" class="li-play">
+    <canvas id="room" class="li-room" aria-label="Dunkler Raum von oben. Rudolf leuchtet mit seiner Nase."></canvas>
+    <p id="toast" class="li-toast" role="status" hidden></p>
+  </div>
+
+  <section id="panel" class="li-panel">
+    <div class="li-card">
+      <p class="li-kicker" id="panelKicker"></p>
+      <h1 id="panelTitle">Licht aus!</h1>
+      <div id="panelBody"></div>
+      <p id="reward" class="li-reward"></p>
+      <button type="button" id="go" class="li-go">Los!</button>
+      <button type="button" id="again" class="li-again" hidden>Raum neu starten (gratis)</button>
+      <a href="template.html?contact=rudolf" class="li-back">Zurück zum Chat</a>
+    </div>
+  </section>
+</main>
+<script src="../storage.js?v=2026-12-22"></script><script src="../app.js?v=2026-12-22"></script><script type="module" src="scripts/licht.js?v=2026-12-22"></script>
+</body>
+</html>
