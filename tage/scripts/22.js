@@ -1,12 +1,12 @@
-// Tag 22: Licht aus! Gesucht wird im Dunkeln (licht.html), dort wird der Tag auch gewertet.
-import { TOTAL, countFound, normalizeState } from './licht-rules.js?v=2026-12-22';
+// Tag 22: Welches Jahr war das? Geraten wird auf der Fotoseite (jahre.html), dort wird der Tag auch gewertet.
+import { PHOTOS, normalizeState } from './jahre-rules.js?v=2026-12-22b';
 
 export function setupDay({ appendBubble, readState }) {
   return { handleAnswer() {
-    const found = countFound(normalizeState(readState().licht));
-    setTimeout(() => appendBubble(found
-      ? `${found} von ${TOTAL} haben wir schon! Komm, die anderen kichern noch irgendwo. 🔦`
-      : 'Rufen bringt nichts, die halten dicht. Wir müssen suchen gehen! 🔦', 'santa'), 720);
+    const done = normalizeState(readState().jahre).guesses.length;
+    setTimeout(() => appendBubble(done
+      ? `${done} von ${PHOTOS.length} Fotos hast du schon. Weiter so! 📸`
+      : 'Schreib mir nicht, schau dir lieber die Fotos an! 📸', 'santa'), 720);
     return true;
   } };
 }

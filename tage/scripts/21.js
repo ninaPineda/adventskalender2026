@@ -1,6 +1,6 @@
 // Tag 21: Bücherliste. Geraten wird auf der Bücherseite (buecher.html),
 // dort wird der Tag auch gewertet.
-import { countOpen, normalizeState } from './buecher-rules.js?v=2026-12-22';
+import { countOpen, normalizeState } from './buecher-rules.js?v=2026-12-22b';
 
 export function setupDay({ appendBubble, readState }) {
   return { handleAnswer() {

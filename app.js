@@ -407,7 +407,7 @@ function chatStorageKey(day, character) {
 const CONTACTS = [
   {id:"santa", name:"Weihnachtsmann 🎅", avatar:"tage/ProfilePic.jpeg",  preview:"Eine neue Weihnachtsmission wartet auf dich.", previews:{17:"Ich bin zurück. Und die Werkstatt hängt total hinterher! 🧸"}},
   {id:"nikolaus", name:"Nikolaus 🎁", avatar:"assets/avatars/nikolaus.png", preview:"Moin! Kannst du herausfinden, wo der Weihnachtsmann ist?"},
-  {id:"rudolf", name:"Rudolf 🦌", avatar:"assets/avatars/rudolf.png",  preview:"Ey yo, wo ist mein Geschenkehaufen? Ich brauche deine Hilfe!", previews:{14:"Ey yo, ich sitze im Stall fest! Kannst du rechnen?", 22:"Ey yo, zehn Wichtel sind weg! Und das Licht ist aus. 🔦"}},
+  {id:"rudolf", name:"Rudolf 🦌", avatar:"assets/avatars/rudolf.png",  preview:"Ey yo, wo ist mein Geschenkehaufen? Ich brauche deine Hilfe!", previews:{14:"Ey yo, ich sitze im Stall fest! Kannst du rechnen?", 22:"Ey yo, ich hab eine Kiste mit alten Fotos gefunden! 📸"}},
   {id:"freddi", name:"Hauptwichtel Freddi 🧝", avatar:"assets/avatars/freddi.svg",  preview:"DRINGEND! Der Weihnachtsmann muss sofort nach Stockholm!", previews:{16:"NOTFALL! Die Kakaoleitung ist geplatzt! 💦", 18:"Der Bauklotz-Kasten geht in Serie! Aber irgendwas stimmt nicht … 🧱", 20:"Die Holzlieferung ist weg! 12 Kisten! 🪵"}},
 ];
 // Bordkarte von Tag 13, für die Buchungsseite und den Chat.

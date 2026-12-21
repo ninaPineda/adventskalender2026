@@ -33,7 +33,7 @@ Das funktioniert lokal und auf der veröffentlichten Seite gleich.
 | Drei Hinweise je Tag (Tag 13, 17 und 22 haben absichtlich keine) | `hints.json` |
 | Sterne nach Zeit an Tag 14 (3:30 Minuten = 5 Sterne) | `starsForTime` in `tage/scripts/stall-rules.js` |
 | Tempo, Trefferfenster und Sterne der Teddy-Linie an Tag 17 | `tage/scripts/werkstatt-rules.js` |
-| Räume, Licht, Tempo der Wichtel und Keks an Tag 22 | `tage/scripts/licht-rules.js` |
+| Fotos, Texte und Punkte an Tag 22 | `tage/scripts/jahre-rules.js` |
 | Preise der Hinweise (1, 3 und 5 Sterne) | `HINT_COSTS` in `tage/gamey.js` |
 | Eigenes Verhalten eines Rätsels | `tage/scripts/<Tag>.js` |
 | Chat, Nachrichten, Hinweise und Bildergalerie | `tage/gamey.js` |
@@ -178,16 +178,14 @@ Halbes Holz, also Plan B: Der Weihnachtsmann bestellt Bücher. Auf `tage/buecher
 
 Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/buecher.html`.
 
-## Tag 22: Licht aus!
+## Tag 22: Welches Jahr war das?
 
-Zehn Wichtel spielen im Dunkeln Verstecken. Auf `tage/licht.html` steuert man Rudolf von oben durch drei Räume, seine Nase ist die Taschenlampe, Möbel werfen Schatten. Bleibt das Licht lange genug auf einem Wichtel (gelber Ring), gibt er auf. Am Handy setzt man den Daumen irgendwo auf und zieht, am Computer gehen Pfeiltasten oder WASD. Ein kleiner Ausschlag dreht Rudolf nur.
+Rudolf hat alte Fotos ohne Datum gefunden. Auf `tage/jahre.html` schätzt man zu zehn Fotos von 1973 bis 2020 das Jahr, mit Schieberegler oder − und +. Foto antippen macht es groß. Danach kommen das richtige Jahr und ein Satz dazu. Kein Zeitdruck, jedes Foto zählt einmal, Pause geht jederzeit.
 
-- Räume: Geschenkelager (3 Wichtel sitzen still), Schlittenhalle (3 rennen weg), Dachboden (4 rennen weg und wechseln auch im Dunkeln das Versteck, dazu eine Katze). Die Verstecke sind jedes Mal andere.
-- Finden: Augen blitzen im Dunkeln auf, und die Wichtel kichern aus der richtigen Richtung.
-- Licht: 45, 50 und 60 Sekunden. Danach entweder ein Keks (`COOKIE_COST`, 1 Stern, 40 Sekunden mehr, Gefundene bleiben gefunden) oder den Raum gratis neu starten. Alle zehn geben 10 Sterne.
-- `tage/scripts/licht-rules.js`: Räume als Textzeichnung, Licht, Flucht, Zeiten und Spielstand (`advent_state.licht`). Zu schwer? `seconds` erhöhen oder `speed` senken.
-- `tage/licht.html`, `tage/licht.css`, `tage/scripts/licht.js`: Seite, Bild, Ton und Steuerung. Farben: `--licht-*` in `tokens.css`.
-- Hinweise gibt es keine (`data-no-hints` in `tage/content/22.html`).
-- `tests/licht.cjs`: Räume, Schatten, Schaffbarkeit, Keks und Spielstand.
+- Punkte (`pointsFor` in `tage/scripts/jahre-rules.js`): 100 je Foto, ein Jahr daneben ist geschenkt, jedes weitere kostet 6. 1000 Punkte sind 10 Sterne, mindestens gibt es 1 Stern.
+- Fotos, Texte, Urheber und Lizenzen stehen in `PHOTOS` in derselben Datei. Alle Fotos sind frei (Wikimedia Commons). Der Bildnachweis steht nach dem Raten unter dem Foto und muss bleiben.
+- Eigenes Foto: `N.jpg` in `assets/day-22/` legen (N = Platz in der Liste) und den Eintrag in `PHOTOS` anpassen. Liegt dort keins, lädt die Seite das Foto von Wikimedia. `node scripts/hole_fotos.mjs` holt alle zehn in den Ordner.
+- Hinweise gibt es keine (`data-no-hints` in `tage/content/22.html`). Stand in `advent_state.jahre`.
+- `tests/jahre.cjs`: Fotos, Punkte, Spielstand, Seite und Chat.
 
-Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/licht.html`.
+Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/jahre.html`.

@@ -1,0 +1,12 @@
+/* Licht aus, Tag 22: dunkler Raum, Möbel, Rudolf und die Wichtel. */
+:root {
+  --licht-night:#0a0f1e; --licht-beam:#ffcf8a; --licht-nose:#e8323c; --licht-nose-glow:#ff6a4d; --licht-eyes:#fff2b0; --licht-cat-eyes:#8dff9a;
+  --licht-wall:#4b3324; --licht-wall-light:#6f4e37; --licht-floor:#b48558; --licht-floor-dark:#a07347; --licht-floor-line:#80582f;
+  --licht-shade:#2a1a0e; --licht-crate:#cf9a5a; --licht-crate-dark:#8f6232; --licht-shelf:#7d5233; --licht-shelf-dark:#573620;
+  --licht-tree:#2f7046; --licht-tree-light:#4f9a5f; --licht-star:#ffd65c; --licht-sled:#b9313b; --licht-sled-dark:#7f1f29; --licht-gold:#e0ad42;
+  --licht-brick:#a4513f; --licht-brick-dark:#6f3127; --licht-paper:#f6ead0; --licht-ribbon:#fff6e0;
+  --licht-fur:#a56a3a; --licht-fur-dark:#6f421f; --licht-antler:#ecd3a4; --licht-scarf:#3f8a52;
+  --licht-skin:#f2c39a; --licht-beard:#f7f3ea; --licht-coat:#59624a; --licht-ink:#1c140d; --licht-cat:#2b2a30;
+  --licht-hat-1:#d8404a; --licht-hat-2:#3f9150; --licht-hat-3:#3f7fd0; --licht-hat-4:#e8b02e; --licht-hat-5:#9a5bc4;
+  --licht-stick:#ffffff;
+}

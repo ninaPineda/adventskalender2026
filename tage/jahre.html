@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welches Jahr war das? · Tag 22</title>
+<link rel="stylesheet" href="../tokens.css?v=2026-12-22b"><link rel="stylesheet" href="jahre.css?v=2026-12-22c">
+<script src="../theme.js?v=2026-12-22b"></script>
+</head>
+<body>
+<header class="ja-header">
+  <a class="ja-back" href="template.html?contact=rudolf" aria-label="Zurück zum Chat"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
+  <h1>Welches Jahr war das?</h1>
+  <span id="count" class="ja-count">1/10</span>
+  <div id="progress" class="ja-progress" aria-hidden="true"></div>
+</header>
+<main>
+  <section id="game" class="ja-game">
+    <button type="button" id="photoButton" class="ja-photo" aria-label="Foto groß anschauen"><img id="photo" alt=""></button>
+    <p id="broken" class="ja-broken" hidden>Das Foto lädt gerade nicht. <button type="button" id="retry">Nochmal versuchen</button></p>
+    <p id="title" class="ja-title"></p>
+
+    <div id="guessing" class="ja-guessing">
+      <output id="year" class="ja-year" for="slider">1995</output>
+      <div class="ja-slider">
+        <button type="button" id="minus" class="ja-step" aria-label="Ein Jahr früher">−</button>
+        <input type="range" id="slider" min="1965" max="2026" step="1" value="1995" aria-label="Jahr">
+        <button type="button" id="plus" class="ja-step" aria-label="Ein Jahr später">+</button>
+      </div>
+      <div class="ja-ends ja-ends-slider" aria-hidden="true"><span>1965</span><span>2026</span></div>
+    </div>
+
+    <div id="answer" class="ja-answer" hidden>
+      <p id="result" class="ja-year ja-result" aria-hidden="true"></p>
+      <div class="ja-track" aria-hidden="true">
+        <span id="mineLabel" class="ja-mine-label"></span>
+        <div class="ja-line"><i id="fill"></i><b id="mine"></b><b id="right"></b></div>
+        <div class="ja-ends"><span>1965</span><span>2026</span></div>
+      </div>
+      <div id="details" class="ja-details">
+        <div class="ja-score">
+          <strong id="verdict"></strong>
+          <span class="ja-points"><b id="points">0</b> Punkte</span>
+        </div>
+        <p id="fact" class="ja-fact"></p>
+        <p class="ja-credit">Foto: <a id="credit" target="_blank" rel="noopener"></a></p>
+      </div>
+    </div>
+    <p id="spoken" class="ja-spoken" role="status"></p>
+    <div class="ja-action"><button type="button" id="go" class="ja-go">Das war 1995</button></div>
+  </section>
+
+  <section id="done" class="ja-done" hidden>
+    <h2 id="doneTitle" tabindex="-1">Alle Fotos geschafft!</h2>
+    <p class="ja-year ja-result"><span id="reward"></span></p>
+    <p id="stars" class="ja-stars" aria-hidden="true"></p>
+    <p id="sum" class="ja-sum"></p>
+    <ol id="list"></ol>
+    <div class="ja-action"><a class="ja-go" href="template.html?contact=rudolf">Zurück zu Rudolf</a></div>
+  </section>
+</main>
+<dialog id="big" class="ja-big" aria-label="Foto groß">
+  <button type="button" id="close" aria-label="Schließen">×</button>
+  <img id="bigPhoto" alt="">
+</dialog>
+<script src="../storage.js?v=2026-12-22b"></script><script src="../app.js?v=2026-12-22b"></script><script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script><script type="module" src="scripts/jahre.js?v=2026-12-22c"></script>
+</body>
+</html>
