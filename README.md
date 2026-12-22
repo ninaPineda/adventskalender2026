@@ -189,3 +189,13 @@ Rudolf hat alte Fotos ohne Datum gefunden. Auf `tage/jahre.html` schätzt man zu
 - `tests/jahre.cjs`: Fotos, Punkte, Spielstand, Seite und Chat.
 
 Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/jahre.html`.
+
+## Tag 23: Schaltkasten am Hallentor
+
+Das Hallentor geht nicht auf, weil Mäuse zwei von zwölf Kabeln durchgebissen haben (2 und 7). Auf `tage/tor.html` legt man sechs Umschalter um, beobachtet die zwei Lampen und schließt daraus, welche Kabel kaputt sind. Dicke Kabel sind eingeschaltet; ob Strom fließt, zeigen nur die Lampen. Schalten und Notizen (heil, Verdacht) kosten nichts, ein heiles Kabel tauschen kostet 1 Stern. Beide Kabel getauscht gibt 10 Sterne.
+
+- `tage/scripts/tor-rules.js`: Schaltplan, kaputte Kabel (`BROKEN`), Anfangsstellung und Spielstand (`advent_state.tor`). Wer die Kabel ändert, passt auch Hinweise, `solutions.json` und den Schlusstext in `tor.js` an. Nicht jedes Paar ist eindeutig (z. B. 1+3 und 5+7 sehen gleich aus), das prüft der Test.
+- `tage/tor.html`, `tage/tor.css`, `tage/scripts/tor.js`: Seite, Bedienung (auch mit Tastatur) und Schlussbild.
+- `tests/tor.cjs`: eindeutige Lösung, Kosten, Spielstand, Chat und Hinweise.
+
+Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/tor.html`.

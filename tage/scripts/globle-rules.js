@@ -1,6 +1,6 @@
 // Spielregeln für Tag 12 („Wunschzettel-Globus“), ohne Darstellung.
 // Die Ländergrenzen und Entfernungen kommen aus globle-data.js.
-import { COUNTRIES, DISTANCES } from './globle-data.js?v=2026-12-22b';
+import { COUNTRIES, DISTANCES } from './globle-data.js?v=2026-12-23';
 
 export const ROUNDS = [
   { target: 'SWE', child: 'Eva', age: 5, image: '../assets/day-12/zettel_1.png' },

@@ -12,7 +12,7 @@ const CHAT_DAYS = {
   santa: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17, 21],
   rudolf: [4, 14, 22],
   nikolaus: [6],
-  freddi: [13, 16, 18, 19, 20],
+  freddi: [13, 16, 18, 19, 20, 23],
 };
 // Tage mit zwei Chats: Der Weihnachtsmann hat dafür einen eigenen Text
 // (tage/content/<Tag>-santa.html) und einen eigenen Verlauf (<Tag>_santa).
@@ -408,7 +408,7 @@ const CONTACTS = [
   {id:"santa", name:"Weihnachtsmann 🎅", avatar:"tage/ProfilePic.jpeg",  preview:"Eine neue Weihnachtsmission wartet auf dich.", previews:{17:"Ich bin zurück. Und die Werkstatt hängt total hinterher! 🧸"}},
   {id:"nikolaus", name:"Nikolaus 🎁", avatar:"assets/avatars/nikolaus.png", preview:"Moin! Kannst du herausfinden, wo der Weihnachtsmann ist?"},
   {id:"rudolf", name:"Rudolf 🦌", avatar:"assets/avatars/rudolf.png",  preview:"Ey yo, wo ist mein Geschenkehaufen? Ich brauche deine Hilfe!", previews:{14:"Ey yo, ich sitze im Stall fest! Kannst du rechnen?", 22:"Ey yo, ich hab eine Kiste mit alten Fotos gefunden! 📸"}},
-  {id:"freddi", name:"Hauptwichtel Freddi 🧝", avatar:"assets/avatars/freddi.svg",  preview:"DRINGEND! Der Weihnachtsmann muss sofort nach Stockholm!", previews:{16:"NOTFALL! Die Kakaoleitung ist geplatzt! 💦", 18:"Der Bauklotz-Kasten geht in Serie! Aber irgendwas stimmt nicht … 🧱", 20:"Die Holzlieferung ist weg! 12 Kisten! 🪵"}},
+  {id:"freddi", name:"Hauptwichtel Freddi 🧝", avatar:"assets/avatars/freddi.svg",  preview:"DRINGEND! Der Weihnachtsmann muss sofort nach Stockholm!", previews:{16:"NOTFALL! Die Kakaoleitung ist geplatzt! 💦", 18:"Der Bauklotz-Kasten geht in Serie! Aber irgendwas stimmt nicht … 🧱", 20:"Die Holzlieferung ist weg! 12 Kisten! 🪵", 23:"Das Hallentor geht nicht auf! Ohne Tor kein Abflug! ⚡"}},
 ];
 // Bordkarte von Tag 13, für die Buchungsseite und den Chat.
 function createTicketCard(ticket) {

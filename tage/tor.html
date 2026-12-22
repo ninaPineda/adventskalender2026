@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schaltkasten · Tag 23</title>
+<link rel="stylesheet" href="../tokens.css?v=2026-12-23"><link rel="stylesheet" href="tor.css?v=2026-12-23">
+<script src="../theme.js?v=2026-12-23"></script>
+</head>
+<body>
+<main class="tor">
+  <header class="tor-header">
+    <a class="tor-back" href="template.html?contact=freddi" aria-label="Zurück zum Chat"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
+    <h1>Schaltkasten</h1>
+    <span class="tor-stars" id="stars" aria-live="polite"></span>
+    <button type="button" class="tor-help" id="help" aria-label="So geht's">?</button>
+  </header>
+
+  <section id="game">
+    <svg id="board" class="tor-board" viewBox="0 0 360 424" role="group" aria-label="Schaltplan mit 6 Schaltern, 12 Kabeln und 2 Lampen"></svg>
+    <div class="tor-panel">
+      <p class="tor-say" id="say" role="status"></p>
+      <div class="tor-actions" id="actions" hidden>
+        <button type="button" class="tor-note" id="markOk">✓ Heil</button>
+        <button type="button" class="tor-note" id="markMaybe">? Verdacht</button>
+        <button type="button" class="tor-swap" id="swap">Tauschen</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="done" class="tor-done" hidden>
+    <svg class="tor-scene" viewBox="0 0 360 220" role="img" aria-label="Das Hallentor geht auf, draußen tobt ein Schneesturm">
+      <defs><clipPath id="gate"><rect x="60" y="40" width="240" height="180"/></clipPath></defs>
+      <rect class="sc-wall" width="360" height="220"/>
+      <g clip-path="url(#gate)">
+        <rect class="sc-sky" x="60" y="40" width="240" height="180"/>
+        <path class="sc-ground" d="M60 190q60-22 120-8t120-6v44H60Z"/>
+        <g id="snow" class="sc-snow"></g>
+        <g class="sc-door sc-left"><rect x="60" y="40" width="120" height="180"/><path d="M60 100h120M60 160h120M120 40v180"/></g>
+        <g class="sc-door sc-right"><rect x="180" y="40" width="120" height="180"/><path d="M180 100h120M180 160h120M240 40v180"/></g>
+      </g>
+      <rect class="sc-frame" x="60" y="40" width="240" height="184"/>
+      <circle class="sc-lamp" cx="140" cy="20" r="9"/><circle class="sc-lamp" cx="220" cy="20" r="9"/>
+    </svg>
+    <h2 tabindex="-1" id="doneTitle">Das Tor geht auf!</h2>
+    <p>Aber draußen tobt ein Schneesturm. Von der Startbahn ist nichts zu sehen.</p>
+    <p id="reward" class="tor-reward"></p>
+    <a href="template.html?contact=freddi" class="tor-go">Zurück zu Freddi</a>
+  </section>
+</main>
+<dialog class="tor-dialog" id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">So geht's</h2>
+  <ul>
+    <li><b>Schalter antippen</b> legt ihn um. Der Strom fließt von oben über die dicken Kabel zu den Lampen.</li>
+    <li><b>Lampe an:</b> Der Strom kommt durch. <b>Lampe aus:</b> Ihr Weg ist unterbrochen. Entweder ist ein Kabel kaputt, oder die Schalter leiten den Strom an ihr vorbei.</li>
+    <li><b>Kabelnummer antippen</b>, um dir etwas zu notieren oder das Kabel zu tauschen.</li>
+  </ul>
+  <p>Genau 2 der 12 Kabel sind kaputt. Schalten kostet nichts, ein heiles Kabel tauschen kostet 1 Stern.</p>
+  <form method="dialog"><button class="tor-go">Los geht's</button></form>
+</dialog>
+<script src="../storage.js?v=2026-12-23"></script><script src="../app.js?v=2026-12-23"></script><script type="module" src="scripts/tor.js?v=2026-12-23"></script>
+</body>
+</html>

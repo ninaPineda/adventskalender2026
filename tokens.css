@@ -244,3 +244,11 @@ html[data-theme="dark"] { --saege-sky:#14253a; --saege-ground:#c3ced6; }
 html[data-theme="dark"] { --buch-tile:#33392c; --buch-tile-edge:#5a6449; --buch-letter:#f6f5ec; --buch-bought:#5d5232; --buch-open:#3f5530; --buch-open-edge:#86a964; --buch-miss:#ee7e9d; }
 /* Jahre schätzen, Tag 22: Rahmen hinter den Fotos. */
 :root { --jahre-frame:#171914; }
+/* Schaltkasten, Tag 23: Kabel, Lampen und das Hallentor im Schneesturm. */
+:root {
+  --tor-metal:#7d847a; --tor-wire:#b5562b; --tor-off:#a9aea5; --tor-power:#f2c14e; --tor-power-text:#3a2a0c;
+  --tor-ok:#d7e8c4; --tor-ok-edge:#4f7a2f; --tor-maybe:#f9d98a; --tor-maybe-edge:#a87d1f; --tor-mark-text:#2c2416;
+  --tor-dark:#4a4e48; --tor-dark-text:#e6e8e3; --tor-light:#ffd84a; --tor-light-text:#3a2a0c;
+  --tor-wall:#7a4a2a; --tor-frame:#45260f; --tor-door:#a5713f; --tor-storm:#4b5f74; --tor-snow:#ffffff;
+}
+html[data-theme="dark"] { --tor-metal:#98a18f; --tor-wire:#e58a55; --tor-off:#6d7766; --tor-ok-edge:#8fbf68; --tor-dark:#14170f; --tor-dark-text:#b8bead; --tor-storm:#2c3b4b; }

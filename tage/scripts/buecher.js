@@ -3,7 +3,7 @@
 import {
   COSTS, LETTERS, REWARD, TITLES, buyCover, buyLetter, buyWord, guess, isDone,
   isTitleOpen, isWordOpen, normalizeState,
-} from './buecher-rules.js?v=2026-12-22b';
+} from './buecher-rules.js?v=2026-12-23';
 
 const DAY = 21;
 const CHAT_VERSION = 'santa-buecher-1';
