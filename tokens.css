@@ -244,11 +244,14 @@ html[data-theme="dark"] { --saege-sky:#14253a; --saege-ground:#c3ced6; }
 html[data-theme="dark"] { --buch-tile:#33392c; --buch-tile-edge:#5a6449; --buch-letter:#f6f5ec; --buch-bought:#5d5232; --buch-open:#3f5530; --buch-open-edge:#86a964; --buch-miss:#ee7e9d; }
 /* Jahre schätzen, Tag 22: Rahmen hinter den Fotos. */
 :root { --jahre-frame:#171914; }
-/* Schaltkasten, Tag 23: Kabel, Lampen und das Hallentor im Schneesturm. */
+/* Schaltkasten, Tag 23: Metallkasten, Kabel, Hebel, Glühbirnen und das Hallentor im Schneesturm. */
 :root {
-  --tor-metal:#7d847a; --tor-wire:#b5562b; --tor-off:#a9aea5; --tor-power:#f2c14e; --tor-power-text:#3a2a0c;
-  --tor-ok:#d7e8c4; --tor-ok-edge:#4f7a2f; --tor-maybe:#f9d98a; --tor-maybe-edge:#a87d1f; --tor-mark-text:#2c2416;
-  --tor-dark:#4a4e48; --tor-dark-text:#e6e8e3; --tor-light:#ffd84a; --tor-light-text:#3a2a0c;
+  --tor-case:#7f8f88; --tor-case-light:#a9b7b0; --tor-case-dark:#4d5b55; --tor-plate:#d9d3c2; --tor-plate-dark:#bdb5a0; --tor-shadow:#00000047; --tor-shine:#ffffff8c;
+  --tor-bakelite:#4b3527; --tor-bakelite-dark:#2a1c13; --tor-brass:#d9ab4a; --tor-brass-dark:#8a6420; --tor-knob:#c23331; --tor-knob-dark:#821c1d;
+  --tor-cable-1:#3b4047; --tor-cable-2:#2f6fb3; --tor-cable-3:#e0a21b; --tor-cable-4:#3f8a4c; --tor-copper:#c96f3b; --tor-candy:#fff8f0; --tor-candy-red:#d3323a;
+  --tor-label:#fffdf5; --tor-label-ink:#2c2416; --tor-ok:#cfe8b4; --tor-ok-ink:#33601a; --tor-maybe:#ffd76b; --tor-pick:#ff7a1a;
+  --tor-glass:#8f9a98; --tor-light:#ffd84a; --tor-light-core:#fffbe0; --tor-sign:#f5c92f; --tor-steel:#cfd5d6; --tor-steel-dark:#7c8587;
+  --tor-mouse:#8d8279; --tor-mouse-ear:#e7b3aa; --tor-cheese:#f4c542;
   --tor-wall:#7a4a2a; --tor-frame:#45260f; --tor-door:#a5713f; --tor-storm:#4b5f74; --tor-snow:#ffffff;
 }
-html[data-theme="dark"] { --tor-metal:#98a18f; --tor-wire:#e58a55; --tor-off:#6d7766; --tor-ok-edge:#8fbf68; --tor-dark:#14170f; --tor-dark-text:#b8bead; --tor-storm:#2c3b4b; }
+html[data-theme="dark"] { --tor-storm:#2c3b4b; }

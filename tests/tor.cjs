@@ -22,15 +22,22 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   assert.deepEqual(r.lamps([1, 1, 1, 0, 0, 1], r.BROKEN), [true, false]);
   assert.deepEqual(r.lamps([1, 1, 1, 1, 0, 1], r.BROKEN), [true, true]);
 
-  // Tauschen und Notizen.
+  // Schneiden geht nicht zurück, danach muss ein neues Kabel rein.
   let s = r.newState();
-  const wrong = r.swap(s, 5);
+  const lit = [1, 1, 1, 0, 0, 1];
+  assert.deepEqual(r.lampsNow({ ...s, switches: lit, cut: 6 }), [false, false], 'ein durchgeschnittenes Kabel leitet nicht');
+  assert.equal(r.insert(s), null);
+  assert.equal(r.cut(s, 13), null);
+  s = r.cut(s, 5);
+  assert.equal(r.cut(s, 7), null, 'erst das neue Kabel einsetzen');
+  const wrong = r.insert(s);
   assert.equal(wrong.result, 'wrong');
-  assert.equal(r.swap(wrong.state, 5), null, 'dasselbe Kabel kostet nur einmal');
-  assert.equal(r.swap(s, 13), null);
-  s = r.swap(wrong.state, 7).state;
+  assert.equal(wrong.state.cut, null);
+  assert.equal(r.cut(wrong.state, 5), null, 'dasselbe Kabel kostet nur einmal');
+  assert.equal(r.stillBroken(wrong.state).length, 2, 'es bleiben immer genug neue Kabel');
+  s = r.insert(r.cut(wrong.state, 7)).state;
   assert.ok(!r.isDone(s));
-  s = r.swap(s, 2).state;
+  s = r.insert(r.cut(s, 2)).state;
   assert.ok(r.isDone(s));
   assert.equal(r.mark(r.newState(), 3, 'ok').marks[3], 'ok');
   assert.deepEqual(r.mark(r.mark(r.newState(), 3, 'ok'), 3, 'ok').marks, {});
@@ -39,8 +46,9 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
   // Gespeicherter Stand wird geprüft.
   assert.deepEqual(r.normalizeState(null), r.newState());
-  assert.deepEqual(r.normalizeState({ version: 1, switches: [2], fixed: [7, 7, 3], wrong: [2, 5, 99], marks: { 4: 'ok', 5: 'x' }, seen: true }),
-    { version: 1, switches: r.START, fixed: [7], wrong: [5], marks: { 4: 'ok' }, seen: true });
+  assert.deepEqual(r.normalizeState({ version: 1, switches: [2], fixed: [7, 7, 3], wrong: [2, 5, 99], marks: { 4: 'ok', 5: 'x' }, cut: 7, seen: true }),
+    { version: 1, switches: r.START, fixed: [7], wrong: [5], marks: { 4: 'ok' }, cut: null, seen: true });
+  assert.equal(r.normalizeState({ version: 1, cut: 9 }).cut, 9);
 
   const [a, b] = r.BROKEN;
   const hints = JSON.parse(read('hints.json'))[23];

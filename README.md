@@ -192,7 +192,7 @@ Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/jahre.html`.
 
 ## Tag 23: Schaltkasten am Hallentor
 
-Das Hallentor geht nicht auf, weil Mäuse zwei von zwölf Kabeln durchgebissen haben (2 und 7). Auf `tage/tor.html` legt man sechs Umschalter um, beobachtet die zwei Lampen und schließt daraus, welche Kabel kaputt sind. Dicke Kabel sind eingeschaltet; ob Strom fließt, zeigen nur die Lampen. Schalten und Notizen (heil, Verdacht) kosten nichts, ein heiles Kabel tauschen kostet 1 Stern. Beide Kabel getauscht gibt 10 Sterne.
+Das Hallentor geht nicht auf, weil Mäuse zwei von zwölf Kabeln durchgebissen haben (2 und 7). Auf `tage/tor.html` legt man sechs Umschalter um, beobachtet die zwei Lampen und schließt daraus, welche Kabel kaputt sind. Kräftige Kabel sind eingeschaltet, blasse nicht; ob Strom fließt, zeigen nur die Lampen. Getauscht wird mit Schere und zwei neuen Kabeln: abschneiden (mit Rückfrage, nicht rückgängig zu machen), dann ein neues einsetzen. Schalten und Notizen (heil, verdächtig) kosten nichts. War das Kabel heil, kostet der Ersatz 1 Stern (`WRONG_COST`), es bleiben also immer genug neue Kabel. Beide kaputten Kabel getauscht gibt 10 Sterne.
 
 - `tage/scripts/tor-rules.js`: Schaltplan, kaputte Kabel (`BROKEN`), Anfangsstellung und Spielstand (`advent_state.tor`). Wer die Kabel ändert, passt auch Hinweise, `solutions.json` und den Schlusstext in `tor.js` an. Nicht jedes Paar ist eindeutig (z. B. 1+3 und 5+7 sehen gleich aus), das prüft der Test.
 - `tage/tor.html`, `tage/tor.css`, `tage/scripts/tor.js`: Seite, Bedienung (auch mit Tastatur) und Schlussbild.

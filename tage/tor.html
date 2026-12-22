@@ -17,13 +17,17 @@
   </header>
 
   <section id="game">
-    <svg id="board" class="tor-board" viewBox="0 0 360 424" role="group" aria-label="Schaltplan mit 6 Schaltern, 12 Kabeln und 2 Lampen"></svg>
+    <svg id="board" class="tor-board" viewBox="0 0 360 466" role="group" aria-label="Schaltkasten mit 6 Schaltern, 12 Kabeln und 2 Lampen"></svg>
     <div class="tor-panel">
       <p class="tor-say" id="say" role="status"></p>
-      <div class="tor-actions" id="actions" hidden>
-        <button type="button" class="tor-note" id="markOk">✓ Heil</button>
-        <button type="button" class="tor-note" id="markMaybe">? Verdacht</button>
-        <button type="button" class="tor-swap" id="swap">Tauschen</button>
+      <div class="tor-tools" id="tools">
+        <button type="button" class="tor-tool" id="scissors"><svg viewBox="0 0 64 40" aria-hidden="true"><use href="#scissorsArt"/></svg><span id="scissorsText">Kabel abschneiden</span></button>
+        <button type="button" class="tor-tool" id="spares"><span class="tor-coils" id="coils"></span><span id="sparesText"></span></button>
+      </div>
+      <div class="tor-tools tor-three" id="actions" hidden>
+        <button type="button" class="tor-tool" id="markOk"><b aria-hidden="true">✓</b><span>Ist heil</span></button>
+        <button type="button" class="tor-tool" id="markMaybe"><b aria-hidden="true">?</b><span>Verdächtig</span></button>
+        <button type="button" class="tor-tool" id="cutThis"><svg viewBox="0 0 64 40" aria-hidden="true"><use href="#scissorsArt"/></svg><span>Abschneiden</span></button>
       </div>
     </div>
   </section>
@@ -48,15 +52,29 @@
     <a href="template.html?contact=freddi" class="tor-go">Zurück zu Freddi</a>
   </section>
 </main>
+<svg width="0" height="0" class="tor-art" aria-hidden="true"><defs>
+  <g id="scissorsArt">
+    <path class="a-blade" d="M27 17 60 6q3 0 1 3L31 23Z"/><path class="a-blade" d="M27 23 60 34q3 0 1-3L31 17Z"/>
+    <circle class="a-handle" cx="14" cy="10" r="7"/><circle class="a-handle" cx="14" cy="30" r="7"/><path class="a-handle" d="m20 14 9 5M20 26l9-5"/><circle class="a-pin" cx="33" cy="20" r="2.2"/>
+  </g>
+  <g id="coilArt"><g class="a-coil"><ellipse cx="25" cy="20" rx="16" ry="12"/><ellipse cx="28" cy="20" rx="16" ry="12"/><path d="M44 20q2 12 12 11"/></g><g class="a-stripe"><ellipse cx="25" cy="20" rx="16" ry="12"/><ellipse cx="28" cy="20" rx="16" ry="12"/><path d="M44 20q2 12 12 11"/></g><path class="a-tip" d="m55 31 6-1"/></g>
+</defs></svg>
 <dialog class="tor-dialog" id="helpDialog" aria-labelledby="helpTitle">
   <h2 id="helpTitle">So geht's</h2>
-  <ul>
-    <li><b>Schalter antippen</b> legt ihn um. Der Strom fließt von oben über die dicken Kabel zu den Lampen.</li>
-    <li><b>Lampe an:</b> Der Strom kommt durch. <b>Lampe aus:</b> Ihr Weg ist unterbrochen. Entweder ist ein Kabel kaputt, oder die Schalter leiten den Strom an ihr vorbei.</li>
-    <li><b>Kabelnummer antippen</b>, um dir etwas zu notieren oder das Kabel zu tauschen.</li>
-  </ul>
-  <p>Genau 2 der 12 Kabel sind kaputt. Schalten kostet nichts, ein heiles Kabel tauschen kostet 1 Stern.</p>
+  <ol class="tor-steps">
+    <li><svg viewBox="0 0 64 40" aria-hidden="true"><rect class="p-bakelite" x="8" y="3" width="48" height="34" rx="6"/><path class="p-lever" d="M32 10 44 28"/><circle class="p-knob" cx="44" cy="28" r="6"/></svg><span><b>Testen:</b> Leg Schalter um. Brennt die Lampe, kommt der Strom bis zu ihr durch.</span></li>
+    <li><svg viewBox="0 0 64 40" aria-hidden="true"><use href="#scissorsArt"/></svg><span><b>Abschneiden:</b> Nimm die Schere und tippe ein kaputtes Kabel an. Ab ist ab!</span></li>
+    <li><svg viewBox="0 0 64 40" aria-hidden="true"><use href="#coilArt"/></svg><span><b>Ersetzen:</b> Setz ein neues Kabel ein. Du hast genau 2, für die 2 kaputten.</span></li>
+  </ol>
+  <p>Tipp: Tippst du ein Kabel ohne Schere an, kannst du dir merken, ob es heil oder verdächtig ist.</p>
   <form method="dialog"><button class="tor-go">Los geht's</button></form>
+</dialog>
+<dialog class="tor-dialog tor-confirm" id="cutDialog" aria-labelledby="cutTitle">
+  <svg viewBox="0 0 64 40" aria-hidden="true"><use href="#scissorsArt"/></svg>
+  <h2 id="cutTitle"></h2>
+  <p id="cutText"></p>
+  <button type="button" class="tor-go tor-snip" id="cutYes">Schnipp, ab damit!</button>
+  <button type="button" class="tor-cancel" id="cutNo">Lieber nochmal testen</button>
 </dialog>
 <script src="../storage.js?v=2026-12-23"></script><script src="../app.js?v=2026-12-23"></script><script type="module" src="scripts/tor.js?v=2026-12-23"></script>
 </body>

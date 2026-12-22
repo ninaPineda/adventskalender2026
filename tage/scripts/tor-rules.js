@@ -18,7 +18,7 @@ export const CABLES = [
 // Anfangsstellung: Beide Lampen sind dunkel.
 export const START = [1, 0, 1, 0, 0, 1];
 
-export const newState = () => ({ version: 1, switches: [...START], marks: {}, fixed: [], wrong: [], seen: false });
+export const newState = () => ({ version: 1, switches: [...START], marks: {}, cut: null, fixed: [], wrong: [], seen: false });
 
 export function normalizeState(saved) {
   const clean = newState();
@@ -28,6 +28,8 @@ export function normalizeState(saved) {
   clean.fixed = ids(saved.fixed, id => BROKEN.includes(id));
   clean.wrong = ids(saved.wrong, id => CABLES.some(c => c.id === id) && !BROKEN.includes(id));
   for (const { id } of CABLES) if (['ok', 'maybe'].includes(saved.marks?.[id])) clean.marks[id] = saved.marks[id];
+  // Ein durchgeschnittenes Kabel bleibt durchgeschnitten, auch nach dem Neuladen.
+  if (CABLES.some(c => c.id === saved.cut) && !isKnown(clean, saved.cut)) clean.cut = saved.cut;
   clean.seen = saved.seen === true;
   return clean;
 }
@@ -46,7 +48,7 @@ export function lamps(switches, broken) {
   return [4, 5].map(sw => carries(sw, rail => middle[rail]));
 }
 export const stillBroken = state => BROKEN.filter(id => !state.fixed.includes(id));
-export const lampsNow = state => lamps(state.switches, stillBroken(state));
+export const lampsNow = state => lamps(state.switches, [...stillBroken(state), state.cut]);
 export const isDone = state => stillBroken(state).length === 0;
 export const isKnown = (state, id) => state.fixed.includes(id) || state.wrong.includes(id);
 
@@ -59,9 +61,13 @@ export function mark(state, id, kind) {
   return { ...state, marks };
 }
 
-// Kabel tauschen: 'fixed' (war kaputt), 'wrong' (war heil) oder null (schon geprüft).
-export function swap(state, id) {
-  if (!CABLES.some(c => c.id === id) || isKnown(state, id)) return null;
+// Erst durchschneiden (geht nicht zurück), dann das neue Kabel einsetzen.
+export const canCut = (state, id) => !state.cut && CABLES.some(c => c.id === id) && !isKnown(state, id);
+export const cut = (state, id) => (canCut(state, id) ? { ...state, cut: id } : null);
+// 'fixed' (war kaputt), 'wrong' (war heil) oder null (nichts durchgeschnitten).
+export function insert(state) {
+  const id = state.cut;
+  if (!id) return null;
   const result = BROKEN.includes(id) ? 'fixed' : 'wrong';
-  return { result, state: { ...state, [result]: [...state[result], id] } };
+  return { id, result, state: { ...state, cut: null, [result]: [...state[result], id] } };
 }

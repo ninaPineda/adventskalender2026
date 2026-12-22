@@ -16,49 +16,77 @@ button { cursor:pointer;touch-action:manipulation; }
 .tor-stars { font-weight:var(--weight-bold);white-space:nowrap; }
 .tor-help { width:2.4rem;height:2.4rem;padding:0;border:var(--border-width) solid var(--border);border-radius:50%;background:none;font-weight:var(--weight-bold);color:var(--muted); }
 
-/* Schaltplan */
-.tor-board { display:block;width:min(100%,30rem);height:auto;margin:var(--space-sm) auto 0;user-select:none;-webkit-user-select:none; }
+/* Schaltkasten */
+.tor-board { display:block;width:min(100%,30rem);height:auto;margin:0 auto;user-select:none;-webkit-user-select:none; }
 .tor-board text { font-family:var(--font-family);font-weight:var(--weight-bold);text-anchor:middle;dominant-baseline:central;pointer-events:none; }
-.t-rail { stroke:var(--tor-metal);stroke-width:7;stroke-linecap:round; }
-.t-link { stroke:var(--tor-metal);stroke-width:4;fill:none; }
-.t-power { fill:var(--tor-power); } .t-power-text { fill:var(--tor-power-text);font-size:14px; }
-.t-switch,.t-cable { cursor:pointer;outline:none; }
-.t-switch rect { fill:var(--surface);stroke:var(--tor-metal);stroke-width:2; }
-.t-switch circle { fill:var(--tor-metal); }
-.t-lever { stroke:var(--primary);stroke-width:6;stroke-linecap:round; }
-.t-hit { stroke:transparent;stroke-width:24;fill:none; }
-.t-halo { stroke:var(--canvas);stroke-width:9;fill:none; }
-.t-wire { stroke:var(--tor-off);stroke-width:2;stroke-dasharray:4 4;fill:none; }
-.t-cable.on .t-wire { stroke:var(--tor-wire);stroke-width:5;stroke-dasharray:none; }
-.t-badge { fill:var(--surface);stroke:var(--tor-metal);stroke-width:2; }
-.t-number { fill:var(--text);font-size:14px; }
-.t-cable.ok .t-badge { fill:var(--tor-ok);stroke:var(--tor-ok-edge); }
-.t-cable.maybe .t-badge { fill:var(--tor-maybe);stroke:var(--tor-maybe-edge); }
-.t-cable.fixed .t-badge { fill:var(--tor-ok-edge);stroke:var(--tor-ok-edge); } .t-cable.fixed .t-number { fill:var(--surface); }
-.t-cable.ok .t-number,.t-cable.maybe .t-number { fill:var(--tor-mark-text); }
-.t-sign { font-size:13px;fill:var(--text); }
-.t-cable.selected .t-badge { stroke:var(--primary);stroke-width:4; }
-.t-switch:focus-visible rect,.t-cable:focus-visible .t-badge { stroke:var(--berry);stroke-width:4; }
-.t-bulb { fill:var(--tor-dark);stroke:var(--tor-metal);stroke-width:3; }
-.t-lamp.lit .t-bulb { fill:var(--tor-light); }
-.t-glow { fill:var(--tor-light);opacity:0; } .t-lamp.lit .t-glow { opacity:.4; }
-.t-lamp text { fill:var(--tor-dark-text);font-size:12px; } .t-lamp.lit text { fill:var(--tor-light-text); }
+.c-light { stop-color:var(--tor-case-light); } .c-mid { stop-color:var(--tor-case); } .c-dark { stop-color:var(--tor-case-dark); }
+.c-plate { stop-color:var(--tor-plate); } .c-plate-dark { stop-color:var(--tor-plate-dark); }
+.c-bake { stop-color:var(--tor-bakelite); } .c-bake-dark { stop-color:var(--tor-bakelite-dark); }
+.c-core { stop-color:var(--tor-light-core); } .c-lit { stop-color:var(--tor-light); } .c-gone { stop-color:var(--tor-light);stop-opacity:0; }
+.p-case-edge { fill:none;stroke:var(--tor-case-dark);stroke-width:2; }
+.p-screw { fill:var(--tor-steel);stroke:var(--tor-steel-dark);stroke-width:1; } .p-slot { stroke:var(--tor-steel-dark);stroke-width:1.5; }
+.p-shadow { fill:var(--tor-shadow); }
+.p-sign { fill:var(--tor-sign);stroke:var(--tor-label-ink);stroke-width:1.5; } .p-sign-text { fill:var(--tor-label-ink);font-size:13px; }
+.p-brass { fill:var(--tor-brass);stroke:var(--tor-brass-dark);stroke-width:1; } .p-link { stroke:var(--tor-brass-dark);stroke-width:6;fill:none; } .p-link-in { stroke:var(--tor-brass);stroke-width:3.5;fill:none; }
+.p-bakelite { fill:var(--tor-bakelite); }
+.p-lever { stroke:var(--tor-brass);stroke-width:7;stroke-linecap:round; } .p-lever-edge { stroke:var(--tor-brass-dark);stroke-width:9;stroke-linecap:round; }
+.p-knob { fill:var(--tor-knob);stroke:var(--tor-knob-dark);stroke-width:1.5; } .p-gleam { fill:var(--tor-shine); }
 
-/* Meldung und Knöpfe, bleiben unten sichtbar */
-.tor-panel { position:sticky;bottom:0;padding:var(--space-sm) var(--space-md) max(var(--space-md),env(safe-area-inset-bottom));background:var(--canvas); }
+/* Kabel: Schatten, Gummimantel, Glanzlicht */
+.t-switch,.t-cable { cursor:pointer;outline:none; }
+.t-cable path { fill:none; }
+.w-shadow { stroke:var(--tor-shadow);stroke-width:9; } .w-edge { stroke:var(--tor-label-ink);stroke-width:10.5; } .w-coat { stroke-width:8.5; } .w-shine { stroke:var(--tor-shine);stroke-width:2; }
+.w-hit { stroke:transparent;stroke-width:26; } .w-copper { stroke:var(--tor-copper);stroke-width:4.5; }
+.w1 .w-coat { stroke:var(--tor-cable-1); } .w2 .w-coat { stroke:var(--tor-cable-2); } .w3 .w-coat { stroke:var(--tor-cable-3); } .w4 .w-coat { stroke:var(--tor-cable-4); }
+.new .w-coat { stroke:var(--tor-candy); } .w-stripe { stroke:var(--tor-candy-red);stroke-width:8.5; }
+.t-cable.idle .w-wire { opacity:.3; }
+.t-cable.pick .w-edge { stroke:var(--tor-pick);stroke-width:14;animation:tor-blink 1.2s ease-in-out infinite; }
+.t-cable.pick .w-wire { opacity:.85; } .t-cable.chosen .w-edge { stroke:var(--tor-pick);stroke-width:14; } .t-cable.chosen .w-wire { opacity:1; }
+.fresh .w-wire { animation:tor-plug .5s ease-out; }
+@keyframes tor-blink { 50% { stroke-opacity:.35; } }
+@keyframes tor-plug { from { opacity:0;transform:translateY(-14px); } }
+.t-tag rect { fill:var(--tor-label);stroke:var(--tor-label-ink);stroke-width:1; } .t-tag text { fill:var(--tor-label-ink);font-size:14px; }
+.t-tag.ok rect { fill:var(--tor-ok); } .t-tag.ok text { fill:var(--tor-ok-ink); } .t-tag.maybe rect { fill:var(--tor-maybe); }
+.t-tag.chosen rect { stroke:var(--tor-pick);stroke-width:3; }
+.t-switch:focus-visible .p-frame,.t-tag:focus-visible rect { stroke:var(--tor-pick);stroke-width:3; }
+.t-snip { transform-box:fill-box;transform-origin:center;animation:tor-snip .5s ease-out; }
+@keyframes tor-snip { 0% { transform:translateX(26px); } 60% { transform:translateX(-4px); } }
+
+/* Glühbirnen */
+.t-glass { fill:var(--tor-glass);fill-opacity:.55;stroke:var(--tor-steel-dark);stroke-width:1.5; } .t-filament { fill:none;stroke:var(--tor-bakelite-dark);stroke-width:1.5; }
+.lit .t-glass { fill:var(--tor-light);fill-opacity:1;stroke:var(--tor-brass-dark); } .lit .t-filament { stroke:var(--tor-light-core);stroke-width:3; }
+.t-glow { fill:url(#glow);opacity:0; } .lit .t-glow { opacity:1; }
+.t-lamp-text { fill:var(--tor-label-ink);font-size:13px; }
+
+/* Maus */
+.m-fur { fill:var(--tor-mouse); } .m-ear { fill:var(--tor-mouse-ear); } .m-eye { fill:var(--tor-label-ink); } .m-tail { fill:none;stroke:var(--tor-mouse-ear);stroke-width:2.5;stroke-linecap:round; } .m-cheese { fill:var(--tor-cheese); }
+
+/* Werkzeug: bleibt unten sichtbar */
+.tor-art { position:absolute; }
+.a-blade { fill:var(--tor-steel);stroke:var(--tor-steel-dark);stroke-width:1.2; } .a-handle { fill:none;stroke:var(--tor-knob);stroke-width:4.5;stroke-linecap:round; } .a-pin { fill:var(--tor-steel-dark); }
+.a-coil { fill:none;stroke:var(--tor-candy-red);stroke-width:5; } .a-stripe { fill:none;stroke:var(--tor-candy);stroke-width:5;stroke-dasharray:4 4; } .a-tip { stroke:var(--tor-copper);stroke-width:3.5; }
+.tor-panel { position:sticky;bottom:0;padding:var(--space-xs) var(--space-md) max(var(--space-sm),env(safe-area-inset-bottom));background:var(--canvas); }
 .tor-say { display:grid;place-items:center;min-height:2.6em;margin:0;font-size:var(--text-sm);line-height:1.3;text-align:center; }
-.tor-actions { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm);margin-top:var(--space-xs); }
-.tor-actions button { min-height:var(--control-height);padding:0 var(--space-xs);border-radius:var(--radius-pill);font-weight:var(--weight-bold); }
-.tor-note { border:var(--border-width) solid var(--border);background:var(--surface); }
-.tor-note[aria-pressed="true"] { border-color:var(--primary);background:var(--selected); }
-.tor-swap { border:0;background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow-button); }
+.tor-tools { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm); } .tor-three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.tor-tool { display:grid;grid-template-rows:2.1rem auto;place-items:center;padding:var(--space-xs);border:var(--border-width) solid var(--border);border-radius:var(--radius-sm);background:var(--surface);font-size:var(--text-sm);font-weight:var(--weight-bold);line-height:1.2; }
+.tor-tool svg { width:3.4rem;height:2.1rem; } .tor-tool b { font-size:1.6rem;line-height:1; }
+.tor-tool:disabled { opacity:.45; }
+.tor-tool[aria-pressed="true"] { border-color:var(--tor-pick);background:var(--selected); }
+.tor-tool.wanted { border-color:var(--tor-pick);animation:tor-wanted 1.1s ease-in-out infinite; }
+@keyframes tor-wanted { 50% { transform:scale(1.04); } }
+.tor-coils { display:flex; }
 
 .tor-dialog { width:min(24rem,92vw);padding:var(--space-lg);border:0;border-radius:var(--radius-card);background:var(--surface);color:var(--text); }
 .tor-dialog::backdrop { background:var(--overlay); }
 .tor-dialog h2 { margin:0;font-size:var(--text-xl); }
-.tor-dialog ul { display:grid;gap:var(--space-sm);margin:var(--space-sm) 0;padding-left:1.2rem;line-height:1.3; }
+.tor-steps { display:grid;gap:var(--space-sm);margin:var(--space-md) 0;padding:0;list-style:none;line-height:1.3; }
+.tor-steps li { display:grid;grid-template-columns:4rem minmax(0,1fr);gap:var(--space-md);align-items:center; }
+.tor-steps svg { width:4rem;height:auto; }
 .tor-dialog p { margin:0 0 var(--space-lg);line-height:1.3; }
 .tor-go { display:block;width:100%;padding:var(--space-md);border:0;border-radius:var(--radius-pill);background:var(--primary);color:var(--on-primary);box-shadow:var(--shadow-button);font-size:var(--text-lg);font-weight:var(--weight-bold);text-align:center;text-decoration:none; }
+
+.tor-confirm { text-align:center; } .tor-confirm > svg { width:6rem;height:auto; } .tor-confirm p { margin:var(--space-sm) 0 var(--space-lg); }
+.tor-cancel { width:100%;margin-top:var(--space-md);padding:var(--space-sm);border:0;background:none;font-weight:var(--weight-bold);text-decoration:underline; }
 
 /* Schluss: Das Tor geht auf */
 .tor-done { padding:var(--space-lg);text-align:center; }
@@ -76,4 +104,4 @@ button { cursor:pointer;touch-action:manipulation; }
 @keyframes tor-left { from { transform:none; } }
 @keyframes tor-right { from { transform:none; } }
 @keyframes tor-snow { from { transform:translate(140px,-70px); } to { transform:translate(-260px,130px); } }
-@media (prefers-reduced-motion:reduce) { .sc-snow line,.sc-left,.sc-right { animation:none; } }
+@media (prefers-reduced-motion:reduce) { .sc-snow line,.sc-left,.sc-right { animation:none; } .t-cable.pick .w-edge,.fresh .w-wire,.t-snip,.tor-tool.wanted { animation:none; } }
