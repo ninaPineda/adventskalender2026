@@ -2,7 +2,7 @@
 import {
   FIRST_YEAR, FULL_POINTS, LAST_YEAR, PHOTOS, START_YEAR,
   clampYear, isDone, localPhoto, normalizeState, photoPage, pointsFor, remotePhoto, starsFor, totalPoints,
-} from './jahre-rules.js?v=2026-12-23';
+} from './jahre-rules.js?v=2026-12-24';
 
 const DAY = 22;
 const CHAT_VERSION = 'rudolf-jahre-1';

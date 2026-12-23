@@ -2,7 +2,7 @@
 import {
   DAY, AIRPORTS, BAGS, EXTRAS, FARES, FLIGHTS, LETTERS, ROW_COUNT, SOLUTION, TICKET, WING_ROWS, WRONG_BOOKING_COST,
   bagPrice, checkBooking, choiceKey, extraPrice, findFare, missingParts, normalizeState, priceLines, seatInfo, seatPrice, totalPrice,
-} from './flug-rules.js?v=2026-12-23';
+} from './flug-rules.js?v=2026-12-24';
 
 const $ = selector => document.querySelector(selector);
 const euro = amount => `${amount} €`;

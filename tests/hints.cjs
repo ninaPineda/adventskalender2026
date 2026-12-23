@@ -1,4 +1,4 @@
-// Jeder Tag hat genau drei Hinweise, nur Tag 13, 17 und 22 haben absichtlich keine. Fertige Tage haben eigene Hinweise
+// Jeder Tag hat genau drei Hinweise, nur Tag 13, 17, 22 und 24 haben absichtlich keine. Fertige Tage haben eigene Hinweise
 // (keine Platzhalter, keine kopierten Texte). Die Tagestexte nennen die
 // richtigen Preise 1, 3 und 5 Sterne.
 const assert = require('node:assert/strict');
@@ -9,7 +9,7 @@ const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const hints = JSON.parse(read('hints.json'));
 const days = Array.from({ length: 24 }, (_, i) => String(i + 1));
 assert.deepEqual(Object.keys(hints).sort((a, b) => a - b), days, 'hints.json braucht genau die Tage 1 bis 24');
-const WITHOUT_HINTS = ['13', '17', '22'];
+const WITHOUT_HINTS = ['13', '17', '22', '24'];
 for (const day of days) {
   assert.equal(hints[day].length, WITHOUT_HINTS.includes(day) ? 0 : 3, `Tag ${day} hat die falsche Anzahl Hinweise`);
   if (WITHOUT_HINTS.includes(day)) assert.match(read(`tage/content/${day}.html`), /data-no-hints="[^"]+"/, `Tag ${day} muss sagen, dass es keine Hinweise gibt`);
@@ -32,4 +32,4 @@ for (const day of days) {
   const html = read(`tage/content/${day}.html`);
   assert.ok(!/kostet (5|fünf) Sterne/.test(html), `Tag ${day} nennt noch den alten Preis`);
 }
-console.log('OK: three hints per day, none on days 13, 17 and 22, no placeholder hints on finished days, prices 1, 3 and 5 stars.');
+console.log('OK: three hints per day, none on days 13, 17, 22 and 24, no placeholder hints on finished days, prices 1, 3 and 5 stars.');

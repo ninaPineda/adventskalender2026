@@ -24,7 +24,7 @@ vm.runInContext('renderChatInbox()', context);
 assert.ok(list.innerHTML.includes('contact=santa'));
 assert.ok(list.innerHTML.includes('contact=rudolf'));
 assert.equal((list.innerHTML.match(/unread-badge/g)||[]).length,4);
-assert.equal(String(vm.runInContext('daysForChat("santa")', context)), '1,2,3,5,6,7,8,9,10,11,12,13,15,17,21,24');
+assert.equal(String(vm.runInContext('daysForChat("santa")', context)), '1,2,3,5,6,7,8,9,10,11,12,13,15,17,21');
 assert.equal((list.innerHTML.match(/class="inbox-avatar"/g)||[]).length, 4);
 assert.ok(list.innerHTML.includes('assets/avatars/rudolf.png'));
 assert.ok(list.innerHTML.includes('tage/ProfilePic.jpeg'));
@@ -32,7 +32,7 @@ assert.ok(list.innerHTML.includes('assets/avatars/freddi.svg'));
 assert.ok(list.innerHTML.includes('contact=freddi&amp;tag=13'));
 assert.equal(String(vm.runInContext('[chatStorageKey(13,"santa"), chatStorageKey(13,"freddi"), chatStorageKey(12,"santa"), chatStorageKey(6,"nikolaus")]', context)), '13_santa,13,12,6');
 assert.ok(list.innerHTML.includes('class="test-panel"'));
-assert.ok(list.innerHTML.includes('contact=santa&amp;tag=12'), 'test mode can open placeholder days');
+assert.ok(list.innerHTML.includes('contact=santa&amp;tag=12'));
 assert.ok(list.innerHTML.includes('contact=rudolf&amp;tag=4'));
 console.log('OK: test mode lists all four contacts, unread missions and a link for every day.');
 

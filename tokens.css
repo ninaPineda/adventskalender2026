@@ -255,3 +255,11 @@ html[data-theme="dark"] { --buch-tile:#33392c; --buch-tile-edge:#5a6449; --buch-
   --tor-wall:#7a4a2a; --tor-frame:#45260f; --tor-door:#a5713f; --tor-storm:#4b5f74; --tor-snow:#ffffff;
 }
 html[data-theme="dark"] { --tor-storm:#2c3b4b; }
+/* Lichter für Rudolf, Tag 24: Startbahn im Sturm, Figuren, Gespann und Häuser. Es ist immer Nacht. */
+:root {
+  --li-sky-top:#14213a; --li-sky-low:#3f5874; --li-hill:#5c748e; --li-tree:#22394a; --li-snow-far:#8ea4bb; --li-snow-near:#dfe8f1; --li-runway:#b4c4d4; --li-fog:#a9bccd;
+  --li-white:#ffffff; --li-ink:#2c2416; --li-shade:#0000002e; --li-flame:#ffd36b; --li-core:#fff6d2; --li-glow:#ffac33; --li-metal:#b98a35; --li-glass:#46586b;
+  --li-red:#b9252f; --li-red-dark:#7a1620; --li-green:#3c6b45; --li-blue:#34608f; --li-brown:#7d5233; --li-plum:#7a4270; --li-fur:#f7f3ea; --li-boot:#33261c;
+  --li-deer:#8c5f3c; --li-deer-dark:#5f3e26; --li-deer-light:#c39b73; --li-antler:#d9bf94; --li-nose:#ff3b30; --li-sack:#a5834f; --li-mouse:#978b82; --li-mouse-ear:#e7b3aa;
+  --li-wall:#6b4a3a; --li-roof:#3b2a2a; --li-paper:#fff8df;
+}

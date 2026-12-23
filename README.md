@@ -30,10 +30,12 @@ Das funktioniert lokal und auf der veröffentlichten Seite gleich.
 | --- | --- |
 | Texte, Fotos und Rätsel eines Tages | `tage/content/1.html` bis `24.html` |
 | Akzeptierte Antworten | `solutions.json` |
-| Drei Hinweise je Tag (Tag 13, 17 und 22 haben absichtlich keine) | `hints.json` |
+| Drei Hinweise je Tag (Tag 13, 17, 22 und 24 haben absichtlich keine) | `hints.json` |
 | Sterne nach Zeit an Tag 14 (3:30 Minuten = 5 Sterne) | `starsForTime` in `tage/scripts/stall-rules.js` |
 | Tempo, Trefferfenster und Sterne der Teddy-Linie an Tag 17 | `tage/scripts/werkstatt-rules.js` |
 | Fotos, Texte und Punkte an Tag 22 | `tage/scripts/jahre-rules.js` |
+| Fragen und Startkommando an Tag 24 | `tage/scripts/lichter-rules.js` |
+| Persönlicher Gruß am Schluss von Tag 24 | `GREETING` in `tage/scripts/lichter.js` |
 | Preise der Hinweise (1, 3 und 5 Sterne) | `HINT_COSTS` in `tage/gamey.js` |
 | Eigenes Verhalten eines Rätsels | `tage/scripts/<Tag>.js` |
 | Chat, Nachrichten, Hinweise und Bildergalerie | `tage/gamey.js` |
@@ -199,3 +201,18 @@ Das Hallentor geht nicht auf, weil Mäuse zwei von zwölf Kabeln durchgebissen h
 - `tests/tor.cjs`: eindeutige Lösung, Kosten, Spielstand, Chat und Hinweise.
 
 Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/tor.html`.
+
+## Tag 24: Lichter für Rudolf
+
+Im Schneesturm sieht Rudolf die Startbahn nicht. Auf `tage/lichter.html` stehen neun Bekannte mit Laternen (Jule, Pepe, Nikolaus, Birka, Mira, Freddi, Weihnachtsmann, Knut und die Maus vom Schaltkasten). Jeder stellt eine Frage zum Jahr 2026 mit vier Antworten. Richtig: Die Laterne geht an, zeigt einen Buchstaben, und der Sturm lässt nach. Die neun Buchstaben ergeben das Startkommando START FREI. Danach kommen der Flug, der Brief vom Weihnachtsmann und die Siegerehrung.
+
+- Sterne (`starsFor` in `tage/scripts/lichter-rules.js`): 1 je Laterne, die beim ersten Versuch angeht, und 1 für den Start, zusammen höchstens 10. Man darf weiterraten, bis die Laterne angeht. Falsche Startkommandos kosten nichts.
+- Persönlicher Gruß: Text bei `GREETING` in `tage/scripts/lichter.js` eintragen, dann steht er unter dem Brief. Leer wird nichts angezeigt.
+- Siegerehrung (`podium`): die ersten drei der Bestenliste. Solange von ihnen noch jemand Tag 24 offen hat, steht dort „So steht es gerade“.
+- `tage/scripts/lichter-bild.js`: Startbahn, Figuren und Flug. Farben `--li-…` in `tokens.css`.
+- Hinweise gibt es keine (`data-no-hints` in `tage/content/24.html`). Stand in `advent_state.lichter`.
+- `tests/lichter.cjs`: Buchstaben, Sterne, Spielstand, Siegerehrung, Seite und Chat.
+
+Quellen der Antworten (nachgeschlagen am 23.12.2026): [WM-Finale](https://www.sport1.de/news/fussball/wm/2026/07/spanien-triumphiert-messi-trauert), [ESC](https://www.srf.ch/sendungen/eurovision-song-contest/esc-finale-in-wien-bulgarien-gewinnt-den-eurovision-song-contest-2026), [Artemis 2](https://www.livescience.com/space/space-exploration/im-at-a-loss-for-words-artemis-ii-mission-comes-home-to-joy-and-cheers-after-historic-10-day-mission), [Sonnenfinsternis](https://www.zdfheute.de/panorama/sonnenfinsternis-dunkelheit-himmelsspektakel-sonne-mond-erde-100.html), [Jugendwort](https://www.berliner-zeitung.de/article/ragebait-ist-jugendwort-des-jahres-10479227), [Wort des Jahres](https://www.zdfheute.de/politik/deutschland/anpassungskrise-wort-des-jahres-2026-100.html), [Olympia](https://www.srf.ch/sport/milano-cortina-2026/blick-auf-den-medaillenspiegel-nicht-nur-bei-der-schweiz-regnete-es-edelmetall), [Schranke und kuriose Meldungen](https://www.infranken.de/ueberregional/newsticker-national/panorama/darueber-schmunzelte-deutschland-2026-art-6420003).
+
+Direkte lokale Vorschau: `http://127.0.0.1:8000/tage/lichter.html`.

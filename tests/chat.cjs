@@ -7,10 +7,9 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const solutions = JSON.parse(read('solutions.json'));
 const hintsData = JSON.parse(read('hints.json'));
 for (let day = 1; day <= 24; day++) {
-  assert.equal(hintsData[day].length, [13, 17, 22].includes(day) ? 0 : 3);
-  if (day === 2 || day > 23) {
+  assert.equal(hintsData[day].length, [13, 17, 22, 24].includes(day) ? 0 : 3);
+  if (day === 2) {
     assert.deepEqual(solutions[day], [['Lösung']]);
-    if (day !== 2) assert.ok(read(`tage/content/${day}.html`).includes('data-placeholder="true"'));
   }
 }
 assert.equal(new Set([2, ...Array.from({length:21},(_,i)=>i+4)].map(day=>read(`tage/content/${day}.html`))).size,22);

@@ -1,6 +1,6 @@
 // Tag 23: Das Hallentor. Repariert wird am Schaltkasten (tor.html),
 // dort wird der Tag auch gewertet.
-import { normalizeState } from './tor-rules.js?v=2026-12-23';
+import { normalizeState } from './tor-rules.js?v=2026-12-24';
 
 export function setupDay({ appendBubble, readState }) {
   return { handleAnswer() {

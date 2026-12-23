@@ -2,7 +2,7 @@
 // Ablauf: testen → Schere nehmen → Kabel antippen → bestätigen → neues Kabel einsetzen.
 import {
   CABLES, REWARD, SWITCHES, WRONG_COST, canCut, cut, flip, insert, isDone, isKnown, lampsNow, mark, normalizeState, stillBroken,
-} from './tor-rules.js?v=2026-12-23';
+} from './tor-rules.js?v=2026-12-24';
 
 const DAY = 23;
 const CHAT_VERSION = 'freddi-tor-1';

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lichter für Rudolf · Tag 24</title>
+<link rel="stylesheet" href="../tokens.css?v=2026-12-24"><link rel="stylesheet" href="lichter.css?v=2026-12-24">
+<script src="../theme.js?v=2026-12-24"></script>
+</head>
+<body>
+<main class="li">
+  <header class="li-header">
+    <a class="li-back" href="template.html?contact=rudolf" aria-label="Zurück zum Chat"><svg class="paper-icon" viewBox="0 0 64 48" aria-hidden="true"><path class="paper-cut" d="m2 26 31-24 3 12 25-1-2 28-25-4-3 10Z"/><path class="icon-sage" d="m7 26 22-17 2 11 24-2-1 17-25-4-2 9Z"/><path class="icon-green" d="m16 25 13-5v5l22-2v5l-23 1v4Z"/></svg></a>
+    <h1>Lichter für Rudolf</h1>
+    <span class="li-count" id="count"></span>
+  </header>
+
+  <section id="game">
+    <svg id="scene" class="li-scene" viewBox="0 0 360 300" role="group" aria-label="Startbahn im Schneesturm mit neun Laternen"></svg>
+    <div class="li-panel" id="quiz">
+      <h2 class="li-who" id="who"></h2>
+      <p class="li-question" id="question"></p>
+      <div class="li-options" id="options"></div>
+      <p class="li-say" id="say" role="status"></p>
+      <button type="button" class="li-go" id="next" hidden></button>
+    </div>
+    <div class="li-panel" id="word" hidden>
+      <h2 class="li-who" tabindex="-1" id="wordTitle">Alle Lichter sind an!</h2>
+      <p class="li-question">Wie heißt das Startkommando? Zwei Wörter. Tippe die Buchstaben der Reihe nach an.</p>
+      <div class="li-slots" id="slots"></div>
+      <div class="li-tiles" id="tiles"></div>
+      <p class="li-say" id="wordSay" role="status"></p>
+    </div>
+  </section>
+
+  <section id="finale" hidden>
+    <div class="li-film">
+      <svg id="film" class="li-scene" viewBox="0 0 360 420" role="img" aria-label="Der Schlitten hebt ab, fliegt über verschneite Dächer und landet bei euch zu Hause"></svg>
+      <p class="li-caption" id="caption" role="status"></p>
+      <button type="button" class="li-skip" id="skip">Überspringen</button>
+    </div>
+    <div id="ending" class="li-ending" hidden>
+      <h2 tabindex="-1" id="endTitle">Frohe Weihnachten!</h2>
+      <article class="li-letter">
+        <p>Ho ho ho!</p>
+        <p>Teddys ohne Jacken, geplatzte Kakaoleitung, halbes Holz, Mäuse im Schaltkasten. Und dann noch dieser Sturm! Ohne dich stünden wir jetzt noch in der Halle.</p>
+        <p>Danke, dass du 24 Tage lang geholfen hast. Die Geschenke sind da. Knapp, aber sie sind da.</p>
+        <p class="li-sign">Dein Weihnachtsmann 🎅</p>
+        <p class="li-greeting" id="greeting" hidden></p>
+      </article>
+      <p class="li-reward" id="reward"></p>
+      <section class="li-award" id="award" hidden>
+        <h3 id="awardTitle"></h3>
+        <ol class="li-podium" id="podium"></ol>
+        <p id="awardNote"></p>
+      </section>
+      <a class="li-go" href="../highscores.html">Zur Bestenliste</a>
+      <button type="button" class="li-again" id="again">Flug nochmal ansehen</button>
+      <a class="li-again" href="template.html?contact=rudolf">Zurück zu Rudolf</a>
+    </div>
+  </section>
+</main>
+<script src="../storage.js?v=2026-12-24"></script><script src="../app.js?v=2026-12-24"></script><script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script><script type="module" src="scripts/lichter.js?v=2026-12-24"></script>
+</body>
+</html>
